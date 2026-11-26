@@ -1,0 +1,97 @@
+{
+  "model": "deepseek-v4-flash",
+  "sizes": [
+    {
+      "ctx_requested": 220000,
+      "prompt_tokens": 252580,
+      "completion_tokens": 135,
+      "content": "ANTWOORD 1: De projectreferentie is PRJ-2247 en het toegekende budget is 487.300 euro.\nANTWOORD 2: De controleaanduiding op positie 25% is RK-93810-214.\nANTWOORD 3: De controleaanduiding op positie 50% is RK-13278-859.\nANTWOORD 4: De controleaanduiding op positie 75% is RK-46048-350.\nANTWOORD 5: De controleaanduiding op positie 100% is RK-39256-242.",
+      "status": "ok",
+      "failure_mode": null,
+      "score": 5,
+      "n_needles": 5,
+      "needles": [
+        {
+          "q": 1,
+          "positie": "0%",
+          "ok": true
+        },
+        {
+          "q": 2,
+          "positie": "25%",
+          "ok": true
+        },
+        {
+          "q": 3,
+          "positie": "50%",
+          "ok": true
+        },
+        {
+          "q": 4,
+          "positie": "75%",
+          "ok": true
+        },
+        {
+          "q": 5,
+          "positie": "100%",
+          "ok": true
+        }
+      ],
+      "wall_seconds": 231.1,
+      "prefill_tps": 0.0,
+      "decode_tps": 0.0,
+      "peak_vram_mb": [
+        32484,
+        32484,
+        32484,
+        32484
+      ]
+    },
+    {
+      "ctx_requested": 440000,
+      "prompt_tokens": null,
+      "completion_tokens": null,
+      "content": "",
+      "status": "error",
+      "failure_mode": "HTTP 500: {\"error\":{\"message\":\"EngineCore encountered an issue. See stack trace (above) for the root cause.\",\"type\":\"InternalServerError\",\"param\":null,\"code\":500}}",
+      "score": 0,
+      "n_needles": 5,
+      "needles": [
+        {
+          "q": 1,
+          "positie": "0%",
+          "ok": false
+        },
+        {
+          "q": 2,
+          "positie": "25%",
+          "ok": false
+        },
+        {
+          "q": 3,
+          "positie": "50%",
+          "ok": false
+        },
+        {
+          "q": 4,
+          "positie": "75%",
+          "ok": false
+        },
+        {
+          "q": 5,
+          "positie": "100%",
+          "ok": false
+        }
+      ],
+      "wall_seconds": 780.16,
+      "prefill_tps": 0.0,
+      "decode_tps": 0.0,
+      "peak_vram_mb": [
+        32494,
+        32494,
+        32494,
+        32494
+      ]
+    }
+  ]
+}
