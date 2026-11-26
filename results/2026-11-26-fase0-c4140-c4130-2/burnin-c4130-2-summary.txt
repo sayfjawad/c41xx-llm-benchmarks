@@ -1,0 +1,4 @@
+GPU0: nu 70C, max 73C, gem 295W, 1237 MHz, thermisch=0, powerbrake=0
+GPU1: nu 61C, max 66C, gem 295W, 1260 MHz, thermisch=0, powerbrake=0
+GPU2: nu 64C, max 68C, gem 295W, 1200 MHz, thermisch=0, powerbrake=0
+GPU3: nu 75C, max 78C, gem 296W, 1230 MHz, thermisch=0, powerbrake=0

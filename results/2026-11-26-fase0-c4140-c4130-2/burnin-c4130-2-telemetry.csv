@@ -1,0 +1,361 @@
+timestamp, index, temperature.gpu, temperature.memory, power.draw [W], clocks.current.sm [MHz], utilization.gpu [%], clocks_event_reasons.hw_thermal_slowdown, clocks_event_reasons.sw_thermal_slowdown, clocks_event_reasons.hw_power_brake_slowdown, clocks_event_reasons.sw_power_cap
+2026/11/26 14:48:24.942, 0, 35, 32, 42.58 W, 135 MHz, 0 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:48:24.947, 1, 31, 30, 42.12 W, 135 MHz, 0 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:48:24.951, 2, 31, 27, 42.01 W, 135 MHz, 0 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:48:24.956, 3, 34, 33, 43.01 W, 135 MHz, 0 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:48:34.960, 0, 51, 46, 291.29 W, 1267 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:48:34.979, 1, 46, 43, 297.92 W, 1252 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:48:34.995, 2, 49, 45, 283.60 W, 1215 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:48:34.999, 3, 54, 48, 304.64 W, 1245 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:48:45.043, 0, 56, 53, 293.20 W, 1260 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:48:45.050, 1, 52, 51, 285.43 W, 1252 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:48:45.058, 2, 55, 53, 310.37 W, 1200 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:48:45.071, 3, 60, 53, 302.07 W, 1290 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:48:55.090, 0, 61, 58, 299.24 W, 1252 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:48:55.108, 1, 57, 54, 301.56 W, 1267 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:48:55.111, 2, 59, 57, 309.43 W, 1200 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:48:55.192, 3, 66, 60, 288.74 W, 1252 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:49:05.219, 0, 65, 61, 295.41 W, 1245 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:49:05.228, 1, 60, 58, 296.28 W, 1267 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:49:05.256, 2, 62, 63, 284.15 W, 1177 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:49:05.283, 3, 70, 64, 299.91 W, 1245 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:49:15.287, 0, 69, 66, 301.44 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:49:15.306, 1, 63, 62, 287.83 W, 1252 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:49:15.320, 2, 65, 62, 284.63 W, 1185 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:49:15.343, 3, 73, 68, 295.17 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:49:25.347, 0, 71, 69, 298.56 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:49:25.355, 1, 64, 64, 284.47 W, 1245 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:49:25.379, 2, 67, 67, 304.73 W, 1170 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:49:25.389, 3, 76, 72, 291.11 W, 1222 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:49:35.401, 0, 73, 72, 297.32 W, 1222 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:49:35.414, 1, 66, 64, 287.35 W, 1260 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:49:35.433, 2, 68, 67, 291.49 W, 1192 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:49:35.469, 3, 78, 73, 291.86 W, 1222 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:49:45.478, 0, 73, 74, 289.17 W, 1207 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:49:45.529, 1, 66, 65, 295.32 W, 1260 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:49:45.571, 2, 68, 67, 300.97 W, 1192 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:49:45.623, 3, 78, 74, 295.10 W, 1222 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:49:55.644, 0, 73, 75, 291.57 W, 1207 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:49:55.648, 1, 65, 64, 289.75 W, 1252 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:49:55.666, 2, 67, 65, 296.47 W, 1200 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:49:55.687, 3, 78, 75, 292.25 W, 1207 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:50:05.727, 0, 72, 74, 298.08 W, 1207 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:50:05.735, 1, 64, 63, 285.91 W, 1260 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:50:05.759, 2, 66, 68, 309.01 W, 1185 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:50:05.770, 3, 77, 73, 307.28 W, 1192 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:50:15.817, 0, 71, 71, 301.92 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:50:15.834, 1, 62, 62, 302.80 W, 1260 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:50:15.844, 2, 65, 63, 296.27 W, 1207 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:50:15.853, 3, 76, 74, 306.54 W, 1192 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:50:25.856, 0, 70, 71, 280.07 W, 1222 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:50:25.860, 1, 61, 61, 291.00 W, 1267 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:50:25.885, 2, 64, 64, 287.73 W, 1177 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:50:25.909, 3, 75, 73, 286.00 W, 1215 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:50:35.930, 0, 70, 69, 296.45 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:50:35.947, 1, 61, 61, 289.56 W, 1260 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:50:35.973, 2, 63, 64, 268.98 W, 1185 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:50:36.010, 3, 74, 72, 289.80 W, 1215 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:50:46.046, 0, 69, 69, 289.65 W, 1222 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:50:46.053, 1, 60, 61, 291.48 W, 1260 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:50:46.069, 2, 63, 63, 304.78 W, 1192 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:50:46.112, 3, 74, 71, 299.57 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:50:56.116, 0, 69, 69, 298.56 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:50:56.125, 1, 60, 61, 299.16 W, 1260 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:50:56.147, 2, 63, 62, 290.83 W, 1207 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:50:56.176, 3, 74, 71, 294.35 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:51:06.214, 0, 69, 68, 292.53 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:51:06.225, 1, 60, 60, 283.03 W, 1245 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:51:06.230, 2, 63, 62, 277.75 W, 1192 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:51:06.249, 3, 74, 70, 291.22 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:51:16.292, 0, 69, 69, 298.56 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:51:16.300, 1, 60, 59, 289.08 W, 1267 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:51:16.335, 2, 63, 62, 283.49 W, 1200 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:51:16.357, 3, 74, 70, 290.19 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:51:26.360, 0, 69, 68, 298.08 W, 1245 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:51:26.430, 1, 60, 60, 286.39 W, 1260 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:51:26.434, 2, 63, 62, 289.14 W, 1185 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:51:26.492, 3, 74, 70, 295.69 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:51:36.537, 0, 69, 69, 300.48 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:51:36.556, 1, 60, 59, 293.40 W, 1267 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:51:36.559, 2, 63, 62, 293.65 W, 1200 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:51:36.578, 3, 74, 70, 301.87 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:51:46.600, 0, 69, 68, 293.97 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:51:46.627, 1, 60, 60, 281.40 W, 1245 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:51:46.637, 2, 63, 63, 291.02 W, 1185 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:51:46.647, 3, 74, 71, 313.80 W, 1222 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:51:56.684, 0, 69, 68, 287.74 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:51:56.688, 1, 60, 60, 287.64 W, 1260 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:51:56.712, 2, 63, 63, 290.55 W, 1200 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:51:56.749, 3, 74, 70, 302.14 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:52:06.792, 0, 69, 69, 290.90 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:52:06.804, 1, 60, 60, 294.08 W, 1267 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:52:06.815, 2, 63, 62, 274.16 W, 1177 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:52:06.819, 3, 74, 70, 295.42 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:52:16.823, 0, 69, 69, 290.42 W, 1222 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:52:16.831, 1, 60, 60, 300.88 W, 1260 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:52:16.852, 2, 63, 62, 282.74 W, 1192 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:52:16.856, 3, 74, 71, 292.56 W, 1222 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:52:26.894, 0, 69, 68, 299.04 W, 1245 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:52:26.903, 1, 60, 59, 301.36 W, 1267 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:52:26.906, 2, 63, 61, 302.64 W, 1207 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:52:26.911, 3, 74, 70, 295.22 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:52:36.921, 0, 69, 68, 300.00 W, 1245 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:52:36.928, 1, 60, 61, 304.24 W, 1252 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:52:36.931, 2, 63, 63, 294.86 W, 1192 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:52:36.971, 3, 74, 70, 299.97 W, 1245 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:52:47.005, 0, 69, 68, 273.54 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:52:47.010, 1, 60, 60, 293.20 W, 1267 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:52:47.029, 2, 63, 61, 293.45 W, 1207 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:52:47.052, 3, 74, 70, 295.42 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:52:57.089, 0, 69, 68, 302.19 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:52:57.097, 1, 60, 60, 283.99 W, 1260 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:52:57.144, 2, 63, 62, 296.94 W, 1207 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:52:57.184, 3, 74, 71, 290.19 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:53:07.206, 0, 69, 68, 297.40 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:53:07.214, 1, 60, 59, 294.16 W, 1267 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:53:07.217, 2, 63, 63, 301.70 W, 1185 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:53:07.235, 3, 75, 70, 298.54 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:53:17.239, 0, 69, 69, 294.25 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:53:17.253, 1, 60, 59, 295.32 W, 1275 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:53:17.259, 2, 63, 62, 290.35 W, 1200 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:53:17.273, 3, 75, 70, 298.27 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:53:27.278, 0, 69, 69, 297.40 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:53:27.299, 1, 60, 59, 287.64 W, 1252 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:53:27.303, 2, 63, 62, 290.83 W, 1200 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:53:27.317, 3, 75, 70, 298.27 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:53:37.321, 0, 69, 69, 286.78 W, 1222 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:53:37.336, 1, 60, 60, 294.16 W, 1260 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:53:37.355, 2, 63, 63, 309.48 W, 1185 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:53:37.370, 3, 75, 70, 298.74 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:53:47.386, 0, 69, 70, 298.84 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:53:47.418, 1, 60, 60, 293.20 W, 1245 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:53:47.451, 2, 63, 63, 283.96 W, 1185 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:53:47.479, 3, 75, 73, 308.79 W, 1215 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:53:57.495, 0, 69, 69, 297.88 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:53:57.527, 1, 60, 61, 288.12 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:53:57.539, 2, 63, 64, 294.79 W, 1185 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:53:57.552, 3, 75, 71, 293.04 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:54:07.570, 0, 69, 70, 296.65 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:54:07.573, 1, 60, 59, 294.36 W, 1267 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:54:07.581, 2, 63, 61, 292.71 W, 1215 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:54:07.593, 3, 75, 70, 296.37 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:54:17.597, 0, 69, 69, 304.11 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:54:17.613, 1, 60, 60, 298.96 W, 1267 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:54:17.620, 2, 63, 63, 307.13 W, 1200 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:54:17.624, 3, 75, 71, 291.33 W, 1222 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:54:27.644, 0, 69, 69, 293.29 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:54:27.689, 1, 60, 60, 287.35 W, 1260 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:54:27.693, 2, 63, 62, 289.14 W, 1200 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:54:27.721, 3, 75, 71, 301.87 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:54:37.763, 0, 69, 69, 294.25 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:54:37.788, 1, 60, 60, 300.12 W, 1267 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:54:37.806, 2, 63, 62, 280.39 W, 1185 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:54:37.826, 3, 74, 71, 291.81 W, 1222 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:54:47.848, 0, 69, 69, 299.32 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:54:47.863, 1, 60, 59, 289.85 W, 1267 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:54:47.870, 2, 63, 63, 306.61 W, 1185 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:54:47.893, 3, 75, 71, 297.79 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:54:57.935, 0, 69, 69, 293.77 W, 1245 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:54:57.947, 1, 60, 59, 294.36 W, 1267 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:54:57.956, 2, 63, 64, 313.49 W, 1185 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:54:57.979, 3, 75, 71, 297.32 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:55:07.986, 0, 69, 69, 302.67 W, 1245 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:55:08.000, 1, 60, 59, 300.88 W, 1290 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:55:08.019, 2, 63, 63, 286.79 W, 1192 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:55:08.051, 3, 75, 71, 298.27 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:55:18.056, 0, 69, 69, 299.80 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:55:18.081, 1, 60, 59, 292.73 W, 1267 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:55:18.084, 2, 63, 64, 307.60 W, 1192 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:55:18.099, 3, 75, 70, 298.27 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:55:28.127, 0, 69, 70, 299.04 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:55:28.140, 1, 60, 60, 290.52 W, 1245 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:55:28.150, 2, 63, 62, 283.68 W, 1192 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:55:28.167, 3, 75, 71, 301.12 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:55:38.184, 0, 69, 70, 290.42 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:55:38.204, 1, 60, 59, 293.68 W, 1267 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:55:38.222, 2, 63, 64, 313.70 W, 1200 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:55:38.253, 3, 75, 72, 285.34 W, 1222 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:55:48.265, 0, 69, 69, 295.69 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:55:48.274, 1, 60, 60, 298.48 W, 1260 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:55:48.278, 2, 63, 62, 283.21 W, 1185 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:55:48.281, 3, 75, 71, 292.76 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:55:58.285, 0, 69, 69, 288.21 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:55:58.318, 1, 60, 60, 299.44 W, 1267 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:55:58.334, 2, 63, 62, 313.49 W, 1185 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:55:58.395, 3, 75, 71, 291.81 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:56:08.415, 0, 69, 70, 288.02 W, 1222 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:56:08.423, 1, 61, 61, 300.12 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:56:08.432, 2, 63, 62, 301.44 W, 1200 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:56:08.454, 3, 75, 71, 296.57 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:56:18.477, 0, 69, 70, 289.94 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:56:18.508, 1, 61, 60, 306.16 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:56:18.534, 2, 64, 63, 291.30 W, 1200 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:56:18.564, 3, 75, 71, 293.99 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:56:28.569, 0, 70, 70, 300.76 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:56:28.590, 1, 61, 59, 300.40 W, 1275 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:56:28.607, 2, 64, 64, 293.18 W, 1170 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:56:28.623, 3, 75, 71, 302.07 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:56:38.650, 0, 70, 71, 289.46 W, 1222 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:56:38.716, 1, 61, 60, 290.23 W, 1260 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:56:38.720, 2, 64, 64, 290.35 W, 1170 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:56:38.739, 3, 75, 72, 289.15 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:56:48.742, 0, 70, 70, 292.81 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:56:48.777, 1, 61, 60, 290.52 W, 1260 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:56:48.808, 2, 64, 64, 304.99 W, 1200 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:56:48.812, 3, 75, 72, 285.05 W, 1222 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:56:58.891, 0, 70, 69, 293.29 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:56:58.899, 1, 61, 60, 290.52 W, 1267 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:56:58.904, 2, 64, 63, 306.87 W, 1200 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:56:58.925, 3, 75, 71, 296.09 W, 1215 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:57:08.941, 0, 69, 71, 282.94 W, 1207 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:57:08.961, 1, 61, 59, 302.80 W, 1282 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:57:08.990, 2, 64, 63, 293.18 W, 1200 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:57:08.998, 3, 75, 71, 298.27 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:57:19.021, 0, 70, 69, 300.76 W, 1245 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:57:19.025, 1, 61, 60, 304.72 W, 1260 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:57:19.062, 2, 63, 63, 282.74 W, 1185 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:57:19.071, 3, 75, 72, 291.05 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:57:29.076, 0, 70, 69, 298.56 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:57:29.086, 1, 61, 59, 292.92 W, 1275 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:57:29.105, 2, 63, 62, 279.44 W, 1192 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:57:29.169, 3, 75, 74, 297.52 W, 1192 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:57:39.177, 0, 70, 70, 288.50 W, 1222 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:57:39.180, 1, 61, 59, 302.04 W, 1275 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:57:39.216, 2, 63, 64, 281.33 W, 1185 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:57:39.274, 3, 75, 72, 289.43 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:57:49.295, 0, 70, 70, 299.52 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:57:49.312, 1, 61, 60, 301.84 W, 1267 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:57:49.315, 2, 64, 61, 282.27 W, 1192 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:57:49.377, 3, 75, 72, 299.42 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:57:59.383, 0, 69, 69, 293.29 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:57:59.400, 1, 61, 59, 293.68 W, 1267 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:57:59.403, 2, 64, 62, 283.21 W, 1192 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:57:59.440, 3, 75, 71, 293.24 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:58:09.451, 0, 70, 69, 298.84 W, 1245 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:58:09.457, 1, 61, 59, 290.04 W, 1275 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:58:09.476, 2, 63, 66, 306.40 W, 1170 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:58:09.502, 3, 75, 71, 291.81 W, 1222 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:58:19.506, 0, 70, 69, 298.84 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:58:19.520, 1, 60, 59, 294.36 W, 1275 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:58:19.524, 2, 64, 61, 288.20 W, 1200 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:58:19.565, 3, 75, 73, 300.65 W, 1207 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:58:29.585, 0, 69, 70, 299.32 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:58:29.589, 1, 61, 59, 293.88 W, 1275 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:58:29.600, 2, 64, 62, 278.22 W, 1185 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:58:29.651, 3, 75, 73, 300.17 W, 1215 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:58:39.667, 0, 70, 69, 291.38 W, 1245 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:58:39.705, 1, 60, 60, 294.36 W, 1267 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:58:39.708, 2, 64, 63, 288.67 W, 1192 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:58:39.755, 3, 75, 72, 291.81 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:58:49.764, 0, 70, 70, 296.65 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:58:49.772, 1, 61, 60, 292.73 W, 1260 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:58:49.793, 2, 63, 63, 306.19 W, 1200 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:58:49.818, 3, 75, 71, 295.62 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:58:59.834, 0, 70, 69, 296.65 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:58:59.876, 1, 61, 61, 304.72 W, 1245 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:58:59.896, 2, 63, 66, 297.68 W, 1185 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:58:59.909, 3, 75, 72, 292.76 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:59:09.916, 0, 70, 70, 299.52 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:59:09.935, 1, 60, 60, 289.56 W, 1260 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:59:09.973, 2, 63, 63, 304.52 W, 1207 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:59:10.009, 3, 75, 72, 292.76 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:59:20.020, 0, 70, 70, 298.56 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:59:20.030, 1, 61, 59, 294.84 W, 1275 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:59:20.034, 2, 64, 63, 284.90 W, 1185 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:59:20.038, 3, 75, 72, 285.34 W, 1222 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:59:30.091, 0, 70, 70, 299.52 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:59:30.108, 1, 61, 60, 292.44 W, 1267 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:59:30.112, 2, 64, 62, 279.63 W, 1192 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:59:30.129, 3, 75, 72, 299.22 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:59:40.134, 0, 70, 69, 293.77 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:59:40.155, 1, 61, 60, 289.85 W, 1267 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:59:40.172, 2, 64, 63, 296.00 W, 1177 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:59:40.192, 3, 75, 72, 296.57 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 14:59:50.197, 0, 70, 70, 299.52 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:59:50.202, 1, 61, 60, 297.04 W, 1260 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:59:50.206, 2, 64, 63, 296.00 W, 1185 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 14:59:50.211, 3, 75, 71, 299.22 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 15:00:00.227, 0, 70, 69, 289.94 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 15:00:00.234, 1, 61, 59, 290.33 W, 1267 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:00:00.237, 2, 64, 64, 312.30 W, 1185 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:00:00.259, 3, 75, 73, 291.53 W, 1215 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:00:10.277, 0, 70, 70, 293.77 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:00:10.287, 1, 61, 59, 298.00 W, 1275 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 15:00:10.297, 2, 64, 62, 284.63 W, 1192 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 15:00:10.326, 3, 75, 73, 284.86 W, 1215 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 15:00:20.339, 0, 70, 70, 295.97 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:00:20.344, 1, 61, 60, 299.44 W, 1260 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:00:20.347, 2, 64, 62, 302.64 W, 1200 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:00:20.359, 3, 75, 72, 302.07 W, 1245 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 15:00:30.364, 0, 70, 69, 289.46 W, 1245 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 15:00:30.376, 1, 61, 60, 293.40 W, 1267 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:00:30.380, 2, 64, 64, 300.03 W, 1177 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:00:30.390, 3, 75, 72, 293.91 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 15:00:40.402, 0, 70, 69, 292.33 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 15:00:40.407, 1, 61, 59, 296.08 W, 1275 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:00:40.426, 2, 64, 62, 289.61 W, 1207 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 15:00:40.430, 3, 75, 72, 293.71 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:00:50.434, 0, 70, 69, 295.21 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 15:00:50.440, 1, 61, 60, 298.20 W, 1267 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:00:50.447, 2, 63, 63, 281.80 W, 1192 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 15:00:50.452, 3, 75, 73, 291.33 W, 1222 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:01:00.459, 0, 70, 69, 292.62 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:01:00.467, 1, 61, 60, 308.35 W, 1260 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:01:00.477, 2, 64, 64, 310.42 W, 1185 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:01:00.490, 3, 75, 72, 301.12 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:01:10.498, 0, 70, 70, 292.33 W, 1222 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:01:10.514, 1, 61, 61, 303.76 W, 1260 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:01:10.517, 2, 64, 62, 286.32 W, 1185 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:01:10.535, 3, 75, 72, 289.62 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 15:01:20.553, 0, 70, 69, 293.77 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:01:20.560, 1, 61, 60, 293.88 W, 1267 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:01:20.563, 2, 64, 62, 293.18 W, 1207 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:01:20.595, 3, 75, 73, 290.58 W, 1215 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:01:30.599, 0, 70, 69, 295.97 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:01:30.603, 1, 61, 60, 298.48 W, 1267 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:01:30.610, 2, 64, 63, 309.48 W, 1200 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:01:30.627, 3, 75, 72, 299.22 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:01:40.631, 0, 70, 69, 295.21 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 15:01:40.662, 1, 60, 60, 293.88 W, 1267 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 15:01:40.667, 2, 64, 63, 282.55 W, 1192 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 15:01:40.685, 3, 75, 72, 302.07 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:01:50.709, 0, 70, 69, 293.77 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:01:50.724, 1, 61, 60, 302.80 W, 1252 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:01:50.742, 2, 64, 62, 291.77 W, 1200 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:01:50.745, 3, 75, 72, 290.10 W, 1222 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:02:00.749, 0, 70, 69, 295.21 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 15:02:00.761, 1, 61, 59, 298.00 W, 1275 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 15:02:00.766, 2, 64, 64, 289.41 W, 1200 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 15:02:00.794, 3, 75, 72, 297.52 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:02:10.812, 0, 70, 70, 299.80 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:02:10.842, 1, 61, 60, 289.08 W, 1267 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:02:10.858, 2, 64, 65, 306.40 W, 1170 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 15:02:10.916, 3, 75, 73, 294.66 W, 1215 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:02:20.920, 0, 70, 70, 293.77 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:02:20.922, 1, 61, 60, 303.76 W, 1260 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:02:20.943, 2, 64, 62, 298.15 W, 1207 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:02:20.999, 3, 75, 73, 289.15 W, 1215 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 15:02:31.004, 0, 70, 70, 298.08 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:02:31.014, 1, 61, 59, 291.00 W, 1267 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 15:02:31.018, 2, 63, 65, 303.11 W, 1185 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:02:31.029, 3, 75, 72, 292.29 W, 1222 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:02:41.033, 0, 70, 70, 288.98 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 15:02:41.048, 1, 61, 60, 296.56 W, 1267 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:02:41.077, 2, 64, 64, 306.14 W, 1170 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:02:41.091, 3, 75, 72, 289.15 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 15:02:51.100, 0, 70, 70, 289.94 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 15:02:51.106, 1, 61, 61, 297.72 W, 1260 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:02:51.110, 2, 64, 66, 309.95 W, 1185 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:02:51.112, 3, 75, 73, 292.96 W, 1222 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:03:01.122, 0, 70, 71, 271.92 W, 1222 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:03:01.135, 1, 61, 60, 293.40 W, 1275 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 15:03:01.138, 2, 64, 65, 313.96 W, 1185 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 15:03:01.214, 3, 75, 73, 305.88 W, 1192 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:03:11.237, 0, 70, 70, 300.76 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 15:03:11.257, 1, 61, 61, 303.76 W, 1245 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:03:11.278, 2, 64, 63, 308.54 W, 1185 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:03:11.293, 3, 75, 72, 297.99 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Not Active
+2026/11/26 15:03:21.298, 0, 70, 70, 299.80 W, 1237 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:03:21.305, 1, 61, 61, 298.68 W, 1260 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:03:21.308, 2, 64, 63, 303.11 W, 1200 MHz, 100 %, Not Active, Not Active, Not Active, Active
+2026/11/26 15:03:21.350, 3, 75, 73, 305.40 W, 1230 MHz, 100 %, Not Active, Not Active, Not Active, Active

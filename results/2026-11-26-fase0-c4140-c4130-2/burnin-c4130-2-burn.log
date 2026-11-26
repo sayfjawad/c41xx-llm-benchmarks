@@ -1,0 +1,5 @@
+GPU0: 9680 matmuls, afwijkingen: 0
+GPU1: 9860 matmuls, afwijkingen: 0
+GPU2: 9340 matmuls, afwijkingen: 0
+GPU3: 9620 matmuls, afwijkingen: 0
+rc=0
