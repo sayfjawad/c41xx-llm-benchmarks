@@ -4,7 +4,21 @@
 set -euo pipefail
 [ -r /etc/fnpp2/env ] && . /etc/fnpp2/env
 RANK=$1; LEN=${LEN:-1048576}; MTP=${MTP:-4}
-if [ "$RANK" = 0 ]; then MYIP=10.77.77.1; IFACE=enp94s0np0; HCA=mlx5_0; ROLE="--host 127.0.0.1 --port 8090"; else MYIP=10.77.77.2; IFACE=enp5s0f1np1; HCA=mlx5_1; ROLE="--headless"; fi
+if [ "$RANK" = 0 ]; then MYIP=10.77.77.1; IFACE=enp94s0np0; ROLE="--host 127.0.0.1 --port 8090"; else MYIP=10.77.77.2; IFACE=enp5s0f1np1; ROLE="--headless"; fi
+# HCA en GID-index NIET vastzetten: na een link-onderbreking (reboot van de andere node) schuift de index op.
+# Zoek de RoCE v2-GID die bij het IPv4-adres van de 100G-poort hoort.
+HCA=$(ls /sys/class/net/$IFACE/device/infiniband | head -1)
+WANT=$(printf '0000:0000:0000:0000:0000:ffff:%02x%02x:%02x%02x' $(echo $MYIP | tr . ' '))
+GID=""
+for _ in $(seq 1 30); do
+  for f in /sys/class/infiniband/$HCA/ports/1/gids/*; do
+    i=${f##*/}
+    [ "$(cat $f 2>/dev/null)" = "$WANT" ] && [ "$(cat /sys/class/infiniband/$HCA/ports/1/gid_attrs/types/$i 2>/dev/null)" = "RoCE v2" ] && { GID=$i; break; }
+  done
+  [ -n "$GID" ] && break; sleep 2
+done
+[ -n "$GID" ] || { echo "geen RoCE v2-GID voor $MYIP op $HCA" >&2; exit 1; }
+echo "RoCE: $HCA GID-index $GID" >&2
 SPEC=(); [ "$MTP" != 0 ] && SPEC=(--speculative-config "{\"method\":\"mtp\",\"num_speculative_tokens\":$MTP,\"draft_sample_method\":\"greedy\"}")
 YARN=(); ENVY=()
 if [ "$LEN" -gt 262144 ]; then
@@ -16,7 +30,7 @@ mkdir -p /data/bench-run/vllm-cache-154
 docker rm -f fnpp2 >/dev/null 2>&1 || true
 docker run -d --name fnpp2 --restart no --gpus all --network host --ipc host --ulimit memlock=-1 --cap-add IPC_LOCK --device /dev/infiniband \
   -v /data/models:/models:ro -v /data/bench-run/vllm-cache-154:/root/.cache \
-  -e NCCL_IB_HCA=$HCA -e NCCL_IB_GID_INDEX=3 -e NCCL_SOCKET_IFNAME=$IFACE -e GLOO_SOCKET_IFNAME=$IFACE -e VLLM_HOST_IP=$MYIP \
+  -e NCCL_IB_HCA=$HCA -e NCCL_IB_GID_INDEX=$GID -e NCCL_SOCKET_IFNAME=$IFACE -e GLOO_SOCKET_IFNAME=$IFACE -e VLLM_HOST_IP=$MYIP \
   -e NCCL_DEBUG=WARN -e PYTHONFAULTHANDLER=1 ${ENVY[@]+"${ENVY[@]}"} \
   --entrypoint vllm 1cat154-rdma:local \
   serve /models/Qwen3.8-Flash-Next-NVFP4 --served-model-name flash-next $ROLE \
