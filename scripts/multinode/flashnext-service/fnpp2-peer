@@ -1,0 +1,11 @@
+#!/bin/bash
+# Forced command voor de sleutel van c4140. Alleen ready|start|stop|status.
+IMG=1cat154-rdma:local
+case "${SSH_ORIGINAL_COMMAND:-}" in
+  ready)  [ "$(nvidia-smi --query-gpu=name --format=csv,noheader | wc -l)" = 4 ] && sudo docker image inspect $IMG >/dev/null 2>&1 \
+            && ip -4 addr show | grep -q "10\.77\.77\.2/" && [ -d /data/models/Qwen3.8-Flash-Next-NVFP4 ] && echo ready ;;
+  start)  sudo /usr/local/sbin/fnpp2-node 1 ;;
+  stop)   sudo docker rm -f fnpp2 >/dev/null 2>&1; echo stopped ;;
+  status) echo "$(sudo docker inspect fnpp2 --format '{{.State.Status}}' 2>/dev/null || echo absent) $(nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader | sort -n | tail -1)" ;;
+  *) echo "niet toegestaan" >&2; exit 1 ;;
+esac

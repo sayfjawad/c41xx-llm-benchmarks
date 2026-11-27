@@ -343,6 +343,96 @@
       ]
     },
     {
+      "id": "c4140+c4130-2-qwen3.8-flash-next-nvfp4-vllm-pp2tp4-1m",
+      "name": "Qwen3.8-Flash-Next NVFP4 (2 nodes, 8x V100, 1Cat PP2xTP4, 1M)",
+      "publisher": "Alibaba",
+      "hf_repo": "1Cat-vLLM Qwen3.8-Flash-Next-NVFP4",
+      "quant": "NVFP4 (ModelOpt)",
+      "params_total_b": 180,
+      "params_active_b": 10,
+      "architecture": "Hybride lineaire/QSA MoE — 1Cat-vLLM PP2xTP4 over 100GbE RoCE (c4140 + c4130-2)",
+      "disk_gb": 126.0,
+      "ctx_cap": 1048576,
+      "max_ctx_tokens": 253121,
+      "gen_tps": null,
+      "prompt_tps": null,
+      "scores": {
+        "hard4": {
+          "n": 4,
+          "of": 4
+        },
+        "longctx": {
+          "n": 6,
+          "of": 6
+        },
+        "reliability": {
+          "n": 5,
+          "of": 5
+        },
+        "tools": {
+          "n": 4,
+          "of": 4
+        },
+        "knowledge": {
+          "n": 12,
+          "of": 14
+        },
+        "math": {
+          "n": 10,
+          "of": 10
+        }
+      },
+      "verdict": "Beste voor lange context: 5/5 bij 989k tokens in 6 min, 41/43, ~280-300 t/s totaal.",
+      "notes": "Zie 8xV100-TWEE-NODES.md sectie 11. Sweep hier tot 253k; naalden 506k en 989k in results/2026-11-27-flashnext-2node/.",
+      "longctx_sweep": [
+        {
+          "ctx_requested": 8192,
+          "prompt_tokens": 10062,
+          "score": 5,
+          "of": 5,
+          "status": "ok",
+          "failure_mode": null,
+          "decode_tps": 0.0
+        },
+        {
+          "ctx_requested": 32768,
+          "prompt_tokens": 38348,
+          "score": 5,
+          "of": 5,
+          "status": "ok",
+          "failure_mode": null,
+          "decode_tps": 0.0
+        },
+        {
+          "ctx_requested": 65536,
+          "prompt_tokens": 75983,
+          "score": 5,
+          "of": 5,
+          "status": "ok",
+          "failure_mode": null,
+          "decode_tps": 0.0
+        },
+        {
+          "ctx_requested": 131072,
+          "prompt_tokens": 151189,
+          "score": 5,
+          "of": 5,
+          "status": "ok",
+          "failure_mode": null,
+          "decode_tps": 0.0
+        },
+        {
+          "ctx_requested": 220000,
+          "prompt_tokens": 253121,
+          "score": 5,
+          "of": 5,
+          "status": "ok",
+          "failure_mode": null,
+          "decode_tps": 0.0
+        }
+      ]
+    },
+    {
       "id": "c4140+c4140-2-qwen3.5-397b-iq3xxs-llamacpp-rpc-262k",
       "name": "Qwen3.5-397B-A17B IQ3_XXS (2 nodes, llama.cpp RPC, 262k)",
       "publisher": "Alibaba",

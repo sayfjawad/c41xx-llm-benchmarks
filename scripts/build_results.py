@@ -148,6 +148,14 @@ METADATA = {
         "verdict": "Slimste in de praktijktest (Java 30/30) en 5/5 bij 505k tokens, maar over twee machines te traag: ~33 t/s, ~130 t/s totaal bij 8 gebruikers.",
         "notes": "41/43. Sweep 5/5 tot 253k; met 512k-venster en geheugen 0.90 ook 5/5 bij 505.147 tokens (11,5 min tot eerste token). DSpark 5 (officieel checkpoint): +20-50% voor één gebruiker, trager bij 4. Parameters geschat uit config.json (277B in experts; ~7,6B actief in experts plus attentie). Zie 8xV100-TWEE-NODES.md.",
     },
+    "c4140+c4130-2-qwen3.8-flash-next-nvfp4-vllm-pp2tp4-1m": {
+        "name": "Qwen3.8-Flash-Next NVFP4 (2 nodes, 8x V100, 1Cat PP2xTP4, 1M)", "publisher": "Alibaba",
+        "hf_repo": "1Cat-vLLM Qwen3.8-Flash-Next-NVFP4", "quant": "NVFP4 (ModelOpt)",
+        "params_total_b": 180, "params_active_b": 10, "architecture": "Hybride lineaire/QSA MoE — 1Cat-vLLM PP2xTP4 over 100GbE RoCE (c4140 + c4130-2)",
+        "disk_gb": 126.0, "ctx_cap": 1048576,
+        "verdict": "Beste voor lange context: 5/5 bij 989k tokens in 6 min, 41/43, ~280-300 t/s totaal.",
+        "notes": "Zie 8xV100-TWEE-NODES.md sectie 11. Sweep hier tot 253k; naalden 506k en 989k in results/2026-11-27-flashnext-2node/.",
+    },
 }
 
 # Score-key per raw-bestand-suffix (identiek aan aggregate_results.py).

@@ -1,0 +1,214 @@
+{
+ "python": {
+  "model": "flash-next",
+  "batches": [
+   {
+    "ok": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "seconds": 24.99514365196228,
+    "usage": {
+     "completion_tokens_details": {
+      "reasoning_tokens": 0
+     },
+     "prompt_tokens": 189129,
+     "total_tokens": 189237,
+     "completion_tokens": 108,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "timings": {
+      "queue_s": 7.695300155319273e-05,
+      "prefill_s": 23.643484360000002,
+      "decode_s": 0.6327342510048766,
+      "inference_s": 24.27621861100488,
+      "ttft_s": 24.30227255821228
+     }
+    }
+   },
+   {
+    "ok": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "seconds": 1.7945888042449951,
+    "usage": {
+     "completion_tokens_details": {
+      "reasoning_tokens": 0
+     },
+     "prompt_tokens": 189133,
+     "total_tokens": 189226,
+     "completion_tokens": 93,
+     "prompt_tokens_details": {
+      "cached_tokens": 188416
+     },
+     "timings": {
+      "queue_s": 7.471599383279681e-05,
+      "prefill_s": 0.565164885003469,
+      "decode_s": 0.55634803501016,
+      "inference_s": 1.121512920013629,
+      "ttft_s": 1.1941521167755127
+     }
+    }
+   },
+   {
+    "ok": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "seconds": 1.8569097518920898,
+    "usage": {
+     "completion_tokens_details": {
+      "reasoning_tokens": 0
+     },
+     "prompt_tokens": 189150,
+     "total_tokens": 189260,
+     "completion_tokens": 110,
+     "prompt_tokens_details": {
+      "cached_tokens": 188416
+     },
+     "timings": {
+      "queue_s": 7.425399962812662e-05,
+      "prefill_s": 0.5626795940042939,
+      "decode_s": 0.598408487989218,
+      "inference_s": 1.1610880819935119,
+      "ttft_s": 1.2162039279937744
+     }
+    }
+   }
+  ],
+  "score": 30,
+  "n": 30
+ },
+ "java": {
+  "model": "flash-next",
+  "batches": [
+   {
+    "ok": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "seconds": 25.305561065673828,
+    "usage": {
+     "completion_tokens_details": {
+      "reasoning_tokens": 0
+     },
+     "prompt_tokens": 188930,
+     "total_tokens": 189120,
+     "completion_tokens": 190,
+     "prompt_tokens_details": {
+      "cached_tokens": 0
+     },
+     "timings": {
+      "queue_s": 7.530699076596648e-05,
+      "prefill_s": 23.648499165006797,
+      "decode_s": 0.9508351989934454,
+      "inference_s": 24.599334364000242,
+      "ttft_s": 24.312163829803467
+     }
+    }
+   },
+   {
+    "ok": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "seconds": 5.142634630203247,
+    "usage": {
+     "completion_tokens_details": {
+      "reasoning_tokens": 0
+     },
+     "prompt_tokens": 188894,
+     "total_tokens": 189046,
+     "completion_tokens": 152,
+     "prompt_tokens_details": {
+      "cached_tokens": 188416
+     },
+     "timings": {
+      "queue_s": 8.195599366445094e-05,
+      "prefill_s": 3.618557370995404,
+      "decode_s": 0.7845923800050514,
+      "inference_s": 4.403149751000456,
+      "ttft_s": 4.314288377761841
+     }
+    }
+   },
+   {
+    "ok": [
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true,
+     true
+    ],
+    "seconds": 5.481024265289307,
+    "usage": {
+     "completion_tokens_details": {
+      "reasoning_tokens": 0
+     },
+     "prompt_tokens": 188924,
+     "total_tokens": 189108,
+     "completion_tokens": 184,
+     "prompt_tokens_details": {
+      "cached_tokens": 188416
+     },
+     "timings": {
+      "queue_s": 7.312599336728454e-05,
+      "prefill_s": 3.82339963800041,
+      "decode_s": 0.9564781759981997,
+      "inference_s": 4.77987781399861,
+      "ttft_s": 4.484738349914551
+     }
+    }
+   }
+  ],
+  "score": 30,
+  "n": 30
+ }
+}

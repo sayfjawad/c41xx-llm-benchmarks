@@ -1,0 +1,18 @@
+[Unit]
+Description=Flash-Next over c4140 + c4130-2 (1Cat PP2xTP4, 1M)
+After=docker.service network-online.target nvidia-persistenced.service
+Wants=network-online.target
+Requires=docker.service
+StartLimitIntervalSec=0
+
+[Service]
+ExecStart=/usr/local/sbin/fnpp2-supervisor
+ExecStopPost=/usr/local/sbin/fnpp2-supervisor stop
+Restart=always
+RestartSec=60
+# exit 3 = temperatuurnoodstop: niet vanzelf herstarten
+RestartPreventExitStatus=3
+TimeoutStopSec=180
+
+[Install]
+WantedBy=multi-user.target

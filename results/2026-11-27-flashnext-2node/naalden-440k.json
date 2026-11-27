@@ -1,0 +1,51 @@
+{
+  "model": "flash-next",
+  "sizes": [
+    {
+      "ctx_requested": 440000,
+      "prompt_tokens": 506217,
+      "completion_tokens": 171,
+      "content": "ANTWOORD 1: De projectreferentie is PRJ-2247 en het toegekende budget bedraagt 487.300 euro.\n\nANTWOORD 2: De controleaanduiding op positie 25% is RK-93810-214.\n\nANTWOORD 3: De controleaanduiding op positie 50% is RK-13278-859.\n\nANTWOORD 4: De controleaanduiding op positie 75% is RK-46048-350.\n\nANTWOORD 5: De controleaanduiding op positie 100% is RK-39256-242.",
+      "status": "ok",
+      "failure_mode": null,
+      "score": 5,
+      "n_needles": 5,
+      "needles": [
+        {
+          "q": 1,
+          "positie": "0%",
+          "ok": true
+        },
+        {
+          "q": 2,
+          "positie": "25%",
+          "ok": true
+        },
+        {
+          "q": 3,
+          "positie": "50%",
+          "ok": true
+        },
+        {
+          "q": 4,
+          "positie": "75%",
+          "ok": true
+        },
+        {
+          "q": 5,
+          "positie": "100%",
+          "ok": true
+        }
+      ],
+      "wall_seconds": 119.34,
+      "prefill_tps": 0.0,
+      "decode_tps": 0.0,
+      "peak_vram_mb": [
+        31004,
+        31004,
+        31004,
+        31004
+      ]
+    }
+  ]
+}

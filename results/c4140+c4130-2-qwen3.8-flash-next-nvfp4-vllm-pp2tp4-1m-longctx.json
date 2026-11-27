@@ -1,0 +1,25 @@
+{
+  "content": "ANTWOORD 1: Het toegekende budget voor het ERP-project (PRJ-2247) bedraagt 487.300 euro, maar dit dekt uitdrukkelijk geen maatwerk-koppelingen met externe klantsystemen.\n\nANTWOORD 2: Fatima El Ouazzani wordt per 1 september de nieuwe hoofd Inkoop, ter opvolging van Robert Dijkhuis die dan met pensioen gaat.\n\nANTWOORD 3: De deadline voor de CRM-migratie is 15 november; als deze niet wordt gehaald vervalt een korting van 12 procent op de licentiekosten volledig.\n\nANTWOORD 4: Het ziekteverzuim is gedaald met 2,5 procentpunt, van 6,8 procent naar 4,3 procent sinds de invoering van het hybride werkbeleid.\n\nANTWOORD 5: Het voorstel werd aangenomen met 9 stemmen voor en 3 tegen, onder de voorwaarde dat de huurovereenkomst niet langer dan 5 jaar mag lopen.\n\nANTWOORD 6: Bas Kremer is de actiehouder voor de juridische toets van het huurcontract, met een deadline van 20 december.\n\nTOTAALSAMENVATTING\n*   Het ERP-project PRJ-2247 heeft een budget van €487.300 dat geen externe koppelingen dekt, met een kritieke CRM-deadline van 15 november om een korting te behouden.\n*   Er vindt een wisseling plaats in de leiding van Inkoop: Fatima El Ouazzani volgt Robert Dijkhuis op per 1 september na een zesweekse overdracht.\n*   Het hybride werkbeleid heeft geleid tot een daling van het ziekteverzuim van 6,8% naar 4,3%, wat mogelijk wordt uitgebreid naar planners.\n*   De verhuizing naar een nieuw kantoor in Utrecht (Overste den Oudenlaan) is goedgekeurd met een maximale looptijd van 5 jaar, waarbij Bas Kremer het contract uiterlijk 20 december moet toetsen.\n*   Strategisch worden digitalisering, verduurzaming (fase 1 elektrificatie goedgekeurd) en HR-behoud (o.a. via verwijzingsbonus) geprioriteerd ondruk van stijgende operationele kosten.",
+  "usage": {
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    },
+    "prompt_tokens": 10002,
+    "total_tokens": 10530,
+    "completion_tokens": 528,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "timings": {
+      "queue_s": 6.812400533817708e-05,
+      "prefill_s": 1.2404632959951414,
+      "decode_s": 3.1287717320083175,
+      "inference_s": 4.369235028003459,
+      "ttft_s": 1.304994821548462
+    }
+  },
+  "timings": {},
+  "wall_seconds": 4.46,
+  "score": 6,
+  "n_needles": 6
+}

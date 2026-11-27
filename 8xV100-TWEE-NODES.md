@@ -4,6 +4,8 @@ Gemeten van 26 op 27 november 2026. Chronologisch testlog met alle tussenstappen
 Modelkeuze vooraf: [MODELKEUZE-256GB.md](MODELKEUZE-256GB.md). Ruwe data: [`results/2026-11-26-nacht-c4140-c4130-2/`](results/2026-11-26-nacht-c4140-c4130-2/)
 en [`results/2026-11-27-vervolg-c4140-c4130-2/`](results/2026-11-27-vervolg-c4140-c4130-2/).
 
+> **Update 27 november (avond):** Flash-Next over twee nodes haalt wel de criteria; zie [sectie 11](#11-vervolg-27-november-qwen38-flash-next-over-twee-nodes). De conclusie in sectie 7 gaat over V4-Flash en de 27B.
+
 ## 1. De vraag
 
 Productie draait op één C4130 (4× V100-32GB): **Qwen3.8-27B NVFP4 + DFlash2 op 1Cat-vLLM, 262k context**, onder echte
@@ -243,3 +245,42 @@ Flash-Next accepteert in 1.5.2 alleen MTP als speculatie (DFlash2 geweigerd). Ee
 | [scripts/multinode/Dockerfile.1cat154-rdma](scripts/multinode/Dockerfile.1cat154-rdma) | 1Cat 1.5.4-image met RDMA |
 
 De corpora en vragen van de praktijktest zijn niet gepubliceerd: ze bevatten deels code uit privé-repo's.
+
+## 11. Vervolg 27 november: Qwen3.8-Flash-Next over twee nodes
+
+Flash-Next was alleen op één node gemeten. 1Cat 1.5.4 ondersteunt voor dit model ook pipeline-parallel (voorwaarde: alle
+PLE-lagen op de eerste node; hier alleen laag 2).
+
+**Opstelling:** `Qwen3.8-Flash-Next` NVFP4 + MTP4, PP2×TP4 over RoCE, image `1cat154-rdma:local`, `--max-model-len 1048576`
+(YaRN ×4), 4 slots, `--max-num-batched-tokens 4096`, geheugen 0.89, KV-historie in host-RAM (`qsa_host_kv`). KV-capaciteit
+1.661.709 tokens. Data: [`results/2026-11-27-flashnext-2node/`](results/2026-11-27-flashnext-2node/).
+
+| | Flash-Next, 2 nodes, 1M | Qwen 27B + DFlash2 (eerdere metingen) |
+|---|---|---|
+| 43-puntsbatterij | **41/43** (zware 4, long-ctx 6, betrouwb. 5, tools 4, kennis 12, rekenen 10) | 39/43 (productie, oktober) |
+| Praktijktest Python / Java | **30/30 / 30/30** | 30/30 / 28/30 (1.5.4, 262k) |
+| Eerste batch praktijktest (~189k tokens) | **25 s** | 69 s |
+| Sweep 5/5 | tot 253k | tot 253k |
+| Naalden 506.217 tokens | **5/5 in 119 s** | 5/5 in 68 min (YaRN 1M, 1 node) |
+| Naalden 988.853 tokens | **5/5 in 357 s** | niet klaar binnen 2 uur |
+| Eerste token, nieuw 32k / 131k | **3,5 / 15,0 s** | 7,4 / 40,9 s (262k) |
+| Decode, 1 gebruiker, 4k / 32k / 131k | 114 / 109 / 127 t/s | 100 / – / 96 t/s |
+| Chat totaal 1 / 4 / 8 / 16 | 102 / **301 / 279 / 289** | 105 / 248 / 246 / 248 (262k) |
+| RAG ~10k totaal 1 / 4 / 8 / 16 | 90 / **140 / 178 / 158** | 81 / 100 / 105 / 104 (262k) |
+| GPU's | 8 | 4 |
+
+**Kanttekeningen**
+- De 27B-kolom is niet opnieuw gemeten. Op code is DFlash2 sneller (350–390 t/s in oktober; Flash-Next ~215 t/s in een
+  losse, andere prompt).
+- Elke kwaliteitstoets is één run. YaRN geldt ook voor korte prompts.
+- Niet getest: meerdere lange verzoeken tegelijk, en prefix-hergebruik bij een vervolgvraag.
+- De server waarschuwt dat prefill boven `qsa_host_kv_hot_tokens` (32768) superlineair wordt; bij 1M gaf dat 357 s.
+
+**Meetfout:** `bench_vllm_speed.py` gebruikte bij elke run dezelfde prompts. Een tweede run raakte de prefix-cache en
+meldde 80k–207k t/s "koude" prefill. Het script maakt de prompts nu uniek per run; bovenstaande cijfers zijn daarna gemeten.
+
+**Als service:** [scripts/multinode/flashnext-service/](scripts/multinode/flashnext-service/). Beide helften moeten samen
+starten en bij uitval samen herstarten. Gereed na ~5 min; herstel na uitval van één helft 6,5 min; reboot nog niet getest.
+
+**Stand tegenover de criteria:** context ✅ (5/5 bij 989k), kwaliteit ✅, snelheid ✅ ten opzichte van de 27B-metingen
+behalve code, scope ✅ voor vensters boven 262k (bij 262k volstaat één node, zie hoofdstuk 3).

@@ -1,0 +1,34 @@
+#!/bin/bash
+# Flash-Next PP2xTP4: start en bewaakt beide helften samen (c4140 = rank 0, c4130-2 = rank 1).
+# Valt er een weg, dan gaan beide uit en herstart systemd dit script.
+set -u
+PEER="ssh -i /etc/fnpp2/peer_ed25519 -o BatchMode=yes -o ConnectTimeout=8 -o ServerAliveInterval=5 -o ServerAliveCountMax=3 -o UserKnownHostsFile=/etc/fnpp2/known_hosts -o StrictHostKeyChecking=yes <user>@10.77.77.2"
+URL=http://127.0.0.1:8090/health
+log(){ echo "$*"; }
+peer(){ timeout 120 $PEER "$1"; }
+local_ready(){ [ "$(nvidia-smi --query-gpu=name --format=csv,noheader | wc -l)" = 4 ] && docker image inspect 1cat154-rdma:local >/dev/null 2>&1 \
+  && ip -4 addr show | grep -q "10\.77\.77\.1/" && [ -d /data/models/Qwen3.8-Flash-Next-NVFP4 ]; }
+stop_both(){ docker rm -f fnpp2 >/dev/null 2>&1; peer stop >/dev/null 2>&1; }
+fail(){ log "FOUT: $*"; mkdir -p /var/log/fnpp2; docker logs --tail 3000 fnpp2 > /var/log/fnpp2/last-failure.log 2>&1; stop_both; exit 1; }
+[ "${1:-}" = stop ] && { stop_both; exit 0; }
+
+log "wachten tot beide nodes klaar zijn"
+until local_ready && [ "$(peer ready 2>/dev/null)" = ready ]; do sleep 10; done
+stop_both
+log "start rank 1 (c4130-2) en rank 0 (c4140)"
+peer start >/dev/null || fail "rank 1 start niet"
+/usr/local/sbin/fnpp2-node 0 >/dev/null || fail "rank 0 start niet"
+
+start=$SECONDS; healthy=0; bad_peer=0; bad_http=0
+while sleep 15; do
+  [ "$(docker inspect fnpp2 --format '{{.State.Status}}' 2>/dev/null)" = running ] || fail "rank 0 gestopt"
+  read -r pstate ptemp <<< "$(peer status 2>/dev/null)"
+  if [ "${pstate:-}" = running ]; then bad_peer=0; else bad_peer=$((bad_peer+1)); [ $bad_peer -ge 3 ] && fail "rank 1: ${pstate:-onbereikbaar}"; fi
+  t=$(nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader | sort -n | tail -1)
+  if [ "${t:-0}" -ge 85 ] || [ "${ptemp:-0}" -ge 85 ]; then log "NOODSTOP temperatuur c4140=${t} c4130-2=${ptemp}"; stop_both; exit 3; fi
+  if curl -sf -m 10 $URL >/dev/null; then
+    [ $healthy = 0 ] && log "gereed na $((SECONDS-start)) s"; healthy=1; bad_http=0
+  elif [ $healthy = 1 ]; then bad_http=$((bad_http+1)); [ $bad_http -ge 8 ] && fail "health faalt 2+ minuten"
+  elif [ $((SECONDS-start)) -ge 1500 ]; then fail "niet gereed binnen 25 minuten"
+  fi
+done

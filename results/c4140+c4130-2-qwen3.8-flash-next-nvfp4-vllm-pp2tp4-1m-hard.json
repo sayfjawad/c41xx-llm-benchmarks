@@ -1,0 +1,106 @@
+{
+  "hard_reasoning": {
+    "content": "Ploeg 1:  \n- Eerste 3 uur: 3 × 120 = 360 pakketten  \n- Resterende 5 uur: 5 × 90 = 450 pakketten  \n- Totaal ploeg 1: 360 + 450 = 810 pakketten  \n\nPloeg 2:  \n- Werkt eerst 5 uur: 5 × 100 = 500 pakketten  \n- Pauze van 45 minuten, dus nog 2 uur 15 minuten werken: 2,25 × 100 = 225 pakketten  \n- Totaal ploeg 2: 500 + 225 = 725 pakketten  \n\nPloeg 3:  \n- Werkt van 10:00 tot 16:00 = 6 uur  \n- 6 × 110 = 660 pakketten  \n\nTotaal:  \n810 + 725 + 660 = 2195  \n\nEINDANTWOORD: 2195",
+    "wall_seconds": 6.17,
+    "usage": {
+      "completion_tokens_details": {
+        "reasoning_tokens": 892
+      },
+      "prompt_tokens": 288,
+      "total_tokens": 1433,
+      "completion_tokens": 1145,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "timings": {
+        "queue_s": 7.326999912038445e-05,
+        "prefill_s": 0.34716064800159074,
+        "decode_s": 5.778880102006951,
+        "inference_s": 6.126040750008542,
+        "ttft_s": 0.3736705780029297
+      }
+    },
+    "predicted_per_second": null,
+    "correct": true,
+    "score_note": "expected 2195, got 2195"
+  },
+  "hard_coding": {
+    "content": "```python\nfrom collections import OrderedDict\n\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.capacity = capacity\n        self.cache = OrderedDict()\n\n    def get(self, key: int) -> int:\n        if key not in self.cache:\n            return -1\n        self.cache.move_to_end(key)\n        return self.cache[key]\n\n    def put(self, key: int, value: int) -> None:\n        if key in self.cache:\n            self.cache.move_to_end(key)\n        self.cache[key] = value\n        if len(self.cache) > self.capacity:\n            self.cache.popitem(last=False)\n```",
+    "wall_seconds": 1.86,
+    "usage": {
+      "completion_tokens_details": {
+        "reasoning_tokens": 141
+      },
+      "prompt_tokens": 218,
+      "total_tokens": 507,
+      "completion_tokens": 289,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "timings": {
+        "queue_s": 5.821700324304402e-05,
+        "prefill_s": 0.19051701499847695,
+        "decode_s": 1.6520632580068195,
+        "inference_s": 1.8425802730052965,
+        "ttft_s": 0.20023322105407715
+      }
+    },
+    "predicted_per_second": null,
+    "correct": true,
+    "score_note": "has LRUCache=True, OrderedDict=True, get/put=True/True"
+  },
+  "scribr_notulen": {
+    "content": "## Besluiten\n*   **Begrotingswijziging zwembad:** Er wordt 200.000 euro vrijgemaakt uit de algemene reserve voor de renovatie. De resterende 140.000 euro wordt pas besloten na de subsidie-uitslag in juni, met als harde voorwaarde dat bij afwijzing van de subsidie een nieuw raadsvoorstel nodig is (geen automatisch bijstorten). Dit voorstel werd aangenomen met 6 stemmen voor en 1 tegen.\n*   **Bestemmingsplan Noorderpark:** Er is nog geen besluit genomen over het plan zelf. Wel is besloten om eerst een onafhankelijke verkeerstoets uit te laten voeren voordat de raad definitief oordeelt.\n\n## Actiepunten (met wie verantwoordelijk is)\n*   **Wethouder Bakker:** Zorgt dat het raadsvoorstel voor de resterende 140.000 euro uiterlijk in de raadsvergadering van juli op de agenda staat, ongeacht de uitkomst van de subsidieaanvraag.\n*   **Wethouder Smit:** Laat een onafhankelijke verkeerstoets uitvoeren voor het bestemmingsplan Noorderpark en koppelt de resultaten terug in de vergadering van mei.\n*   **Burgemeester De Groot:** Vraagt de status van de fietsbrug bij het station na bij de projectleider en geeft hierover terugkoppeling in de volgende vergadering.\n*   **Voorzitter/Burgemeester De Groot:** Draagt de klacht geluidsoverlast van een lokaal bedrijf door aan de wethouder Handhaving.\n\n## Openstaande vragen\n*   Hoe wordt de parkeerdruk opgevangen als het deelauto-concept niet voldoende blijkt?",
+    "wall_seconds": 2.53,
+    "usage": {
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "prompt_tokens": 1134,
+      "total_tokens": 1542,
+      "completion_tokens": 408,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "timings": {
+        "queue_s": 6.079699960537255e-05,
+        "prefill_s": 0.4177589189930586,
+        "decode_s": 2.078173287009122,
+        "inference_s": 2.4959322060021805,
+        "ttft_s": 0.44207096099853516
+      }
+    },
+    "predicted_per_second": null,
+    "correct": true,
+    "score_note": "headers present: ## Besluiten, ## Actiepunten, ## Openstaande vragen"
+  },
+  "strict_instructions": {
+    "content": "{\"samenvatting\": \"Temperatuurafwijking op lijn 3 door defecte sensor leidde tot afkeuring van twaalf eenheden. Geen producten verzonden naar klanten na vervanging van de sensor.\",\"kernwoorden\":[\"temperatuur\",\"sensor\",\"afwijking\",\"kwaliteit\",\"batch\"],\"risico_score\":0.25,\"vereist_escalatie\":false}",
+    "wall_seconds": 0.75,
+    "usage": {
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "prompt_tokens": 235,
+      "total_tokens": 321,
+      "completion_tokens": 86,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "timings": {
+        "queue_s": 7.875500887166709e-05,
+        "prefill_s": 0.21740563499042764,
+        "decode_s": 0.5163253430073382,
+        "inference_s": 0.7337309779977659,
+        "ttft_s": 0.23040223121643066
+      }
+    },
+    "predicted_per_second": null,
+    "correct": true,
+    "score_note": "valid JSON, keys=True, word_limit=True"
+  },
+  "_summary": {
+    "n_correct": 4,
+    "n_total": 4
+  }
+}

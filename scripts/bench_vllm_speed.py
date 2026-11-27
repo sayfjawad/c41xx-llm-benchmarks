@@ -32,7 +32,7 @@ def build(n_target, salt):
     # salt makes each size's prompt unique so a size never prefix-hits a previous size
     per = tokens(FILLER) or 25
     reps = max(1, (n_target - 40) // per)
-    text = f"[document {salt}]\n" + FILLER * reps + TASK
+    text = f"[document {salt}-{time.time_ns()}]\n" + FILLER * reps + TASK
     return text
 
 

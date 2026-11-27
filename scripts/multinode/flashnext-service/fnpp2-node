@@ -1,0 +1,32 @@
+#!/bin/bash
+# Qwen3.8-Flash-Next NVFP4, 1Cat 1.5.4, PP2xTP4 over c4140 (rank 0) + c4130-2 (rank 1), RoCE 100G.
+# usage: fnpp2-node <rank 0|1>   (instellingen: /etc/fnpp2/env)
+set -euo pipefail
+[ -r /etc/fnpp2/env ] && . /etc/fnpp2/env
+RANK=$1; LEN=${LEN:-1048576}; MTP=${MTP:-4}
+if [ "$RANK" = 0 ]; then MYIP=10.77.77.1; IFACE=enp94s0np0; HCA=mlx5_0; ROLE="--host 127.0.0.1 --port 8090"; else MYIP=10.77.77.2; IFACE=enp5s0f1np1; HCA=mlx5_1; ROLE="--headless"; fi
+SPEC=(); [ "$MTP" != 0 ] && SPEC=(--speculative-config "{\"method\":\"mtp\",\"num_speculative_tokens\":$MTP,\"draft_sample_method\":\"greedy\"}")
+YARN=(); ENVY=()
+if [ "$LEN" -gt 262144 ]; then
+  ENVY=(-e VLLM_ALLOW_LONG_MAX_MODEL_LEN=1)
+  FACTOR=$(( (LEN + 262143) / 262144 ))
+  YARN=(--hf-overrides "{\"text_config\":{\"max_position_embeddings\":$LEN,\"rope_parameters\":{\"mrope_interleaved\":true,\"mrope_section\":[11,11,10],\"partial_rotary_factor\":0.25,\"rope_theta\":10000000,\"rope_type\":\"yarn\",\"factor\":$FACTOR.0,\"original_max_position_embeddings\":262144}}}")
+fi
+mkdir -p /data/bench-run/vllm-cache-154
+docker rm -f fnpp2 >/dev/null 2>&1 || true
+docker run -d --name fnpp2 --restart no --gpus all --network host --ipc host --ulimit memlock=-1 --cap-add IPC_LOCK --device /dev/infiniband \
+  -v /data/models:/models:ro -v /data/bench-run/vllm-cache-154:/root/.cache \
+  -e NCCL_IB_HCA=$HCA -e NCCL_IB_GID_INDEX=3 -e NCCL_SOCKET_IFNAME=$IFACE -e GLOO_SOCKET_IFNAME=$IFACE -e VLLM_HOST_IP=$MYIP \
+  -e NCCL_DEBUG=WARN -e PYTHONFAULTHANDLER=1 ${ENVY[@]+"${ENVY[@]}"} \
+  --entrypoint vllm 1cat154-rdma:local \
+  serve /models/Qwen3.8-Flash-Next-NVFP4 --served-model-name flash-next $ROLE \
+  --tensor-parallel-size 4 --pipeline-parallel-size 2 --nnodes 2 --node-rank $RANK --master-addr 10.77.77.1 --master-port 29501 \
+  --dtype half --kv-cache-dtype float16 --max-model-len $LEN \
+  --max-num-seqs ${SEQS:-4} --max-num-batched-tokens 4096 --gpu-memory-utilization ${UTIL:-0.89} \
+  --attention-backend FLASH_ATTN_V100 --enable-prefix-caching --partial-prefix-cache \
+  --block-size 2048 --mamba-block-size 2048 --mixed-prefill-step-latency-ms 0 \
+  --mamba-ssm-cache-dtype float32 --language-model-only --trust-remote-code \
+  --enable-prompt-tokens-details --enable-auto-tool-choice --tool-call-parser qwen3_coder \
+  --reasoning-parser qwen3 --default-chat-template-kwargs '{"enable_thinking":false}' --seed 0 \
+  --kernel-config '{"sm70_hcx": true, "sm70_qsa_prep": true, "sm70_hcx_local_schedule": true, "qsa_host_kv": true, "qsa_host_kv_dtype": "fp8_e4m3", "qsa_host_kv_hot_dtype": "fp8_e4m3", "qsa_host_kv_hot_tokens": 32768, "qsa_host_kv_prefill_stage_tokens": 262144}' \
+  ${YARN[@]+"${YARN[@]}"} ${SPEC[@]+"${SPEC[@]}"}

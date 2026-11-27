@@ -6,7 +6,7 @@ Het korte antwoord: **ja voor 128k, en alleen met hybride architecturen (weinig 
 
 Gemeten op twee identieke machines: de **c4130** en de **c4140** (beide 4× Tesla V100-SXM2-32GB) — vandaar de repo-naam `c41xx`.
 
-**Nieuw (november 2026): [hoofdstuk 4](#️-hoofdstuk-4-8-v100-over-twee-machines).** Twee machines samen (8× V100, 256 GB) met DeepSeek-V4-Flash, en het productiemodel met een 1M-venster. Kort: het grotere model is slimmer en haalt 512k, maar is over twee machines te traag; een 1M-venster voor Qwen3.8-27B werkt op één machine, maar het inlezen boven 262k is 3–7× trager.
+**Nieuw (november 2026): [hoofdstuk 4](#️-hoofdstuk-4-8-v100-over-twee-machines).** Twee machines samen (8× V100, 256 GB) met DeepSeek-V4-Flash, en het productiemodel met een 1M-venster. Kort: Flash-Next over twee machines haalt 989k tokens in 6 minuten; DeepSeek-V4-Flash is daar te traag; een 1M-venster voor Qwen3.8-27B werkt op één machine, maar het inlezen boven 262k is 3–7× trager.
 
 📊 **[Bekijk het interactieve resultaten-dashboard →](https://sayfjawad.github.io/c41xx-llm-benchmarks/)**
 
@@ -25,7 +25,7 @@ Er is geen enkele winnaar op alle assen. De vraag was "Opus-klasse kwaliteit **�
 | ⚡ **Beste allrounder / productie** (snelheid × context × VRAM) | **Qwen3.8-27B NVFP4 + DFlash2 op 1Cat-vLLM**, officieel release-profiel (20 GB) | 39/43, **5/5 retrieval tot 253k tokens**, ~100 t/s op Nederlandse tekst en **350–390 t/s op code**, prefill 3.3–4.3k t/s, slechts 24.5 GB/GPU. Productiemodel op de c4130. |
 | 🥇 **200k context** (de expliciete doelstelling) | **Nemotron-3-Super-120B-A12B** (NVIDIA, 82.5 GB) | Het **enige 120B-klasse model dat 243k tokens serveert**, 42/43 batterij-score, 48 t/s. Alleen de 8/88 attention-lagen (Mamba-hybride) maken dit fysiek mogelijk. |
 | 🥈 **Snelste topkwaliteit op 128k** | **GPT-OSS-120B** (OpenAI, 63.4 GB) | 42/43, **110 t/s**, en dezelfde Opus-lijn. Maar `max_position_embeddings=131072` — géén 200k. |
-| 📏 **Context boven 262k** (8× V100, nov 2026) | **DeepSeek-V4-Flash** over twee machines | 41/43, Java-praktijktest 30/30 (hoogste), **5/5 bij 505k tokens**. Maar ~33 t/s per gebruiker en ~130 t/s totaal: te traag voor productie. Zie [hoofdstuk 4](#️-hoofdstuk-4-8-v100-over-twee-machines). |
+| 📏 **Context boven 262k** (8× V100, nov 2026) | **Qwen3.8-Flash-Next** over twee machines | 41/43, praktijktest 30/30 + 30/30, **5/5 bij 989k tokens in 6 min**, ~280–300 t/s totaal. Zie [hoofdstuk 4](#️-hoofdstuk-4-8-v100-over-twee-machines). |
 
 De crux zit in de **KV-cache-geometrie**, niet in modelkwaliteit: een dense 70B/72B-model kost **320 KiB/token** aan KV-cache (128k ≈ 43 GB aan KV alléén), terwijl een hybride Nemotron maar **6–8 KiB/token** kost (200k ≈ 1.6 GB). Zie [De hardware en de KV-les](#-de-hardware-en-de-kv-les).
 
@@ -233,11 +233,14 @@ Volledig verslag met opstellingen, commando's, meetfouten en lessen: **[8xV100-T
 | Configuratie | Batterij | Praktijktest Python / Java | Groter venster | 1 gebruiker | Totaal, 8 gebruikers |
 |---|---|---|---|---|---|
 | **2 nodes:** DeepSeek-V4-Flash, 1Cat 1.5.2 PP2×TP4 | 41/43 | 30/30 / **30/30** | 5/5 bij 505k (11,5 min) | 33 t/s (DSpark 5: 40–48) | ~130 t/s |
+| **2 nodes:** Qwen3.8-Flash-Next, 1Cat 1.5.4 PP2×TP4, venster 1M | **41/43** | 30/30 / **30/30** | **5/5 bij 989k (6 min)** | ~109–127 t/s | ~279 t/s |
 | **1 node:** Qwen3.8-27B + DFlash2, 1Cat 1.5.4, productie-instellingen | – | 30/30 / 28/30 | – (262k) | ~105 t/s | ~248 t/s |
 | **1 node:** idem + YaRN, venster 1M | – | 30/30 / 29/30 | 5/5 bij 506k (68 min) | ~107 t/s | ~249 t/s |
 | Productie (c4130, oude build) | 39/43 | 30/30 / 28/30 | – (262k) | ~100 NL, 350–390 code | ~190 (okt.) |
 
 **Conclusie:**
+- **Flash-Next over twee nodes** is de eerste opstelling die een venster tot 1M bruikbaar maakt: 506k in 2 min, 989k in 6 min,
+  41/43. Kost 8 GPU's; op code blijft de 27B sneller. Draait als [service](scripts/multinode/flashnext-service/).
 - **V4-Flash** is slimmer en haalt 512k, maar over twee machines te traag. 1Cat meldt 73,5 t/s op één machine met 8 GPU's;
   wij halen 33, waarschijnlijk door de link tussen de pipeline-stappen.
 - **Een 1M-venster voor het productiemodel werkt op één machine** en kost niets op korte chat, maar het inlezen van grote invoer
