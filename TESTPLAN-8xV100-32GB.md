@@ -28,18 +28,83 @@ meldt voor hetzelfde profiel 479 t/s (8K, 8 gelijktijdig) en 304 t/s (64K, 4 gel
 
 Ruwe data: [`results/2026-11-26-nacht-c4140-c4130-2/`](results/2026-11-26-nacht-c4140-c4130-2/).
 
+> **Correctie 2026-11-27:** deze tabel is achterhaald; zie [Vervolgmetingen 26–27 november](#vervolgmetingen-2627-november).
+> De Java-score 20/30 was een scorefout (V4-Flash: 30/30), de 440k-fout was geheugen (opgelost), en DSpark stond in deze
+> run nooit aan (verouderd startscript op de nodes).
+
 | | V4-Flash, 8× V100 | Productie Qwen 27B + DFlash2 | Criterium |
 |---|---|---|---|
 | 43-puntsbatterij | 41/43 | 39/43 | 2: onderscheidt niet |
-| Java-praktijktest | **20/30** | 28/30 (Flash-Next 1 node: 29/30) | 2: **niet gehaald** |
-| Naalden | 5/5 tot 253k; **440k: HTTP 500**, 860k: server weg | 5/5 tot 253k | 1: **niet gehaald** |
+| Java-praktijktest | ~~20/30~~ **30/30** na herscoring | 28/30 (Flash-Next 1 node: 29/30) | 2: gehaald |
+| Naalden | 5/5 tot 253k; 440k: HTTP 500 (OOM, opgelost) | 5/5 tot 253k | zie vervolg |
 | Eén gebruiker | 31–33 t/s | ~100 NL, 350–390 code | 3: **niet gehaald** |
 | Totaal 8 gebruikers | 139–168 t/s | 300–550 | 3: **niet gehaald** |
-| DSpark 3/5 | geen winst bij één gebruiker | | zie hieronder |
+| DSpark 3/5 | ~~geen winst~~ stond niet aan | | zie vervolg |
 
 Fouten in de run zelf: Flash-Next kreeg zijn startscript niet op c4140; Qwen 27B + DFlash2 liep vast op geheugen
 (`--gpu-memory-utilization 0.90`, 64 slots). Beide waren single-node en vallen buiten het doel. Bij de herhaling bleek
 verder: Flash-Next accepteert alleen MTP (geen DFlash2), en 512k/1M passen niet met de gebruikte geheugeninstelling.
+
+## Vervolgmetingen 26–27 november
+
+Ruwe data: [`results/2026-11-27-vervolg-c4140-c4130-2/`](results/2026-11-27-vervolg-c4140-c4130-2/).
+
+**Meetfouten gevonden en hersteld**
+
+1. `model-node.sh` op de nodes was een oudere kopie zonder `--speculative-config`: alle DSpark-runs van de nachtrun draaiden
+   **zonder** speculatie. Het script controleert nu vóór het meten dat de server de speculatie echt heeft.
+2. De praktijktest telde een batch als 0/10 als het model de vorm `N: 1: antwoord` letterlijk overnam. Herscoord met een
+   tolerante parser (`bench_repo.py` aangepast): V4-Flash Java **30/30** in alle runs; overige modellen ongewijzigd.
+
+**DeepSeek-V4-Flash, PP2×TP4 over twee nodes (1Cat 1.5.2)**
+
+| | NVFP4 (nvidia) | Officieel FP8 + MXFP4, zonder spec | Officieel + DSpark 5 (probabilistisch) |
+|---|---|---|---|
+| 1 gebruiker, 4k / 32k / 131k (t/s) | 33,2 / 32,0 / 31,3 | 33,7 / 32,2 / 31,5 | **40,8 / 47,9 / 40,0** |
+| Chat totaal 4 / 8 gebruikers | 84 / 139 | 85 / 132 | 53 / – (4 slots) |
+| Gemiddelde acceptatielengte | | | ~3,0 (2,4–3,9) |
+| Python / Java | 30/30, 30/30 | 30/30, 30/30 | 30/30, 30/30 |
+| Naalden 440k (505.147 tokens) | 5/5, 11,5 min (`--gpu-memory-utilization 0.90`) | | |
+
+- 440k faalde eerst door OOM in de sparse-attention-indexer bij prefill (`0.97` liet 187 MiB vrij); bij `0.90` 5/5.
+- DSpark werkt **niet** met het NVFP4-checkpoint (drafter-MoE-vorm 4096/2048/256/6 niet gevalideerd in 1Cat, ook niet op
+  `main`); wel met het officiële checkpoint. De drafter heeft `kv_cache_dtype: fp8_e4m3` nodig.
+- Met DSpark kost stage 2 (c4130-2, met drafter) 8,3 GB CUDA-graphs per GPU bij 8 slots; 64 tokens gaf nog −0,6 GB KV;
+  pas bij 4 slots en graphs tot 32 tokens start het (505k KV-tokens).
+- DSpark: +20–50% voor één gebruiker, maar **trager** bij 4 gelijktijdige gebruikers (53 tegen 85 t/s).
+- Het checkpointformaat verklaart het verschil met de gemelde 73,5 t/s niet. Waarschijnlijkste oorzaak: 1Cat mat op één
+  machine met 8 GPU's, wij over 100G tussen twee machines (NCCL 7 GB/s). Niet bewezen.
+
+**Qwen3.8-27B NVFP4 + DFlash2 op c4130-2 alleen (4 GPU's), 1Cat 1.5.4**
+
+Productie-instellingen (`0.80`, 4 slots), eigen 1.5.4-image met RDMA. Voor 1M: YaRN factor 4 (`--hf-overrides`), drafter
+met YaRN-config (eigen kopie van `incoai/Qwen3.8-27B-DFlash2` met aangepaste `rope_parameters`; de door 1Cat gebruikte
+`Yarn4x`-drafter is niet publiek), `0.83`.
+
+| | Productie (oude build) | 1.5.4, 262k | 1.5.4, YaRN, venster 1M |
+|---|---|---|---|
+| KV-capaciteit | | 1,6M tokens | 2,0M tokens |
+| Chat totaal 4 / 8 / 16 gebruikers | ~190 (okt.) | 248 / 246 / 248 | 246 / 249 / 246 |
+| RAG ~6k totaal 4 / 16 | ~90 | 100 / 104 | 81 / 77 |
+| Eerste token, nieuw 32k / 131k | 8,0 / 46 s | 7,4 / 41 s | **20,8 / 277 s** |
+| Praktijktest, eerste batch (~190k tokens) | 80–123 s | 69 s | **589 s** |
+| Python / Java | 30/30, 28/30 | 30/30, 28/30 | 30/30, 29/30 |
+| Naalden 440k (506.217 tokens) | | | **5/5**, 68 min |
+| Naalden 860k | | | afgebroken na 2 uur (client-timeout) |
+| Vervolgvraag op 422k-document | | | eerste 50 min, vervolg 56 s |
+
+- 1.5.4 met de productie-instellingen is al beter dan de huidige productie (chat ~248 t/s totaal), bij gelijke kwaliteit.
+- Het 1M-venster kost niets op korte chat, maar maakt **prefill 3–7× trager**. Alle SM70-versnellingspaden staan aan;
+  de long-context-route meldt `capability=262144`. 1Cat PR #1425 mat alleen decode met een 1M-venster. Melden bij 1Cat.
+
+**Stand tegenover de criteria**
+
+| Criterium | V4-Flash, 2 nodes | Qwen 27B, YaRN 1M, 1 node |
+|---|---|---|
+| 1 Context > 262k | 5/5 bij 505k (11,5 min); 1M niet getest | 5/5 bij 506k (68 min); 860k niet gehaald |
+| 2 Kwaliteit | Java 30/30 (beste) | Java 29/30 |
+| 3 Snelheid | **niet gehaald**: 34–48 t/s één gebruiker, ~130 totaal | chat gehaald; lange prefill **niet** |
+| 4 Scope (8 GPU's nodig) | ja | nee (één node) |
 
 ## Wat de 1Cat-repo zegt (gelezen 2026-11-26, `main` `44708bdb95`, laatste tag v1.5.4)
 
