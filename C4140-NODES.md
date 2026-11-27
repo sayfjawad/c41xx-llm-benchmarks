@@ -2,7 +2,7 @@
 
 Uitbreiding op de c4130-rapporten. Dezelfde 43-punts batterij ([METHODOLOGY.md](METHODOLOGY.md)), maar nu op twee Dell PowerEdge C4140's die via een directe 100 GbE-link aan elkaar hangen. Alle runs eisen een **context van minimaal 262.144 tokens**, behalve de 1Cat-run over twee nodes (64k, zie sectie 4).
 
-Gemeten op 8–9 november 2026.
+Gemeten op 8–9 november 2026. Vervolg met 8× V100-32GB (c4140 + c4130-2): [8xV100-TWEE-NODES.md](8xV100-TWEE-NODES.md).
 
 ## 1. Hardware
 

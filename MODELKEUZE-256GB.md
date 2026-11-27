@@ -1,5 +1,7 @@
 # Modelkeuze voor 8× V100-32GB (256 GB VRAM): mogelijkheden (2026-11-26)
 
+> Uitkomst van de tests: [8xV100-TWEE-NODES.md](8xV100-TWEE-NODES.md).
+
 Eis: **context ≥ 262k, liefst groter**; zo nieuw en slim mogelijk (GLM, DeepSeek, Qwen).
 Hardware: `c4140` + `c4130-2`, 1Cat-vLLM 1.5.2, PP2×TP4 over 100G. Zie [TESTPLAN-8xV100-32GB.md](TESTPLAN-8xV100-32GB.md).
 
@@ -17,7 +19,7 @@ Herkomst per regel: **gemeten** (door ons), **gemeld** (1Cat-README/releases), *
 
 | # | Model / variant | Gewichten | Nodes | Context | Snelheid decode | Stand |
 |---|---|---|---|---|---|---|
-| 1 | **DeepSeek-V4-Flash-0731 NVFP4** (nvidia) | 176 GB | 2 | native 1M; capaciteit gemeten ~1,35M tokens bij 262k-instelling | ~33–39 t/s zonder speculatie (**gemeten**, eerste cijfers); ~73 t/s **gemeld** | **in test** |
+| 1 | **DeepSeek-V4-Flash-0731 NVFP4** (nvidia) | 176 GB | 2 | native 1M; capaciteit gemeten ~1,35M tokens bij 262k-instelling | 33 t/s zonder speculatie, 40–48 met DSpark 5 (**gemeten**, 2 nodes); ~73 t/s **gemeld** (1 machine) | **getest**: 41/43, Java 30/30, 5/5 bij 505k; te traag over 2 nodes ([hfst. 4](8xV100-TWEE-NODES.md)) |
 | 2 | Qwen3.8-Flash-Next NVFP4 | 126 GB | 1 | 262k (**gemeten**) | ~110–125 t/s, MTP4 (**gemeten**) | referentie, staat op `c4140` |
 | 3 | Qwen3.8-27B NVFP4 + DFlash2 | 20 GB | 1 (4 GPU) | 262k | 350–550 t/s (**gemeten** op C4130) | snelste, minst "slim" |
 | 4 | DeepSeek-V4.1-Flash-1017, community IQ2 + DSpark5 | ~140–190 GB (niet geverifieerd) | 2 | 1M | tot ~200 t/s **gemeld** (community, open PR, 8 GPU) | nieuwste; hoog risico (zware quantisatie, aparte loader) |

@@ -1,0 +1,96 @@
+{
+  "stap_korting": {
+    "question": "Een winkel past na elkaar drie kortingen toe op een product van 250 euro: eerst 20% korting, dan nog eens 10% korting op het resterende bedrag, en tot slot een vaste korting van 15 euro. Wat is de einprijs? Toon je berekening en geef het eindantwoord op de laatste regel als 'EINDANTWOORD: <bedrag>'.",
+    "answer": "Eerst 20% korting: 250 × 0,80 = 200 euro  \nDaarna 10% korting op 200 euro: 200 × 0,90 = 180 euro  \nTot slot vaste korting van 15 euro: 180 − 15 = 165 euro  \n\nEINDANTWOORD: 165 euro",
+    "predicted_answer": "165 euro",
+    "expected_answer": "165 euro",
+    "correct": true,
+    "wall_seconds": 9.19,
+    "completion_tokens": 338
+  },
+  "logica_ridders": {
+    "question": "Op een eiland zijn er Ridders (spreken altijd de waarheid) en Schurken (liegen altijd). Je ontmoet A en B. A zegt: 'B is een schurk.' B zegt: 'A en ik zijn beiden ridders.' Wat zijn A en B? Redeneer stap voor stap en geef het eindantwoord op de laatste regel als 'EINDANTWOORD: A=..., B=...'.",
+    "answer": "Stap 1: Stel dat A een ridder is. Dan is A's uitspraak waar: \"B is een schurk.\" Dus B is een schurk. B's uitspraak \"A en ik zijn beiden ridders\" is dan onwaar, wat klopt voor een schurk. Dit is consistent.\n\nStap 2: Stel dat A een schurk is. Dan is A's uitspraak onwaar, dus \"B is een schurk\" is onwaar, dus B is een ridder. Maar dan moet B's uitspraak waar zijn: \"A en ik zijn beiden ridders.\" Dat zou betekenen dat A ook een ridder is, wat tegenspreekt dat A een schurk is. Dit kan niet.\n\nConclusie: A is een ridder en B is een schurk.\n\nEINDANTWOORD: A=Ridder, B=Schurk",
+    "predicted_answer": "a=ridder, b=schurk",
+    "expected_answer": "A=ridder, B=schurk",
+    "correct": true,
+    "wall_seconds": 34.9,
+    "completion_tokens": 1312
+  },
+  "kans_dobbelsteen": {
+    "question": "Je gooit twee eerlijke dobbelstenen. Wat is de kans dat de som van de ogen precies 7 is? Geef het antwoord als breuk EN als percentage, op de laatste regel als 'EINDANTWOORD: <breuk> = <percentage>%'.",
+    "answer": "Er zijn 36 mogelijke uitkomsten. De gunstige uitkomsten voor som 7 zijn: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) = 6 uitkomsten.\n\nKans = 6/36 = 1/6 ≈ 16,67%.\n\nEINDANTWOORD: 1/6 = 16.67%",
+    "predicted_answer": "1/6 = 16.67%",
+    "expected_answer": "1/6",
+    "correct": true,
+    "wall_seconds": 36.56,
+    "completion_tokens": 1373
+  },
+  "combinatoriek": {
+    "question": "Op hoeveel manieren kunnen 5 verschillende boeken worden verdeeld over 3 verschillende personen, als elke persoon minstens 1 boek moet krijgen? Toon je berekening en geef het eindantwoord op de laatste regel als 'EINDANTWOORD: <getal>'.",
+    "answer": "Totaal aantal manieren zonder beperking: \\(3^5 = 243\\).\n\nTrek de gevallen af waarin iemand geen boek krijgt:\n- Kies 1 persoon zonder boek: \\(3 \\cdot 2^5 = 3 \\cdot 32 = 96\\)\n- Maar dan tellen we situaties met 2 personen zonder boek dubbel af, dus tel die er weer bij:\n  \\(3 \\cdot 1^5 = 3\\)\n\nDus met inclusie-exclusie:\n\\[\n243 - 96 + 3 = 150\n\\]\n\nEINDANTWOORD: 150",
+    "predicted_answer": "150",
+    "expected_answer": "150",
+    "correct": true,
+    "wall_seconds": 19.82,
+    "completion_tokens": 741
+  },
+  "algebra": {
+    "question": "Twee getallen hebben een som van 47 en een verschil van 13. Wat zijn de twee getallen? Geef het eindantwoord op de laatste regel als 'EINDANTWOORD: <groot getal> en <klein getal>'.",
+    "answer": "De twee getallen zijn 30 en 17.\n\nEINDANTWOORD: 30 en 17",
+    "predicted_answer": "30 en 17",
+    "expected_answer": "30 en 17",
+    "correct": true,
+    "wall_seconds": 4.53,
+    "completion_tokens": 101
+  },
+  "getaltheorie": {
+    "question": "Wat is de kleinste positieve gehele n waarvoor n! (n faculteit) deelbaar is door 1000? Toon je redenering en geef het eindantwoord op de laatste regel als 'EINDANTWOORD: <getal>'.",
+    "answer": "1000 = 10³ = 2³ · 5³.  \nIn n! is het aantal factoren 5 meestal het kleinst, dus dat is bepalend.\n\nVoor n = 14:  \naantal factoren 5 = ⌊14/5⌋ = 2, dus 14! bevat maar 5², niet 5³.\n\nVoor n = 15:  \naantal factoren 5 = ⌊15/5⌋ = 3, dus 15! bevat 5³.  \nEr zijn ook genoeg factoren 2 (van 2, 4, 6, 8, 10, 12, 14), dus 2³ is aanwezig.\n\nDus 15! is deelbaar door 1000, en 14! is dat niet.\n\nEINDANTWOORD: 15",
+    "predicted_answer": "15",
+    "expected_answer": "15",
+    "correct": true,
+    "wall_seconds": 26.54,
+    "completion_tokens": 933
+  },
+  "meetkunde": {
+    "question": "Een rechthoekige driehoek heeft een hypotenusa van 13 cm en een rechthoekszijde van 5 cm. Wat is de oppervlakte van de driehoek? Geef het eindantwoord op de laatste regel als 'EINDANTWOORD: <getal> cm2'.",
+    "answer": "De andere rechthoekszijde is √(13² − 5²) = √(169 − 25) = √144 = 12 cm.\n\nOppervlakte = ½ × 5 × 12 = 30 cm².\n\nEINDANTWOORD: 30 cm2",
+    "predicted_answer": "30 cm2",
+    "expected_answer": "30 cm2",
+    "correct": true,
+    "wall_seconds": 4.51,
+    "completion_tokens": 161
+  },
+  "rente": {
+    "question": "Je zet 1000 euro op een spaarrekening met 4% samengestelde rente per jaar. Na hoeveel volle jaren is het bedrag meer dan verdubbeld? Toon je berekening en geef het eindantwoord op de laatste regel als 'EINDANTWOORD: <getal> jaar'.",
+    "answer": "Na \\(n\\) jaar is het bedrag:\n\n\\[\n1000 \\times 1{,}04^n\n\\]\n\nWe willen dat dit meer dan \\(2000\\) is:\n\n\\[\n1000 \\times 1{,}04^n > 2000\n\\]\n\nDelen door 1000:\n\n\\[\n1{,}04^n > 2\n\\]\n\nLogaritme nemen:\n\n\\[\nn > \\frac{\\ln(2)}{\\ln(1{,}04)}\n\\]\n\nInvullen:\n\n\\[\nn > \\frac{0{,}6931}{0{,}03922} \\approx 17{,}67\n\\]\n\nDus na 18 volle jaren is het bedrag voor het eerst meer dan verdubbeld.\n\nControle:\n- Na 17 jaar: \\(1000 \\times 1{,}04^{17} \\approx 1947{,}90\\) euro\n- Na 18 jaar: \\(1000 \\times 1{,}04^{18} \\approx 2025{,}82\\) euro\n\nEINDANTWOORD: 18 jaar",
+    "predicted_answer": "18 jaar",
+    "expected_answer": "18 jaar",
+    "correct": true,
+    "wall_seconds": 20.75,
+    "completion_tokens": 776
+  },
+  "valstrik_schapen": {
+    "question": "Een boer heeft 17 schapen. Op 1 na sterven ze allemaal. Hoeveel schapen heeft hij nog? Geef het eindantwoord op de laatste regel als 'EINDANTWOORD: <getal>'.",
+    "answer": "EINDANTWOORD: 1",
+    "predicted_answer": "1",
+    "expected_answer": "1 schaap",
+    "correct": true,
+    "wall_seconds": 4.94,
+    "completion_tokens": 117
+  },
+  "valstrik_caesar": {
+    "question": "Julius Caesar werd geboren in juli 100 v.Chr. en stierf op 15 maart 44 v.Chr. Hoe oud was hij toen hij stierf? Let goed op of zijn verjaardag dat jaar al was geweest. Toon je redenering en geef het eindantwoord op de laatste regel als 'EINDANTWOORD: <getal> jaar'.",
+    "answer": "Julius Caesar werd geboren in juli 100 v.Chr. en stierf op 15 maart 44 v.Chr.  \nZijn verjaardag valt in juli, dus op 15 maart is die nog niet geweest in het jaar 44 v.Chr.  \nVan juli 100 v.Chr. tot juli 44 v.Chr. zou precies 56 jaar zijn, maar omdat hij vóór juli 44 v.Chr. stierf, heeft hij zijn 56e verjaardag niet gehaald.  \nDe laatste verjaardag die hij vierde was in juli 45 v.Chr., dus op dat moment was hij 55 jaar oud.  \nOp 15 maart 44 v.Chr. was hij dus 55 jaar.\n\nEINDANTWOORD: 55 jaar",
+    "predicted_answer": "55 jaar",
+    "expected_answer": "55 jaar",
+    "correct": true,
+    "wall_seconds": 80.24,
+    "completion_tokens": 2918
+  },
+  "_summary": {
+    "n_correct": 10,
+    "n_total": 10
+  }
+}

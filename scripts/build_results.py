@@ -140,6 +140,13 @@ METADATA = {
         "disk_gb": 20.0, "ctx_cap": 65536,
         "verdict": "1Cat draait over twee nodes, maar decode is ~15% trager dan op één node.",
         "notes": "Bewijs van functionaliteit op 64k; tools/kennis/rekenen herhaald met correcte flags. Zie C4140-NODES.md.",
+    },    "c4140+c4130-2-deepseek-v4-flash-nvfp4-262k": {
+        "name": "DeepSeek-V4-Flash-0731 NVFP4 (2 nodes, 8x V100, 1Cat PP2xTP4, 262k)", "publisher": "DeepSeek",
+        "hf_repo": "nvidia/DeepSeek-V4-Flash-0731-NVFP4", "quant": "NVFP4 experts + FP8 (ModelOpt)",
+        "params_total_b": 284, "params_active_b": 13, "architecture": "MoE met sparse MLA — 1Cat-vLLM PP2xTP4 over 100GbE RoCE (c4140 + c4130-2)",
+        "disk_gb": 176.0, "ctx_cap": 262144,
+        "verdict": "Slimste in de praktijktest (Java 30/30) en 5/5 bij 505k tokens, maar over twee machines te traag: ~33 t/s, ~130 t/s totaal bij 8 gebruikers.",
+        "notes": "41/43. Sweep 5/5 tot 253k; met 512k-venster en geheugen 0.90 ook 5/5 bij 505.147 tokens (11,5 min tot eerste token). DSpark 5 (officieel checkpoint): +20-50% voor één gebruiker, trager bij 4. Parameters geschat uit config.json (277B in experts; ~7,6B actief in experts plus attentie). Zie 8xV100-TWEE-NODES.md.",
     },
 }
 
@@ -258,7 +265,7 @@ def main():
             "memory_gb": 128,
             "gpu_addressable_gb": 128,
             "bandwidth_gbps": 900,
-            "last_updated": "2026-10-10",
+            "last_updated": "2026-11-27",
             "test_categories": [
                 {"id": "speed", "label": "Snelheid", "tool": "llama-bench / server timings"},
                 {"id": "hard4", "label": "Zware taken (4)", "desc": "multi-stap redeneren, LRU-cache coding, notulen-structurering, strikte JSON-instructies"},

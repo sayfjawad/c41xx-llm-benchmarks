@@ -6,6 +6,8 @@ Het korte antwoord: **ja voor 128k, en alleen met hybride architecturen (weinig 
 
 Gemeten op twee identieke machines: de **c4130** en de **c4140** (beide 4× Tesla V100-SXM2-32GB) — vandaar de repo-naam `c41xx`.
 
+**Nieuw (november 2026): [hoofdstuk 4](#️-hoofdstuk-4-8-v100-over-twee-machines).** Twee machines samen (8× V100, 256 GB) met DeepSeek-V4-Flash, en het productiemodel met een 1M-venster. Kort: het grotere model is slimmer en haalt 512k, maar is over twee machines te traag; een 1M-venster voor Qwen3.8-27B werkt op één machine, maar het inlezen boven 262k is 3–7× trager.
+
 📊 **[Bekijk het interactieve resultaten-dashboard →](https://sayfjawad.github.io/c41xx-llm-benchmarks/)**
 
 [![Pages Build](https://github.com/sayfjawad/c41xx-llm-benchmarks/actions/workflows/deploy.yml/badge.svg)](https://github.com/sayfjawad/c41xx-llm-benchmarks/actions/workflows/deploy.yml)
@@ -23,6 +25,7 @@ Er is geen enkele winnaar op alle assen. De vraag was "Opus-klasse kwaliteit **�
 | ⚡ **Beste allrounder / productie** (snelheid × context × VRAM) | **Qwen3.8-27B NVFP4 + DFlash2 op 1Cat-vLLM**, officieel release-profiel (20 GB) | 39/43, **5/5 retrieval tot 253k tokens**, ~100 t/s op Nederlandse tekst en **350–390 t/s op code**, prefill 3.3–4.3k t/s, slechts 24.5 GB/GPU. Productiemodel op de c4130. |
 | 🥇 **200k context** (de expliciete doelstelling) | **Nemotron-3-Super-120B-A12B** (NVIDIA, 82.5 GB) | Het **enige 120B-klasse model dat 243k tokens serveert**, 42/43 batterij-score, 48 t/s. Alleen de 8/88 attention-lagen (Mamba-hybride) maken dit fysiek mogelijk. |
 | 🥈 **Snelste topkwaliteit op 128k** | **GPT-OSS-120B** (OpenAI, 63.4 GB) | 42/43, **110 t/s**, en dezelfde Opus-lijn. Maar `max_position_embeddings=131072` — géén 200k. |
+| 📏 **Context boven 262k** (8× V100, nov 2026) | **DeepSeek-V4-Flash** over twee machines | 41/43, Java-praktijktest 30/30 (hoogste), **5/5 bij 505k tokens**. Maar ~33 t/s per gebruiker en ~130 t/s totaal: te traag voor productie. Zie [hoofdstuk 4](#️-hoofdstuk-4-8-v100-over-twee-machines). |
 
 De crux zit in de **KV-cache-geometrie**, niet in modelkwaliteit: een dense 70B/72B-model kost **320 KiB/token** aan KV-cache (128k ≈ 43 GB aan KV alléén), terwijl een hybride Nemotron maar **6–8 KiB/token** kost (200k ≈ 1.6 GB). Zie [De hardware en de KV-les](#-de-hardware-en-de-kv-les).
 
@@ -37,6 +40,7 @@ De crux zit in de **KV-cache-geometrie**, niet in modelkwaliteit: een dense 70B/
 5. [Het verhaal](#-het-verhaal)
 6. [Belangrijkste lessen](#-belangrijkste-lessen)
 7. [Hoofdstuk 3: c4140 en c4140-2](#️️-hoofdstuk-3-c4140-en-c4140-2-single-node-en-twee-nodes)
+7. [Hoofdstuk 4: 8× V100 over twee machines](#️-hoofdstuk-4-8-v100-over-twee-machines)
 8. [Verkenning: 750B-MoE via expert-offload (niet gemeten)](#-verkenning-750b-moe-via-expert-offload-niet-gemeten)
 8. [Hoeveel schijfruimte heb je nodig?](#-hoeveel-schijfruimte-heb-je-nodig)
 9. [Zelf reproduceren](#-zelf-reproduceren)
@@ -201,6 +205,10 @@ De eerste ronde concludeerde dat llama.cpp de enige praktische runtime op sm_70 
 8. **Speculatieve decoding maakt snelheid taal- en tekstafhankelijk.** Dezelfde server deed 350–390 t/s op Engelse code en ~97 t/s op Nederlandse proza. Meet met je eigen soort tekst, niet met de demo-prompt van de leverancier.
 9. **Tel tokens, niet stream-chunks.** Bij speculatieve decoding kan één SSE-chunk meerdere geaccepteerde tokens bevatten. Neem `usage.completion_tokens` (`stream_options.include_usage`) als bron — anders meet je een ondergrens (zie de 124 t/s-meting).
 10. **Test met gelijktijdige gebruikers vóór je naar productie gaat.** De volledige single-user-batterij (39/43, 5/5 tot 253k) liet niets zien van de kernel-crash die pas bij 10 gelijktijdige lange prompts optrad. Een officieel "release-profiel" is gevalideerd op het contract van de leverancier, niet op jouw verkeer.
+11. **Controleer dat de server krijgt wat je denkt.** Een verouderde kopie van het startscript op de nodes liet alle DSpark-runs van een nachtrun zonder speculatie draaien; "DSpark helpt niet" was dus nooit gemeten. Kijk in het engine-log (`speculative_config=…`) en in `docker inspect`, en vergelijk scripts op de nodes met md5.
+12. **Lees de antwoorden voordat je een score gelooft.** Een scorer die het voorvoegsel `N:` niet verwachtte, gaf V4-Flash 20/30 waar het 30/30 was. Juist een uitschieter naar beneden verdient een blik op de ruwe antwoorden.
+13. **Een groter venster is meer dan een instelling.** V4-Flash faalde bij 440k niet op het model maar op prefill-geheugen (`--gpu-memory-utilization 0.97` → 0.90). Qwen met YaRN haalt 5/5 bij 506k, maar 1Cat leest boven 262k 3–7× trager in. Meet de tijd tot het eerste antwoord, niet alleen of het antwoord klopt.
+14. **Twee machines met een netwerklink zijn geen machine met 8 GPU's.** Pipeline-parallel over 100G (NCCL 7 GB/s) halveert de decode ten opzichte van wat 1Cat op één 8-GPU-machine meldt. Gebruik een tweede machine liever als tweede kopie, tenzij het model echt niet op één machine past.
 
 ## 🖥️🖥️ Hoofdstuk 3: c4140 en c4140-2, single-node en twee nodes
 
@@ -215,6 +223,26 @@ Twee extra Dell PowerEdge C4140's (c4140: 4×V100-32GB, c4140-2: 4×V100-16GB) m
 | 2 nodes: Qwen3.8-27B, 1Cat PP2×TP4 (64k) | 4/4 | 6/6 | 5/5 | 4/4 | 11/14 | 10/10 | 58k | 41–51 |
 
 **Conclusie:** bij een eis van 262k context is **één c4140 met Flash-Next** de beste verhouding tussen kwaliteit en snelheid. Twee nodes maken grotere modellen mogelijk (397B, GLM-5.3), maar kosten ~8× aan decode-snelheid bij gelijke kwaliteit. 1Cat werkt over twee nodes via RoCE (NCCL 11,7 GB/s busbw, alleen met een image dat `libibverbs` bevat), maar is voor modellen die op één node passen 15% trager in decode.
+
+## 🖥️ Hoofdstuk 4: 8× V100 over twee machines
+
+De c4140 en de teruggehaalde c4130-2 (elk 4× V100-SXM2-32GB) over een directe 100G-link: samen 256 GB VRAM. De vraag was of een
+slimmer model dat beide machines nodig heeft een groter venster dan productie (262k) geeft, zonder kwaliteit of snelheid te verliezen.
+Volledig verslag met opstellingen, commando's, meetfouten en lessen: **[8xV100-TWEE-NODES.md](8xV100-TWEE-NODES.md)**.
+
+| Configuratie | Batterij | Praktijktest Python / Java | Groter venster | 1 gebruiker | Totaal, 8 gebruikers |
+|---|---|---|---|---|---|
+| **2 nodes:** DeepSeek-V4-Flash, 1Cat 1.5.2 PP2×TP4 | 41/43 | 30/30 / **30/30** | 5/5 bij 505k (11,5 min) | 33 t/s (DSpark 5: 40–48) | ~130 t/s |
+| **1 node:** Qwen3.8-27B + DFlash2, 1Cat 1.5.4, productie-instellingen | – | 30/30 / 28/30 | – (262k) | ~105 t/s | ~248 t/s |
+| **1 node:** idem + YaRN, venster 1M | – | 30/30 / 29/30 | 5/5 bij 506k (68 min) | ~107 t/s | ~249 t/s |
+| Productie (c4130, oude build) | 39/43 | 30/30 / 28/30 | – (262k) | ~100 NL, 350–390 code | ~190 (okt.) |
+
+**Conclusie:**
+- **V4-Flash** is slimmer en haalt 512k, maar over twee machines te traag. 1Cat meldt 73,5 t/s op één machine met 8 GPU's;
+  wij halen 33, waarschijnlijk door de link tussen de pipeline-stappen.
+- **Een 1M-venster voor het productiemodel werkt op één machine** en kost niets op korte chat, maar het inlezen van grote invoer
+  is 3–7× trager zodra het venster groter is dan 262k.
+- **1Cat 1.5.4 met de huidige productie-instellingen** levert ~248 t/s totaal bij gelijke kwaliteit.
 
 ## 🔭 Verkenning: 750B-MoE via expert-offload (niet gemeten)
 
@@ -278,8 +306,9 @@ De exacte 1Cat-serverflags staan in [METHODOLOGY.md](METHODOLOGY.md#1cat-vllm-op
 ## 📚 Bronnen
 
 - Modelgewichten: [Hugging Face](https://huggingface.co) — GGUF-conversies van [unsloth](https://huggingface.co/unsloth), [ggml-org](https://huggingface.co/ggml-org) en [bartowski](https://huggingface.co/bartowski)
-- Inference-engines: [`llama.cpp`](https://github.com/ggml-org/llama.cpp) (`llama-server`, `llama-bench`) en [1Cat-vLLM](https://github.com/1CatAI/1Cat-vLLM) v1.5.1 (V100/sm_70-fork van vLLM)
+- Inference-engines: [`llama.cpp`](https://github.com/ggml-org/llama.cpp) (`llama-server`, `llama-bench`) en [1Cat-vLLM](https://github.com/1CatAI/1Cat-vLLM) v1.5.1, v1.5.2 en v1.5.4 (V100/sm_70-fork van vLLM)
 - vLLM-checkpoints: [QUASAR-QAT/Qwen3.8-27B-QUASAR-NVFP4](https://huggingface.co/QUASAR-QAT/Qwen3.8-27B-QUASAR-NVFP4) + drafter [incoai/Qwen3.8-27B-DFlash2](https://huggingface.co/incoai/Qwen3.8-27B-DFlash2)
+- 8× V100-checkpoints: [nvidia/DeepSeek-V4-Flash-0731-NVFP4](https://huggingface.co/nvidia/DeepSeek-V4-Flash-0731-NVFP4) en [deepseek-ai/DeepSeek-V4-Flash-0731](https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731)
 - Modelverificatie: officiële Hugging Face API — expliciet niet via web-scraping of blogs
 - Open bug: [llama.cpp #27756](https://github.com/ggml-org/llama.cpp/issues/27756) (Qwen3.8 stille EOS boven ~130k)
 

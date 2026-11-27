@@ -1,5 +1,7 @@
 # 8× V100-32GB over c4140 + c4130-2: testlog (2026-11-26)
 
+> Dit is het chronologische log, inclusief achterhaalde tussenstanden. Het eindverslag staat in [8xV100-TWEE-NODES.md](8xV100-TWEE-NODES.md).
+
 Uitvoering van het testplan "LLM-inferentie op 2× C4140" (Sayf, 2026-11-26), met twee afwijkingen in de hardware:
 node 2 is **c4130-2** (Dell **C4130**, 128 GB RAM) in plaats van een C4140; node 1 is **c4140** (320 GB RAM).
 c4140-2 (4×16 GB) doet niet mee en houdt de scrib-r-productieworkers. ECC-test en burn-in van c4140: **overgeslagen** (besluit Sayf).

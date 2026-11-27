@@ -253,3 +253,63 @@ Verschil met het release-profiel: `--kv-cache-dtype fp8_e5m2`, `--max-model-len 
 - **Servervoorwaarden:** vLLM-servers moeten `--enable-auto-tool-choice --tool-call-parser <parser> --reasoning-parser <parser>` hebben, anders geeft de toolstest 0/4 (HTTP 400).
 - **Snelheid bij llama-server:** `bench_vllm_speed.py` gebruikt `/tokenize` van vLLM; voor llama.cpp worden de prefill/decode-timings uit de sweep gebruikt.
 - Nieuwe resultaten worden gegenereerd met `scripts/run_vllm_battery.sh`; zie [C4140-NODES.md](C4140-NODES.md).
+
+## Aanvullingen voor de 8× V100-runs (nov 2026)
+
+Zie [8xV100-TWEE-NODES.md](8xV100-TWEE-NODES.md) voor de opstellingen en resultaten.
+
+### Praktijktest (`scripts/bench_repo.py`)
+
+De 43-puntsbatterij onderscheidt grote modellen nauwelijks meer. De praktijktest stelt vragen over een echte codebase in
+één prompt:
+
+- **Corpus:** documentatie en code van een eigen project, ~190k tokens, plus een tweede set van Java/Kotlin-projecten
+  (~195k tokens). Bestanden met geheimen worden bij het opbouwen overgeslagen. De corpora worden niet gepubliceerd.
+- **Vragen:** 30 per set, controleerbaar met een vast antwoord (bestandsnamen, constanten, waarden), in batches van 10:
+  `Beantwoord elke vraag kort op één regel, in het formaat 'N: antwoord'`. Daarna één open architectuurvraag (niet gescoord).
+- **Scoring:** een vraag is goed als het verwachte antwoord (hoofdletterongevoelig) in de regel van dat vraagnummer staat.
+  Regels mogen beginnen met het voorvoegsel `N:` (bijv. `N: 3: …`). Sommige modellen nemen het formaat letterlijk over,
+  en een eerdere parser telde die batch als 0/10; alle resultaten zijn herscoord.
+- **Instellingen:** temperatuur 0, thinking uit, 1500 tokens per batch. De eerste batch meet ook de koude prefill van het hele corpus.
+
+### Gelijkheid (`scripts/lossless.py`)
+
+Vier vaste prompts (code, uitleg, tellen, rekenen) bij temperatuur 0 en seed 0. Vergelijk het antwoord van een variant
+met speculatie tekst voor tekst met de variant zonder. Speculatieve decodering hoort hetzelfde antwoord te geven;
+afwijkingen kunnen ook numeriek zijn (andere batchvorm), dus dit is een signaal, geen oordeel.
+
+### Lange naalden en vervolgvraag
+
+- **Naalden boven 262k:** `bench_longctx_sweep.py --sizes 440000,860000`. De generator overschiet ~1,15×: 440000 wordt
+  ~505k tokens. Bij een 1M-venster past 860000 (~990k) nog net. De client wacht maximaal 2 uur per verzoek.
+- **Vervolgvraag (`scripts/followup.py`):** een document van het gevraagde aantal tokens, opgebouwd uit beide corpora,
+  twee keer gestuurd met een andere slotvraag. Gemeten: tijd tot het eerste token (streaming) van beide. De tweede hoort
+  de prefix-cache te raken.
+
+### Gelijktijdigheid en snelheid
+
+- `bench_concurrency.py`: alle N verzoeken tegelijk, unieke prompt per gebruiker. **Chat:** korte vraag, 400 tokens uit.
+  **RAG:** ~6k tokens context. Gerapporteerd: totale doorvoer, decode per gebruiker (p50) en wachttijd tot het eerste
+  token (p50). Meer gebruikers dan `--max-num-seqs` wachten in de rij.
+- `bench_vllm_speed.py`: één gebruiker, zie [Meetafspraken voor vLLM](#meetafspraken-voor-vllm). De warme decode bij 32k
+  geeft bij DFlash2 soms een veel te hoog getal (korte, voorspelbare uitvoer van 41 tokens); vergelijk vooral 4k en 131k.
+
+### Controles vóór het meten
+
+Fouten in deze reeks kwamen uit de opstelling, niet uit de modellen. Elke run controleert daarom:
+
+1. **Scripts op de nodes zijn gelijk aan de lokale versie** (md5), en elk script dat een run nodig heeft staat er echt.
+2. **De server heeft wat je denkt:** `docker inspect` bevat `--speculative-config` / `--compilation-config`, en het
+   engine-log toont `speculative_config=SpeculativeConfig(method=…)` en niet `None`.
+3. **Het serverlog wordt doorlopend meegeschreven** (`docker logs -f`), zodat een fout midden in een lang verzoek
+   (bijv. OOM bij prefill) bewaard blijft.
+4. **Temperatuur:** elke 45 s; boven 85 °C stopt de run.
+
+### Geheugeninstellingen (1Cat, V100-32GB)
+
+| Situatie | Instelling |
+|---|---|
+| DeepSeek-V4, venster ≥ 512k | `--gpu-memory-utilization 0.90`; 0.97 laat te weinig over voor de indexer bij prefill |
+| DeepSeek-V4 + DSpark over PP2 | 4 slots, `--compilation-config '{"max_cudagraph_capture_size":32}'`; de laatste pipeline-stap draagt de drafter en zijn CUDA-graphs |
+| Qwen3.8-27B productieprofiel | 0.80, 4 slots, `--max-num-batched-tokens 4096` (8192 crasht, zie boven) |
+| Qwen3.8-27B + YaRN 1M | 0.83, `VLLM_ALLOW_LONG_MAX_MODEL_LEN=1`, `--hf-overrides` met `rope_type: yarn`, `factor: 4.0` |

@@ -1,0 +1,235 @@
+{
+  "model": "deepseek-v4-flash",
+  "sizes": [
+    {
+      "ctx_requested": 8192,
+      "prompt_tokens": 10109,
+      "completion_tokens": 135,
+      "content": "ANTWOORD 1: De projectreferentie is PRJ-2247 en het toegekende budget is 487.300 euro.\nANTWOORD 2: De controleaanduiding op positie 25% is RK-93810-214.\nANTWOORD 3: De controleaanduiding op positie 50% is RK-13278-859.\nANTWOORD 4: De controleaanduiding op positie 75% is RK-46048-350.\nANTWOORD 5: De controleaanduiding op positie 100% is RK-39256-242.",
+      "status": "ok",
+      "failure_mode": null,
+      "score": 5,
+      "n_needles": 5,
+      "needles": [
+        {
+          "q": 1,
+          "positie": "0%",
+          "ok": true
+        },
+        {
+          "q": 2,
+          "positie": "25%",
+          "ok": true
+        },
+        {
+          "q": 3,
+          "positie": "50%",
+          "ok": true
+        },
+        {
+          "q": 4,
+          "positie": "75%",
+          "ok": true
+        },
+        {
+          "q": 5,
+          "positie": "100%",
+          "ok": true
+        }
+      ],
+      "wall_seconds": 8.57,
+      "prefill_tps": 0.0,
+      "decode_tps": 0.0,
+      "peak_vram_mb": [
+        31924,
+        31918,
+        31924,
+        31918
+      ]
+    },
+    {
+      "ctx_requested": 32768,
+      "prompt_tokens": 38428,
+      "completion_tokens": 135,
+      "content": "ANTWOORD 1: De projectreferentie is PRJ-2247 en het toegekende budget is 487.300 euro.\nANTWOORD 2: De controleaanduiding op positie 25% is RK-93810-214.\nANTWOORD 3: De controleaanduiding op positie 50% is RK-13278-859.\nANTWOORD 4: De controleaanduiding op positie 75% is RK-46048-350.\nANTWOORD 5: De controleaanduiding op positie 100% is RK-39256-242.",
+      "status": "ok",
+      "failure_mode": null,
+      "score": 5,
+      "n_needles": 5,
+      "needles": [
+        {
+          "q": 1,
+          "positie": "0%",
+          "ok": true
+        },
+        {
+          "q": 2,
+          "positie": "25%",
+          "ok": true
+        },
+        {
+          "q": 3,
+          "positie": "50%",
+          "ok": true
+        },
+        {
+          "q": 4,
+          "positie": "75%",
+          "ok": true
+        },
+        {
+          "q": 5,
+          "positie": "100%",
+          "ok": true
+        }
+      ],
+      "wall_seconds": 21.59,
+      "prefill_tps": 0.0,
+      "decode_tps": 0.0,
+      "peak_vram_mb": [
+        32116,
+        32110,
+        32116,
+        32110
+      ]
+    },
+    {
+      "ctx_requested": 65536,
+      "prompt_tokens": 75989,
+      "completion_tokens": 159,
+      "content": "ANTWOORD 1: De projectreferentie is PRJ-2247 en het toegekende budget is 487.300 euro.\nANTWOORD 2: De controleaanduiding bij kwaliteitsregistratie op positie 25% is RK-93810-214.\nANTWOORD 3: De controleaanduiding bij kwaliteitsregistratie op positie 50% is RK-13278-859.\nANTWOORD 4: De controleaanduiding bij kwaliteitsregistratie op positie 75% is RK-46048-350.\nANTWOORD 5: De controleaanduiding bij kwaliteitsregistratie op positie 100% is RK-39256-242.",
+      "status": "ok",
+      "failure_mode": null,
+      "score": 5,
+      "n_needles": 5,
+      "needles": [
+        {
+          "q": 1,
+          "positie": "0%",
+          "ok": true
+        },
+        {
+          "q": 2,
+          "positie": "25%",
+          "ok": true
+        },
+        {
+          "q": 3,
+          "positie": "50%",
+          "ok": true
+        },
+        {
+          "q": 4,
+          "positie": "75%",
+          "ok": true
+        },
+        {
+          "q": 5,
+          "positie": "100%",
+          "ok": true
+        }
+      ],
+      "wall_seconds": 43.75,
+      "prefill_tps": 0.0,
+      "decode_tps": 0.0,
+      "peak_vram_mb": [
+        32116,
+        32110,
+        32116,
+        32110
+      ]
+    },
+    {
+      "ctx_requested": 131072,
+      "prompt_tokens": 150986,
+      "completion_tokens": 135,
+      "content": "ANTWOORD 1: De projectreferentie is PRJ-2247 en het toegekende budget is 487.300 euro.\nANTWOORD 2: De controleaanduiding op positie 25% is RK-93810-214.\nANTWOORD 3: De controleaanduiding op positie 50% is RK-13278-859.\nANTWOORD 4: De controleaanduiding op positie 75% is RK-46048-350.\nANTWOORD 5: De controleaanduiding op positie 100% is RK-39256-242.",
+      "status": "ok",
+      "failure_mode": null,
+      "score": 5,
+      "n_needles": 5,
+      "needles": [
+        {
+          "q": 1,
+          "positie": "0%",
+          "ok": true
+        },
+        {
+          "q": 2,
+          "positie": "25%",
+          "ok": true
+        },
+        {
+          "q": 3,
+          "positie": "50%",
+          "ok": true
+        },
+        {
+          "q": 4,
+          "positie": "75%",
+          "ok": true
+        },
+        {
+          "q": 5,
+          "positie": "100%",
+          "ok": true
+        }
+      ],
+      "wall_seconds": 102.07,
+      "prefill_tps": 0.0,
+      "decode_tps": 0.0,
+      "peak_vram_mb": [
+        32468,
+        32468,
+        32468,
+        32468
+      ]
+    },
+    {
+      "ctx_requested": 220000,
+      "prompt_tokens": 252580,
+      "completion_tokens": 159,
+      "content": "ANTWOORD 1: De projectreferentie is PRJ-2247 en het toegekende budget is 487.300 euro.\nANTWOORD 2: De controleaanduiding bij kwaliteitsregistratie op positie 25% is RK-93810-214.\nANTWOORD 3: De controleaanduiding bij kwaliteitsregistratie op positie 50% is RK-13278-859.\nANTWOORD 4: De controleaanduiding bij kwaliteitsregistratie op positie 75% is RK-46048-350.\nANTWOORD 5: De controleaanduiding bij kwaliteitsregistratie op positie 100% is RK-39256-242.",
+      "status": "ok",
+      "failure_mode": null,
+      "score": 5,
+      "n_needles": 5,
+      "needles": [
+        {
+          "q": 1,
+          "positie": "0%",
+          "ok": true
+        },
+        {
+          "q": 2,
+          "positie": "25%",
+          "ok": true
+        },
+        {
+          "q": 3,
+          "positie": "50%",
+          "ok": true
+        },
+        {
+          "q": 4,
+          "positie": "75%",
+          "ok": true
+        },
+        {
+          "q": 5,
+          "positie": "100%",
+          "ok": true
+        }
+      ],
+      "wall_seconds": 213.48,
+      "prefill_tps": 0.0,
+      "decode_tps": 0.0,
+      "peak_vram_mb": [
+        32430,
+        32430,
+        32430,
+        32430
+      ]
+    }
+  ]
+}
