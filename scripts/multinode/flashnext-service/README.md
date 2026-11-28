@@ -14,4 +14,6 @@ voeg op rank 1 aan `authorized_keys` toe:
 `from="10.77.77.1",restrict,command="/usr/local/sbin/fnpp2-peer" <publieke sleutel>`.
 De gebruiker op rank 1 heeft sudo zonder wachtwoord nodig.
 
-Gemeten: gereed na 278–294 s; herstel na het doden van rank 1: 6,5 min. Een echte reboot is nog niet getest.
+Gemeten: gereed na 278–294 s; herstel na het doden van rank 1: 6,5 min. Reboot getest (28-11-2026): rank 1 gereed na 7,5 min (1×),
+rank 0 na 9 min 42–44 s (2×). Op een Dell C4140 kan de onboard X710 bij het afsluiten een kernel panic geven (i40e en
+de ACPI S5-stap bij reboot); hier opgelost door de ongebruikte X710-poorten bij het opstarten uit Linux te verwijderen.

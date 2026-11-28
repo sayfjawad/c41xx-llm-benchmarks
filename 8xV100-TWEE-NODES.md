@@ -281,6 +281,8 @@ meldde 80k–207k t/s "koude" prefill. Het script maakt de prompts nu uniek per 
 
 **Als service:** [scripts/multinode/flashnext-service/](scripts/multinode/flashnext-service/). Beide helften moeten samen
 starten en bij uitval samen herstarten. Gereed na ~5 min; herstel na uitval van één helft 6,5 min; reboot nog niet getest.
+Aanvulling 28 november: reboot getest; c4130-2 gereed na 7,5 min (één keer), c4140 na 9,5–10 min (twee keer). Op c4140
+was daarvoor een maatregel nodig tegen een kernel panic door de onboard Intel X710 bij het afsluiten.
 
 **Stand tegenover de criteria:** context ✅ (5/5 bij 989k), kwaliteit ✅, snelheid ✅ ten opzichte van de 27B-metingen
 behalve code, scope ✅ voor vensters boven 262k (bij 262k volstaat één node, zie hoofdstuk 3).
