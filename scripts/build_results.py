@@ -109,6 +109,14 @@ METADATA = {
         "verdict": "Beste prestatie/kwaliteit-verhouding bij 262k: één c4140, ~110-125 t/s, 340 t/s bij 8 gebruikers.",
         "notes": "c4140 (4x V100-32GB). 5/5 retrieval tot 253k. Zie C4140-NODES.md.",
     },
+    "c4140-qwen3-coder-30b-a3b-vllm-nospec-262k": {
+        "name": "Qwen3-Coder-30B-A3B-Instruct (c4140, vLLM TP4, 262k)", "publisher": "Alibaba",
+        "hf_repo": "Qwen/Qwen3-Coder-30B-A3B-Instruct", "quant": "FP16 (safetensors, vLLM)",
+        "params_total_b": 30, "params_active_b": 3.0, "architecture": "MoE — vLLM 1.5.4 TP×4 (sm_70), FLASH_ATTN_V100",
+        "disk_gb": 57.0, "ctx_cap": 262144,
+        "verdict": "Kleinst model met 262k op één c4140: 5/5 retrieval tot 260.819 tokens; decode 2,8–51 t/s (geen spec-decode).",
+        "notes": "38/43 (tools 3/4: chained_tool_calls stopt na het tweede tool-resultaat; kennis 11/14; rekenen 9/10). Draait sinds 2026-12-08 als agentic-coding-service op de c4140 (:8082, container q3coder, image 1cat154-rdma, fp16, max-num-seqs 4, prefix-caching AAN). DFlash-speculatie was erbij gezet maar accepteert 0% tokens (mean acceptance length 1.0) → decode ~2–24× trager; gebenchmarkt zonder. Snelheid (bench_vllm_speed.py, 1 koud + mediaan 3 warm): prefill 1284/1257/662/201/109 t/s bij 512/4k/32k/128k/244k, decode 51/41/16/5/2,8 t/s. Sweep 5/5 naalden tot 260.819 tokens (220k-stap gaf HTTP 400: prompt 260.145 + 2000 out > 262.144 cap; herhaald met 200k-target en BENCH_MAX_TOKENS=500). MoE met slechts ~3B actieve params is decode-geheugenbandbreedte-gelimiteerd en zakt sterk in doorloopprefill bij lange context (chunked-prefill-budget 4096).",
+    },
     "c4140-2-qwen3.8-27b-nvfp4-vllm-262k": {
         "name": "Qwen3.8-27B NVFP4 (c4140-2, 4x16GB, 262k)", "publisher": "Alibaba",
         "hf_repo": "QUASAR-QAT/Qwen3.8-27B-QUASAR-NVFP4", "quant": "NVFP4 (QUASAR QAT) + DFlash2",
@@ -181,7 +189,7 @@ def load_scores(results_dir, model_id):
         n = summary.get("n_correct") or summary.get("n_ok")
         if n is None:
             n = data.get("score")
-        n_total = summary.get("n_total") or data.get("n_needles", 0)
+        n_total = summary.get("n_total") or data.get("n_needles") or 0
         if n is None and n_total:
             n = 0
         scores[score_key] = {"n": n, "of": n_total}
@@ -199,6 +207,27 @@ def load_speed(results_dir, model_id):
     return (float(tg.group(1)) if tg else None), (float(pp.group(1)) if pp else None)
 
 
+def load_vllm_speed(results_dir, model_id):
+    """Lees decode/prefill uit een bench_vllm_speed.py JSON (vLLM-server)."""
+    fpath = os.path.join(results_dir, f"{model_id}-speed.json")
+    if not os.path.exists(fpath):
+        return None, None
+    try:
+        data = json.load(open(fpath))
+    except Exception:
+        return None, None
+    rows = data.get("sizes") or data.get("rows") or []
+    decode = prefill = None
+    for r in rows:
+        d = r.get("decode_tps_median_warm")
+        p = r.get("cold_prefill_tps")
+        if d is not None and decode is None:
+            decode = d
+        if p is not None and r.get("ctx_target", 0) >= 4000:
+            prefill = p
+    return decode, prefill
+
+
 def load_sweep(results_dir, model_id):
     """Lees long-context sweep: max behaalde context + per-maat detail."""
     fpath = os.path.join(results_dir, f"{model_id}-longctx-sweep.json")
@@ -208,7 +237,8 @@ def load_sweep(results_dir, model_id):
         data = json.load(open(fpath))
     except Exception:
         return None, None, []
-    sizes = data.get("sizes", [])
+    # vLLM-batteries noemen de top-level key "rows" (bench_vllm_speed.py); llama.cpp-runs "sizes".
+    sizes = data.get("sizes") or data.get("rows") or []
     max_ok = None
     detail = []
     for s in sizes:
@@ -239,6 +269,8 @@ def main():
     for model_id, meta in METADATA.items():
         scores = load_scores(args.results_dir, model_id)
         gen_tps, prompt_tps = load_speed(args.results_dir, model_id)
+        if gen_tps is None:
+            gen_tps, prompt_tps = load_vllm_speed(args.results_dir, model_id)
         max_ctx, sweep_detail, _ = load_sweep(args.results_dir, model_id)
 
         entry = {
@@ -273,7 +305,7 @@ def main():
             "memory_gb": 128,
             "gpu_addressable_gb": 128,
             "bandwidth_gbps": 900,
-            "last_updated": "2026-11-27",
+            "last_updated": "2026-12-08",
             "test_categories": [
                 {"id": "speed", "label": "Snelheid", "tool": "llama-bench / server timings"},
                 {"id": "hard4", "label": "Zware taken (4)", "desc": "multi-stap redeneren, LRU-cache coding, notulen-structurering, strikte JSON-instructies"},

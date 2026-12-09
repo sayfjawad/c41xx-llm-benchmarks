@@ -5,7 +5,7 @@
     "memory_gb": 128,
     "gpu_addressable_gb": 128,
     "bandwidth_gbps": 900,
-    "last_updated": "2026-11-27",
+    "last_updated": "2026-12-08",
     "test_categories": [
       {
         "id": "speed",
@@ -45,6 +45,96 @@
     ]
   },
   "models": [
+    {
+      "id": "c4140-qwen3-coder-30b-a3b-vllm-nospec-262k",
+      "name": "Qwen3-Coder-30B-A3B-Instruct (c4140, vLLM TP4, 262k)",
+      "publisher": "Alibaba",
+      "hf_repo": "Qwen/Qwen3-Coder-30B-A3B-Instruct",
+      "quant": "FP16 (safetensors, vLLM)",
+      "params_total_b": 30,
+      "params_active_b": 3.0,
+      "architecture": "MoE — vLLM 1.5.4 TP×4 (sm_70), FLASH_ATTN_V100",
+      "disk_gb": 57.0,
+      "ctx_cap": 262144,
+      "max_ctx_tokens": 260819,
+      "gen_tps": 51.29,
+      "prompt_tps": 108.8,
+      "scores": {
+        "hard4": {
+          "n": 4,
+          "of": 4
+        },
+        "longctx": {
+          "n": 6,
+          "of": 6
+        },
+        "reliability": {
+          "n": 5,
+          "of": 5
+        },
+        "tools": {
+          "n": 3,
+          "of": 4
+        },
+        "knowledge": {
+          "n": 11,
+          "of": 14
+        },
+        "math": {
+          "n": 9,
+          "of": 10
+        }
+      },
+      "verdict": "Kleinst model met 262k op één c4140: 5/5 retrieval tot 260.819 tokens; decode 2,8–51 t/s (geen spec-decode).",
+      "notes": "38/43 (tools 3/4: chained_tool_calls stopt na het tweede tool-resultaat; kennis 11/14; rekenen 9/10). Draait sinds 2026-12-08 als agentic-coding-service op de c4140 (:8082, container q3coder, image 1cat154-rdma, fp16, max-num-seqs 4, prefix-caching AAN). DFlash-speculatie was erbij gezet maar accepteert 0% tokens (mean acceptance length 1.0) → decode ~2–24× trager; gebenchmarkt zonder. Snelheid (bench_vllm_speed.py, 1 koud + mediaan 3 warm): prefill 1284/1257/662/201/109 t/s bij 512/4k/32k/128k/244k, decode 51/41/16/5/2,8 t/s. Sweep 5/5 naalden tot 260.819 tokens (220k-stap gaf HTTP 400: prompt 260.145 + 2000 out > 262.144 cap; herhaald met 200k-target en BENCH_MAX_TOKENS=500). MoE met slechts ~3B actieve params is decode-geheugenbandbreedte-gelimiteerd en zakt sterk in doorloopprefill bij lange context (chunked-prefill-budget 4096).",
+      "longctx_sweep": [
+        {
+          "ctx_requested": 8192,
+          "prompt_tokens": 11304,
+          "score": 5,
+          "of": 5,
+          "status": "ok",
+          "failure_mode": null,
+          "decode_tps": 0.0
+        },
+        {
+          "ctx_requested": 32768,
+          "prompt_tokens": 43415,
+          "score": 5,
+          "of": 5,
+          "status": "ok",
+          "failure_mode": null,
+          "decode_tps": 0.0
+        },
+        {
+          "ctx_requested": 65536,
+          "prompt_tokens": 86046,
+          "score": 5,
+          "of": 5,
+          "status": "ok",
+          "failure_mode": null,
+          "decode_tps": 0.0
+        },
+        {
+          "ctx_requested": 131072,
+          "prompt_tokens": 171240,
+          "score": 5,
+          "of": 5,
+          "status": "ok",
+          "failure_mode": null,
+          "decode_tps": 0.0
+        },
+        {
+          "ctx_requested": 200000,
+          "prompt_tokens": 260819,
+          "score": 5,
+          "of": 5,
+          "status": "ok",
+          "failure_mode": null,
+          "decode_tps": 0.0
+        }
+      ]
+    },
     {
       "id": "qwen3.8-27b-nvfp4-vllm-262k",
       "name": "Qwen3.8-27B NVFP4 (vLLM/1Cat release-profiel, 262k)",
@@ -163,96 +253,6 @@
       ]
     },
     {
-      "id": "c4140-qwen3.8-flash-next-nvfp4-vllm-262k",
-      "name": "Qwen3.8-Flash-Next NVFP4 + MTP4 (c4140, 1 node, 262k)",
-      "publisher": "Alibaba",
-      "hf_repo": "1Cat-vLLM Qwen3.8-Flash-Next-NVFP4",
-      "quant": "NVFP4 + MTP4",
-      "params_total_b": 180,
-      "params_active_b": 10,
-      "architecture": "Hybride lineaire-attention MoE — 1Cat-vLLM TP×4 (sm_70), KV-historie in host-RAM",
-      "disk_gb": 135.0,
-      "ctx_cap": 262144,
-      "max_ctx_tokens": 253121,
-      "gen_tps": null,
-      "prompt_tps": null,
-      "scores": {
-        "hard4": {
-          "n": 4,
-          "of": 4
-        },
-        "longctx": {
-          "n": 6,
-          "of": 6
-        },
-        "reliability": {
-          "n": 5,
-          "of": 5
-        },
-        "tools": {
-          "n": 4,
-          "of": 4
-        },
-        "knowledge": {
-          "n": 12,
-          "of": 14
-        },
-        "math": {
-          "n": 10,
-          "of": 10
-        }
-      },
-      "verdict": "Beste prestatie/kwaliteit-verhouding bij 262k: één c4140, ~110-125 t/s, 340 t/s bij 8 gebruikers.",
-      "notes": "c4140 (4x V100-32GB). 5/5 retrieval tot 253k. Zie C4140-NODES.md.",
-      "longctx_sweep": [
-        {
-          "ctx_requested": 8192,
-          "prompt_tokens": 10062,
-          "score": 5,
-          "of": 5,
-          "status": "ok",
-          "failure_mode": null,
-          "decode_tps": 0.0
-        },
-        {
-          "ctx_requested": 32768,
-          "prompt_tokens": 38348,
-          "score": 5,
-          "of": 5,
-          "status": "ok",
-          "failure_mode": null,
-          "decode_tps": 0.0
-        },
-        {
-          "ctx_requested": 65536,
-          "prompt_tokens": 75983,
-          "score": 5,
-          "of": 5,
-          "status": "ok",
-          "failure_mode": null,
-          "decode_tps": 0.0
-        },
-        {
-          "ctx_requested": 131072,
-          "prompt_tokens": 151189,
-          "score": 5,
-          "of": 5,
-          "status": "ok",
-          "failure_mode": null,
-          "decode_tps": 0.0
-        },
-        {
-          "ctx_requested": 220000,
-          "prompt_tokens": 253121,
-          "score": 5,
-          "of": 5,
-          "status": "ok",
-          "failure_mode": null,
-          "decode_tps": 0.0
-        }
-      ]
-    },
-    {
       "id": "c4140-2-qwen3.8-27b-nvfp4-vllm-262k",
       "name": "Qwen3.8-27B NVFP4 (c4140-2, 4x16GB, 262k)",
       "publisher": "Alibaba",
@@ -264,8 +264,8 @@
       "disk_gb": 20.0,
       "ctx_cap": 262144,
       "max_ctx_tokens": 253121,
-      "gen_tps": null,
-      "prompt_tps": null,
+      "gen_tps": 148.01,
+      "prompt_tps": 1799.1,
       "scores": {
         "hard4": {
           "n": 4,
@@ -343,6 +343,96 @@
       ]
     },
     {
+      "id": "c4140-qwen3.8-flash-next-nvfp4-vllm-262k",
+      "name": "Qwen3.8-Flash-Next NVFP4 + MTP4 (c4140, 1 node, 262k)",
+      "publisher": "Alibaba",
+      "hf_repo": "1Cat-vLLM Qwen3.8-Flash-Next-NVFP4",
+      "quant": "NVFP4 + MTP4",
+      "params_total_b": 180,
+      "params_active_b": 10,
+      "architecture": "Hybride lineaire-attention MoE — 1Cat-vLLM TP×4 (sm_70), KV-historie in host-RAM",
+      "disk_gb": 135.0,
+      "ctx_cap": 262144,
+      "max_ctx_tokens": 253121,
+      "gen_tps": 138.03,
+      "prompt_tps": 4132.6,
+      "scores": {
+        "hard4": {
+          "n": 4,
+          "of": 4
+        },
+        "longctx": {
+          "n": 6,
+          "of": 6
+        },
+        "reliability": {
+          "n": 5,
+          "of": 5
+        },
+        "tools": {
+          "n": 4,
+          "of": 4
+        },
+        "knowledge": {
+          "n": 12,
+          "of": 14
+        },
+        "math": {
+          "n": 10,
+          "of": 10
+        }
+      },
+      "verdict": "Beste prestatie/kwaliteit-verhouding bij 262k: één c4140, ~110-125 t/s, 340 t/s bij 8 gebruikers.",
+      "notes": "c4140 (4x V100-32GB). 5/5 retrieval tot 253k. Zie C4140-NODES.md.",
+      "longctx_sweep": [
+        {
+          "ctx_requested": 8192,
+          "prompt_tokens": 10062,
+          "score": 5,
+          "of": 5,
+          "status": "ok",
+          "failure_mode": null,
+          "decode_tps": 0.0
+        },
+        {
+          "ctx_requested": 32768,
+          "prompt_tokens": 38348,
+          "score": 5,
+          "of": 5,
+          "status": "ok",
+          "failure_mode": null,
+          "decode_tps": 0.0
+        },
+        {
+          "ctx_requested": 65536,
+          "prompt_tokens": 75983,
+          "score": 5,
+          "of": 5,
+          "status": "ok",
+          "failure_mode": null,
+          "decode_tps": 0.0
+        },
+        {
+          "ctx_requested": 131072,
+          "prompt_tokens": 151189,
+          "score": 5,
+          "of": 5,
+          "status": "ok",
+          "failure_mode": null,
+          "decode_tps": 0.0
+        },
+        {
+          "ctx_requested": 220000,
+          "prompt_tokens": 253121,
+          "score": 5,
+          "of": 5,
+          "status": "ok",
+          "failure_mode": null,
+          "decode_tps": 0.0
+        }
+      ]
+    },
+    {
       "id": "c4140+c4130-2-qwen3.8-flash-next-nvfp4-vllm-pp2tp4-1m",
       "name": "Qwen3.8-Flash-Next NVFP4 (2 nodes, 8x V100, 1Cat PP2xTP4, 1M)",
       "publisher": "Alibaba",
@@ -354,8 +444,8 @@
       "disk_gb": 126.0,
       "ctx_cap": 1048576,
       "max_ctx_tokens": 253121,
-      "gen_tps": null,
-      "prompt_tps": null,
+      "gen_tps": 113.73,
+      "prompt_tps": 8537.3,
       "scores": {
         "hard4": {
           "n": 4,
@@ -624,8 +714,8 @@
       "disk_gb": 176.0,
       "ctx_cap": 262144,
       "max_ctx_tokens": 252580,
-      "gen_tps": null,
-      "prompt_tps": null,
+      "gen_tps": 37.23,
+      "prompt_tps": 1235.2,
       "scores": {
         "hard4": {
           "n": 4,
@@ -1371,8 +1461,8 @@
       "disk_gb": 20.0,
       "ctx_cap": 65536,
       "max_ctx_tokens": 58086,
-      "gen_tps": null,
-      "prompt_tps": null,
+      "gen_tps": 51.1,
+      "prompt_tps": 5934.1,
       "scores": {
         "hard4": {
           "n": 4,

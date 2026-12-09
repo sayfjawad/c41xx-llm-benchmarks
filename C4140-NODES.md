@@ -43,6 +43,7 @@ Schaal: harde taken 4, long-context 6, betrouwbaarheid 5, tools 4, kennis 14, re
 | **c4140 + c4140-2:** Qwen3.5-397B-A17B IQ3_XXS, llama.cpp RPC | 4/4 | 6/6 | 5/5 | 4/4 | 12/14 | 10/10 | 253k |
 | **c4140 + c4140-2:** GLM-5.3-Flash UD-Q3_K_XL, llama.cpp RPC | 4/4 | 6/6 | 4/5 | 4/4 | 12/14 | 10/10 | 252k |
 | **c4140 + c4140-2:** Qwen3.8-27B NVFP4, 1Cat PP2×TP4 (64k) | 4/4 | 6/6 | 5/5 | 4/4 | 11/14 | 10/10 | 58k (max 64k) |
+| **c4140:** Qwen3-Coder-30B-A3B-Instruct (30B MoE), vLLM TP4, zonder spec-decode | 4/4 | 6/6 | 5/5 | 3/4 | 11/14 | 9/10 | 260k |
 
 De 397B-cijfers van harde taken, kennis en rekenen komen uit de herhaling met `BENCH_MAX_TOKENS=8000`. Met 2000 tokens gaf de 397B lege antwoorden (kennis 8/14, rekenen 5/10): een thinking-budget-artefact, geen kwaliteitsverschil. In `results/` zijn de 8000-token-bestanden de hoofdbestanden; de eerste runs met 2000 tokens staan er als `...-initial2000-*` naast.
 
@@ -56,8 +57,11 @@ Prefill / decode in tokens per seconde, cold prefill, `completion_tokens`-gebase
 | 27B, c4140-2 (16GB-GPU's) | 165 / 148 *(512 tok)* | 4145 / 397\* | – | 2446 / 96 | 1799 / 104 |
 | 397B IQ3_XXS, 2 nodes, llama.cpp RPC | 191 / 26 | 165 / 23 | 141 / 21 | 110 / 17 | 90 / 14 |
 | GLM-5.3-Flash Q3_K_XL, 2 nodes, llama.cpp RPC | 230 / 15 | 177 / 14 | 131 / 12 | 85 / 10 | 58 / 8 |
+| Qwen3-Coder-30B-A3B, c4140 (vLLM, geen spec) † | 1284 / 51 *(512 tok)* | 662 / 16 | – | 201 / 5 | 109 / 2,8 |
 
 \* de 397 t/s decode bij 32k is een artefact van speculatieve decodering op zeer repetitieve tekst; het representatieve getal staat in de rij ernaast.
+
+† [Qwen3-Coder](#7-qwen3-coder-30b-a3b-agentic-coding-vllm-tp4-2026-12-08): MoE met ~3B actieve params. Prefill zakt sterk bij lange context (chunked-prefill-budget 4096); decode loopt lineair terug door KV-groei. DFlash-speculatie was erbij gezet maar accepteert 0% tokens → uitgeschakeld voor deze meting (zie sectie 7).
 
 ### Gelijktijdige gebruikers (chat, aggregaat t/s)
 
@@ -68,7 +72,9 @@ Prefill / decode in tokens per seconde, cold prefill, `completion_tokens`-gebase
 
 ## 3. Wat werkt waarop
 
-**Eén c4140 met Flash-Next (1Cat 1.5.2) is de beste verhouding tussen kwaliteit en snelheid** bij een eis van 262k context. Het model haalt het volledige 262k-venster, 5/5 retrieval tot 253k tokens, ~110–125 t/s decode en 340 t/s totaal bij 8 gebruikers. Het past omdat het hybride lineaire attention gebruikt en het KV-geheugen van de historie (`qsa_host_kv`, FP8) in vastgepind RAM-geheugen staat.
+**Eén c4140 met Flash-Next (1Cat 1.5.2) is de beste verhouding tussen kwaliteit en snelheid** bij een eis van 262k context *terwijl het model boven ~10 t/s decode blijft*.  Het model haalt het volledige 262k-venster, 5/5 retrieval tot 253k tokens, ~110–125 t/s decode en 340 t/s totaal bij 8 gebruikers. Het past omdat het hybride lineaire attention gebruikt en het KV-geheugen van de historie (`qsa_host_kv`, FP8) in vastgepind RAM-geheugen staat.
+
+Qwen3-Coder-30B-A3B (vLLM TP4, zonder spec-decode) haalt eveneens het volledige 262k-venster — 5/5 retrieval tot 260.819 tokens, de hoogste van alle modellen op één c4140 — maar decode zakt daar naar ~3 t/s en prefill naar ~109 t/s; voor interactief gebruik past hij beter bij kortere context (zie sectie 7).
 
 **Twee nodes helpen niet voor snelheid.** Het 397B-model (IQ3_XXS, 150 GB) past alleen als je het over beide machines verdeelt, en haalt dan dezelfde kwaliteit als Flash-Next op één machine, maar met ~14 t/s decode in plaats van ~110. Prefill zakt van ~190 naar ~90 t/s bij 253k. Het werkt wel stabiel: de gemelde llama.cpp-bug #27756 (stille EOS voorbij ~130k bij hybride DeltaNet) deed zich niet voor.
 
@@ -122,3 +128,42 @@ python3 scripts/summarize_runs.py c4140-qwen3.8-flash-next-nvfp4-vllm-262k
 ```
 
 Voor modellen met een eigen tokenizer-dichtheid (GLM): kies `--sizes` zo dat `size × ~1,2` binnen het contextvenster blijft.
+
+## 7. Qwen3-Coder-30B-A3B: agentic coding (vLLM TP4, 2026-12-08)
+
+Nieuw model op de c4140 als agentic-coding-service: **Qwen3-Coder-30B-A3B-Instruct** (MoE, 30B totaal / ~3B actief) via vLLM 1.5.4 (image `1cat154-rdma`), TP4, fp16, FLASH_ATTN_V100, 262k context, prefix-caching aan, max-num-seqs 4. Endpoint `127.0.0.1:8082` (model-id `qwen3-coder`), container `q3coder`, 57 GB safetensors.
+
+### Vinding: DFlash-speculatie is hier nutteloos
+
+De server was gestart met `--speculative-config '{"method":"dflash","model":"/models/Qwen3-Coder-30B-A3B-DFlash","num_speculative_tokens":7,...}'`. De engine-metrics tonen **mean acceptance length 1.0 en 0% draft-acceptance**: de drafter voorspelt geen enkel token dat het hoofdmodel accepteert. Elke decode-stap doet dan 7× werk voor niets — decode daalde van ~51 naar ~2–24 t/s afhankelijk van de contextgrootte. De service is daarna herstart zonder spec-config; alle cijfers hieronder zijn **zonder** spec-decode. Mogelijke oorzaak: de DFlash-drafter is getraind voor een andere variant/kwantisatie van het hoofdmodel dan deze FP16-safetensors-versie.
+
+### Batterij (43 punten, dezelfde methodologie)
+
+| Test | Score | Opmerking |
+|---|---|---|
+| Zware taken | 4/4 | |
+| Long-context (6 naalden) | 6/6 | 18 s wandeltijd |
+| Betrouwbaarheid (notulen ×5) | 5/5 | |
+| Tools | 3/4 | `chained_tool_calls`: stopt na het tweede tool-resultaat ("60
+") zonder eindantwoord |
+| Kennis | 11/14 | |
+| Rekenen | 9/10 | |
+| **Totaal** | **38/43** | vs Flash-Next 42/43, 397B 41/43 |
+
+### Sweep
+
+5/5 naalden tot **260.819 tokens** (de hoogste retrieval-score van enig model op één c4140). De standaard sweep-stap van 220.000 koste 260.145 prompt-tokens en gaf HTTP 400 met `max_tokens=2000` (260.145 + 2000 > 262.144 cap); herhaald met 200.000-target en `BENCH_MAX_TOKENS=500`.
+
+### Snelheid (bench_vllm_speed.py, 1 koud + mediaan 3 warm, 256 out)
+
+| ctx | cold prefill | decode |
+|---|---|---|
+| 512 | 1284 t/s | 51 t/s |
+| 4096 | 1257 t/s | 41 t/s |
+| 32768 | 662 t/s | 16 t/s |
+| 131072 | 201 t/s | 5 t/s |
+| 250000 | 109 t/s | 2,8 t/s |
+
+Tegenvergelijking: Flash-Next doet 4133 t/s cold prefill bij 244k en ~109 t/s decode; Qwen3-Coder haalt daar 109 t/s prefill en 2,8 t/s decode. De MoE is klein genoeg om prefill bij korte context snel te houden, maar bij lange context domineert de KV-cache-leestijd en de chunked-prefill-budget (4096 tokens/stap) — prefill zakt van 1284 naar 109 t/s tussen 512 en 244k tokens.
+
+Raw results: [`results/2026-12-08-c4140-qwen3-coder/`](results/2026-12-08-c4140-qwen3-coder/) (symlinked in `results/`).

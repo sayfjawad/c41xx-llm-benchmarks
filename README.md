@@ -113,6 +113,7 @@ Codeantwoorden werden daadwerkelijk uitgevoerd tegen testcases; feitelijke antwo
 | Qwen3.8-27B (BF16) | Alibaba | Hybride Gated DeltaNet | 53.8 GB | 15 | 76k (128k cap) | 4/4 | 6/6 | 5/5 | 4/4 | 12/14 | 10/10 |
 | Qwen2.5-32B (vLLM TP×4) † | Alibaba | Dense (32B), FP16 | 62.0 GB | 27 | **32k** ❌ | 3/4 | 6/6 | 5/5 | 4/4 | 12/14 | 6/10 |
 | Qwen2.5-72B | Alibaba | Dense (72B) | 47.4 GB | 15 | **32k** ❌ | 4/4 | 6/6 | 5/5 | 3/4 | 11/14 | 7/10 |
+| Qwen3-Coder-30B-A3B-Instruct (vLLM TP4, c4140, 262k) † | Alibaba | MoE (3B actief/30B), FP16 | 57.0 GB | 51 kort / 2,8 @244k ‡ | **260k** ✅ | 4/4 | 6/6 | 5/5 | 3/4 § | 11/14 | 9/10 |
 
 † **Andere runtime: vLLM** (tensor-parallel over alle 4 V100's) i.p.v. llama.cpp — kwaliteitsscores zijn vergelijkbaar (identieke prompts + scoring), snelheid niet 1-op-1. Gemeten op de c4140 (zelfde 4× V100-SXM2-32GB). De twee NVFP4-rijen zijn dezelfde gewichten als de Q8_0/BF16-rijen; ze verschillen alleen in serverflags (zie [het vLLM-hoofdstuk](#hoofdstuk-2-vllm-op-volta-1cat)).
 
@@ -121,6 +122,10 @@ Codeantwoorden werden daadwerkelijk uitgevoerd tegen testcases; feitelijke antwo
 § In de officiële run sloeg het model in `multi_entity_tool_use` één weer-call over en verzon een temperatuur; 5 herhalingen daarna scoorden alle 4/4 (1 misser op 24 scenario's).
 
 \* 1 combo-vraag vereist thinking aan en een ruimer tokenbudget; zonder beide loopt hij leeg (zie lessen 3–4).
+
+§ Tools 3/4: `chained_tool_calls` stopt na het tweede tool-resultaat zonder eindantwoord. Zie [C4140-NODES.md sectie 7](C4140-NODES.md#7-qwen3-coder-30b-a3b-agentic-coding-vllm-tp4-2026-12-08).
+
+‡ Decode is contextafhankelijk: 51 t/s bij 512 tokens, 16 t/s bij 32k, ~3 t/s bij 244k (KV-groei + chunked-prefill-budget). DFlash-speculatie was erbij gezet maar accepteert 0% tokens en is daarom uitgeschakeld voor deze meting.
 
 **"Max. context" = het grootste document dat het model daadwerkelijk 5/5 serveerde én er correct uit terughaalde**, niet de marketing-claim. De sweep ging door tot en met een opzettelijke 200k-poging op elk model om de faalmodus te vangen.
 
