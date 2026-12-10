@@ -1,0 +1,26 @@
+{
+  "model": "qwen3.8-27b",
+  "quant": "Q4_K_M + DFlash2 drafter (Q4_0)",
+  "engine": "llama.cpp v1.1.1-dev (commit 39e074877, sm_120 / CUDA 12.8)",
+  "host": "raider-16 (MSI Raider 16, RTX 5090 Laptop 24GB)",
+  "ctx_size": 32768,
+  "measured": "2026-12-10",
+  "vram_after_load": "~23.0 / 24.5 GB",
+  "load_time_s": "~20-30",
+  "decode": {
+    "prompt_tokens": 68,
+    "completion_tokens": 140,
+    "predicted_ms": 3685.6,
+    "decode_tok_s": 37.7,
+    "draft_n": 511,
+    "draft_n_accepted": 66,
+    "draft_acceptance": 0.13,
+    "note": "Nederlandse proza; DFlash2-acceptatie is taal-afhankelijk (Engelse code hoger)"
+  },
+  "prefill": {
+    "prompt_tokens": 68,
+    "prompt_ms": 222.6,
+    "prefill_tok_s": 305.5
+  },
+  "tools_score": "4/4 (zie raider16-llamacpp-qwen3.8-27b-32k-tools.json)"
+}
