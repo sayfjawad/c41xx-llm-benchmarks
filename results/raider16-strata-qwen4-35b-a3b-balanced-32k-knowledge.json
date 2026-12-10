@@ -1,0 +1,183 @@
+{
+  "scheikunde_1": {
+    "question": "Wat is de scheikundige brutoformule van cafeïne?",
+    "answer": "C₈H₁₀N₄O₂",
+    "expected_keywords": [
+      "c8h10n4o2"
+    ],
+    "matched_keywords": [
+      "c8h10n4o2"
+    ],
+    "correct": true,
+    "wall_seconds": 0.72
+  },
+  "geschiedenis_1": {
+    "question": "In welk jaar werd het Verdrag van Utrecht getekend dat de Spaanse Successieoorlog beëindigde?",
+    "answer": "1713.",
+    "expected_keywords": [
+      "1713"
+    ],
+    "matched_keywords": [
+      "1713"
+    ],
+    "correct": true,
+    "wall_seconds": 0.47
+  },
+  "geografie_1": {
+    "question": "Wat is de diepste plek in de Middellandse Zee en hoe diep is die ongeveer?",
+    "answer": "De diepste plek is de **Calypsodiepte** (Calypso Deep) in de Ionische Zee, ten westen van het Griekse eiland Kythira, in de Helleenische Groef. De diepte is ongeveer **5.267 meter** (peiling uit 2009; eerdere schattingen gingen uit van zo'n 5.100 m).",
+    "expected_keywords": [
+      "calypso",
+      "5267"
+    ],
+    "matched_keywords": [
+      "calypso"
+    ],
+    "correct": false,
+    "wall_seconds": 2.46
+  },
+  "biologie_1": {
+    "question": "Welk enzym zet zetmeel om in maltose, al in de mond via speeksel?",
+    "answer": "**Ptyaline** (ook wel α-amylose genoemd), het spijsverteringsenzym in speeksel.",
+    "expected_keywords": [
+      "amylase"
+    ],
+    "matched_keywords": [],
+    "correct": false,
+    "wall_seconds": 1.06
+  },
+  "wiskunde_1": {
+    "question": "Wat is de Euler-Mascheroniconstante, tot 4 decimalen?",
+    "answer": "γ ≈ **0,5772**",
+    "expected_keywords": [
+      "0.5772"
+    ],
+    "matched_keywords": [
+      "0.5772"
+    ],
+    "correct": true,
+    "wall_seconds": 0.69
+  },
+  "technologie_1": {
+    "question": "Op welke datum werd TCP/IP officieel de standaard voor ARPANET?",
+    "answer": "**1 januari 1983** — op die datum (de zogenoemde \"flag day\") schakelde het ARPANET officieel over op TCP/IP.",
+    "expected_keywords": [
+      "1983",
+      "1 januari"
+    ],
+    "matched_keywords": [
+      "1983",
+      "1 januari"
+    ],
+    "correct": true,
+    "wall_seconds": 1.77
+  },
+  "literatuur_1": {
+    "question": "Wie schreef 'De ontdekking van de hemel' en in welk jaar verscheen het?",
+    "answer": "Harry Mulisch schreef *De ontdekking van de hemel*; het boek verscheen in 1992.",
+    "expected_keywords": [
+      "mulisch",
+      "1992"
+    ],
+    "matched_keywords": [
+      "mulisch",
+      "1992"
+    ],
+    "correct": true,
+    "wall_seconds": 1.05
+  },
+  "astronomie_1": {
+    "question": "Wat is de omlooptijd van Pluto rond de zon, in aardse jaren?",
+    "answer": "Ongeveer **248 aardse jaren** (precies 247,9 jaar).",
+    "expected_keywords": [
+      "248"
+    ],
+    "matched_keywords": [
+      "248"
+    ],
+    "correct": true,
+    "wall_seconds": 0.74
+  },
+  "economie_1": {
+    "question": "In welk jaar werd de eerste effectenbeurs ter wereld opgericht in Amsterdam, en welk bedrijf was de directe aanleiding?",
+    "answer": "De Amsterdamse effectenbeurs wordt gezien als de eerste ter wereld en ontstond in **1602**, als direct gevolg van de oprichting van de **Vereenigde Oostindische Compagnie (VOC)**. Die gaf de eerste aandelen uit, die vrij handelbaar waren – en er ontstond al snel een secundaire markt in VOC-aandelen.",
+    "expected_keywords": [
+      "1602",
+      "voc"
+    ],
+    "matched_keywords": [
+      "1602",
+      "voc"
+    ],
+    "correct": true,
+    "wall_seconds": 2.72
+  },
+  "scheikunde_2": {
+    "question": "Wat is het smeltpunt van wolfraam in graden Celsius (het metaal met het hoogste smeltpunt)?",
+    "answer": "**3422 °C** (ongeveer 3410–3422 °C, afhankelijk van de bron). Wolfraam heeft het hoogste smeltpunt van alle metalen.",
+    "expected_keywords": [
+      "3422"
+    ],
+    "matched_keywords": [
+      "3422"
+    ],
+    "correct": true,
+    "wall_seconds": 0.95
+  },
+  "muziek_1": {
+    "question": "Uit hoeveel delen (bewegingen) bestaat Beethovens 9e symfonie?",
+    "answer": "Beethovens 9e symfonie bestaat uit **vier** delen (bewegingen):\n\n1. I. Allegro ma non troppo, un poco maestoso\n2. II. Scherzo: Molto vivace\n3. III. Adagio molto e cantabile\n4. IV. Presto – Recitativo – Finale (met koor en solisten, op basis van Schillers \"Ode an die Freude\")",
+    "expected_keywords": [
+      "4",
+      "vier"
+    ],
+    "matched_keywords": [
+      "4",
+      "vier"
+    ],
+    "correct": true,
+    "wall_seconds": 1.48
+  },
+  "natuurkunde_1": {
+    "question": "Wat is de dichtheid van kwik bij kamertemperatuur, in g/cm3?",
+    "answer": "ongeveer **13,5 g/cm³** (13,53 g/cm³ bij 20 °C; 13,55 g/cm³ bij 25 °C).",
+    "expected_keywords": [
+      "13.5"
+    ],
+    "matched_keywords": [
+      "13.5-13.6 range"
+    ],
+    "correct": true,
+    "wall_seconds": 1.04
+  },
+  "combo_1": {
+    "question": "Wie was de Franse koning tijdens de bestorming van de Bastille in 1789, en hoeveel jaar had hij op dat moment geregeerd sinds zijn troonsbestijging?",
+    "answer": "**Louis XVI** was de Franse koning tijdens de bestorming van de Bastille (14 juli 1789).\n\nHij besteg de troon op 10 mei 1774, op overlijden van zijn grootvader Lodex XV. Op 14 juli 1789 regeerde hij dus ruim **15 jaar** (15 jaar en 2 maanden).",
+    "expected_keywords": [
+      "lodewijk",
+      "15"
+    ],
+    "matched_keywords": [
+      "15"
+    ],
+    "correct": false,
+    "wall_seconds": 2.15
+  },
+  "combo_2": {
+    "question": "De Slag bij Waterloo vond plaats in 1815. Napoleon werd geboren in 1769. Hoe oud was hij tijdens die slag (juni 1815)?",
+    "answer": "Hij was 45 jaar oud. Napoleon werd op 15 augustus 1769 geboren, dus op het moment van de Slag bij Waterloo (18 juni 1815) had hij zijn verjaardag van dat jaar nog niet gevierd.",
+    "expected_keywords": [
+      "45",
+      "46"
+    ],
+    "matched_keywords": [
+      "45"
+    ],
+    "correct": true,
+    "wall_seconds": 1.23
+  },
+  "_summary": {
+    "n_correct": 11,
+    "n_total": 14
+  }
+}
