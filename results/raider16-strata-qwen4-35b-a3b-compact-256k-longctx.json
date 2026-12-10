@@ -1,0 +1,30 @@
+{
+  "content": "ANTWOORD 1: Het toegekende budget voor het ERP-project (PRJ-2247) is 487.300 euro, te besteden over drie kwartalen. Dit budget dekt uitdrukkelijk **geen** maatwerk-koppelingen met externe klantsystemen; daarvoor moet een apart budget worden aangevraagd bij de directie.\n\nANTWOORD 2: Fatima El Ouazzani (nu senior inkoper bij vestiging Rotterdam) wordt per 1 september de nieuwe hoofd Inkoop, als opvolger van Robert Dijkhuis die na 28 jaar dienstverband met pensioen gaat. Er is een overdrachtsperiode van zes weken ingepland (half juli tot 1 september).\n\nANTWOORD 3: De deadline voor de CRM-migratie is uiterlijk **15 november**. De korting van 12 procent op de licentiekosten die de huidige leverancier biedt vervalt volledig na die datum als de overstap niet voor 15 november plaatsvindt.\n\nANTWOORD 4: Het ziekteverzuim is gedaald met **2,5 procentpunt**, van 6,8 procent naar 4,3 procent, sinds de invoering van het hybride werkbeleid voor kantoorpersoneel vorig jaar.\n\nANTWOORD 5: Het voorstel voor de kantoorlocatie aan de Overste den Oudenlaan is aangenomen met een stemverhouding van **9 voor en 3 tegen**. De gestelde voorwaarde is dat de huurovereenkomst niet langer dan 5 jaar mag lopen.\n\nANTWOORD 6: Bas Kremer (juridisch adviseur) is de actiehouder voor de juridische toets van het huurcontract, met een deadline van **20 december**.\n\n---\n\n**TOTAALSAMENVATTING:**\n\n- De conferentie focuses op drie strategische pijlers: digitalisering (ERP/CRM), verduurzaming van het wagenpark, en werkplekverbetering — met een omzetstijging van 7,2% naar 214 miljoen euro maar margindruk door brandstof (+14%) en lonen (+6%).\n- Het ERP-project PRJ-2247 (budget 487.300 euro) omvat een CRM-migratie met een 12% korting die vervalt na 15 november, en een personeelswisseling: Robert Dijkhuis vertrekt per 1 september, opvolger Fatima El Ouazzani start met een zeswekerse overdracht.\n- Het hybride werkbeleid heeft het ziekteverzuim met 2,5 procentpunt verlaagd (van 6,8% naar 4,3%), en wordt uitgebreid naar planners als onderdeel van de tijdelijke capaciteitsbehoefte tijdens de ERP-migratie.\n- De verduurzamingsplannen worden goedgekeurd voor fase 1 (kortere ritten, twee distributiecentra), met fase 2 pas na een subsidiebesluit van de RVO in het najaar.\n- Een nieuwe kantoorlocatie aan de Overste den Oudenlaan is aangenomen (9–3 stemming) met een maximumhuurtermijn van 5 jaar; Bas Kremer doet de juridische toets voor 20 december.",
+  "usage": {
+    "prompt_tokens": 10013,
+    "completion_tokens": 736,
+    "total_tokens": 10749,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "timings": {
+    "cache_n": 0,
+    "prompt_n": 10013,
+    "prompt_ms": 3738.8,
+    "prompt_per_token_ms": 0.373,
+    "prompt_per_second": 2678.1,
+    "predicted_n": 736,
+    "predicted_ms": 6166.0,
+    "predicted_per_token_ms": 8.378,
+    "predicted_per_second": 119.4,
+    "draft_n": 0,
+    "draft_n_accepted": 0
+  },
+  "wall_seconds": 9.93,
+  "score": 6,
+  "n_needles": 6
+}
