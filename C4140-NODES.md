@@ -10,14 +10,14 @@ Gemeten op 8–9 november 2026. Vervolg met 8× V100-32GB (c4140 + c4130-2): [8x
 |---|---|---|
 | CPU | 2× Xeon Gold 6138 (80 threads) | 2× Xeon Gold 6152 (88 threads) |
 | RAM | 310 GiB (10×32 GB) | 251 GiB (8×32 GB) |
-| GPU | 4× V100-SXM2-**32GB** (NVLink) | 4× V100-SXM2-**16GB** (NVLink) |
-| VRAM totaal | 128 GB | 64 GB |
+| GPU | 4× V100-SXM2-**32GB** (NVLink) | 4× V100-SXM2-**32GB** (NVLink) |
+| VRAM totaal | 128 GB | 128 GB |
 | Data-disk | Samsung 990 PRO 2 TB (`/data`) | 2× Toshiba XG4 512 GB RAID0 (`/data`, 954 GB) |
 | OS | Ubuntu 26.04.1 | Linux Mint 22.3 |
 | Kernel / driver | 7.0.0-42 / 580.178.04 | 7.0.0-42 / 580.178.04 |
 | Link | 100G ConnectX-5 | 100G ConnectX-4 |
 
-Samen 192 GB VRAM, maar gemengd (4×32 + 4×16).
+Samen 256 GB VRAM. Sinds de GPU-wissel van 2026-12-06 (c4140-2 ↔ c4130-2) hebben beide c4140's 4× V100-SXM2-32GB; de 4× 16GB-kaarten staan nu op de c4130-2.
 
 ### De 100 GbE-link
 
