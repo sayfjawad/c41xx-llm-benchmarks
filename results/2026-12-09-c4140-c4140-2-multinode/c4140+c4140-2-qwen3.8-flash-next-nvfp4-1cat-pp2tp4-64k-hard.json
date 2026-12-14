@@ -1,0 +1,106 @@
+{
+  "hard_reasoning": {
+    "content": "Ploeg 1:  \n- Eerste 3 uur: 3 × 120 = 360 pakketten  \n- Resterende 5 uur: 5 × 90 = 450 pakketten  \n- Totaal: 360 + 450 = 810 pakketten  \n\nPloeg 2:  \n- Eerste 5 uur werken: 5 × 100 = 500 pakketten  \n- Pauze van 45 minuten telt niet mee  \n- Van 13:45 tot 16:00 is 2 uur 15 minuten = 2,25 uur  \n- Daarna: 2,25 × 100 = 225 pakketten  \n- Totaal: 500 + 225 = 725 pakketten  \n\nPloeg 3:  \n- Werkt van 10:00 tot 16:00 = 6 uur  \n- 6 × 110 = 660 pakketten  \n\nTotaal:  \n810 + 725 + 660 = 2195\n\nEINDANTWOORD: 2195",
+    "wall_seconds": 22.3,
+    "usage": {
+      "completion_tokens_details": {
+        "reasoning_tokens": 1032
+      },
+      "prompt_tokens": 288,
+      "total_tokens": 1593,
+      "completion_tokens": 1305,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "timings": {
+        "queue_s": 7.019800250418484e-05,
+        "prefill_s": 0.34042404900537804,
+        "decode_s": 21.924614579998888,
+        "inference_s": 22.265038629004266,
+        "ttft_s": 0.35932302474975586
+      }
+    },
+    "predicted_per_second": null,
+    "correct": true,
+    "score_note": "expected 2195, got 2195"
+  },
+  "hard_coding": {
+    "content": "```python\nfrom collections import OrderedDict\n\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.capacity = capacity\n        self.cache = OrderedDict()\n\n    def get(self, key: int) -> int:\n        if key not in self.cache:\n            return -1\n\n        self.cache.move_to_end(key)\n        return self.cache[key]\n\n    def put(self, key: int, value: int) -> None:\n        if self.capacity <= 0:\n            return\n\n        if key in self.cache:\n            self.cache.move_to_end(key)\n        elif len(self.cache) == self.capacity:\n            self.cache.popitem(last=False)\n\n        self.cache[key] = value\n```",
+    "wall_seconds": 9.35,
+    "usage": {
+      "completion_tokens_details": {
+        "reasoning_tokens": 369
+      },
+      "prompt_tokens": 218,
+      "total_tokens": 747,
+      "completion_tokens": 529,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "timings": {
+        "queue_s": 6.603800284210593e-05,
+        "prefill_s": 0.3490846570057329,
+        "decode_s": 8.976428580004722,
+        "inference_s": 9.325513237010455,
+        "ttft_s": 0.36378955841064453
+      }
+    },
+    "predicted_per_second": null,
+    "correct": true,
+    "score_note": "has LRUCache=True, OrderedDict=True, get/put=True/True"
+  },
+  "scribr_notulen": {
+    "content": "## Besluiten\n*   **Begrotingswijziging zwembad:** Het voorstel van raadslid Verhoeven, aangevuld met de voorwaarde van raadslid El Amrani, is aangenomen (6 stemmen voor, 1 tegen). Dit houdt in dat €200.000 nu wordt vrijgemaakt uit de algemene reserve en de resterende €140.000 pas wordt besloten na de subsidie-uitslag in juni. Als de subsidie wordt afgewezen, moet er een nieuw raadsvoorstel komen; er mag niet automatisch bijgestort worden uit de reserve.\n*   **Bestemmingsplan Noorderpark:** Er is nog geen besluit genomen over het bestemmingsplan zelf. De raad heeft wel ingestemd met het laten uitvoeren van een onafhankelijke verkeerstoets voordat tot besluitvorming wordt overgegaan.\n\n## Actiepunten (met wie verantwoordelijk is)\n*   **Wethouder Bakker:** Zorgt dat het raadsvoorstel voor de resterende €140.000 uiterlijk in de raadsvergadering van juli op de agenda staat, ongeacht de uitkomst van de provinciale subsidieaanvraag.\n*   **Wethouder Smit:** Laat een onafhankelijke verkeerstoets uitvoeren voor het bestemmingsplan Noorderpark en koppelt de resultaten terug in de vergadering van mei.\n*   **Burgemeester De Groot:** Vraagt de status van de fietsbrug bij het station na bij de projectleider en geeft hierover terugkoppeling in de volgende vergadering.\n*   **Voorzitter/Burgemeester De Groot:** Draagt de klacht geluidsoverlast van een lokaal bedrijf door aan de wethouder Handhaving.\n\n## Openstaande vragen\n*   Hoe wordt de parkeerdruk opgevangen als het deelauto-concept in het plan Noorderpark niet voldoende blijkt te zijn?",
+    "wall_seconds": 7.82,
+    "usage": {
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "prompt_tokens": 1134,
+      "total_tokens": 1578,
+      "completion_tokens": 444,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "timings": {
+        "queue_s": 6.104199565015733e-05,
+        "prefill_s": 0.38543252600356936,
+        "decode_s": 7.41296538298775,
+        "inference_s": 7.798397908991319,
+        "ttft_s": 0.4044828414916992
+      }
+    },
+    "predicted_per_second": null,
+    "correct": true,
+    "score_note": "headers present: ## Besluiten, ## Actiepunten, ## Openstaande vragen"
+  },
+  "strict_instructions": {
+    "content": "{\"samenvatting\": \"Temperatuurafwijking op lijn 3 door defecte sensor. Twaalf van vierhonderd eenheden afgekeurd. Geen product verzonden naar klanten. Sensor is reeds vervangen.\", \"kernwoorden\": [\"temperatuur\", \"sensor\", \"afwijking\", \"kwaliteit\", \"productie\"], \"risico_score\": 0.25, \"vereist_escalatie\": false}",
+    "wall_seconds": 2.06,
+    "usage": {
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "prompt_tokens": 235,
+      "total_tokens": 335,
+      "completion_tokens": 100,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "timings": {
+        "queue_s": 6.070500239729881e-05,
+        "prefill_s": 0.35643895299290307,
+        "decode_s": 1.690937778010266,
+        "inference_s": 2.047376731003169,
+        "ttft_s": 0.3661034107208252
+      }
+    },
+    "predicted_per_second": null,
+    "correct": true,
+    "score_note": "valid JSON, keys=True, word_limit=True"
+  },
+  "_summary": {
+    "n_correct": 4,
+    "n_total": 4
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "hard_reasoning": {
+    "content": "EINDANTWOORD: 2195",
+    "wall_seconds": 70.4,
+    "usage": {
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "prompt_tokens": 239,
+      "total_tokens": 2363,
+      "completion_tokens": 2124,
+      "prompt_tokens_details": null,
+      "timings": {
+        "queue_s": 0.0004185010038781911,
+        "prefill_s": 20.51753029799147,
+        "decode_s": 49.837288052003714,
+        "inference_s": 70.35481834999518,
+        "ttft_s": 20.55182909965515
+      }
+    },
+    "predicted_per_second": null,
+    "correct": true,
+    "score_note": "expected 2195, got 2195"
+  },
+  "hard_coding": {
+    "content": "```python\nclass LRUCache:\n    class _Node:\n        __slots__ = ('key', 'value', 'prev', 'next')\n        def __init__(self, key=0, value=0):\n            self.key = key\n            self.value = value\n            self.prev = None\n            self.next = None\n\n    def __init__(self, capacity: int):\n        self.capacity = capacity\n        self.cache = {}\n        self.head = self._Node()\n        self.tail = self._Node()\n        self.head.next = self.tail\n        self.tail.prev = self.head\n\n    def _remove(self, node):\n        prev = node.prev\n        nxt = node.next\n        prev.next = nxt\n        nxt.prev = prev\n\n    def _add_to_tail(self, node):\n        prev = self.tail.prev\n        prev.next = node\n        node.prev = prev\n        node.next = self.tail\n        self.tail.prev = node\n\n    def get(self, key: int) -> int:\n        if key in self.cache:\n            node = self.cache[key]\n            self._remove(node)\n            self._add_to_tail(node)\n            return node.value\n        return -1\n\n    def put(self, key: int, value: int) -> None:\n        if self.capacity == 0:\n            return\n        if key in self.cache:\n            node = self.cache[key]\n            node.value = value\n            self._remove(node)\n            self._add_to_tail(node)\n        else:\n            if len(self.cache) >= self.capacity:\n                lru = self.head.next\n                self._remove(lru)\n                del self.cache[lru.key]\n            new_node = self._Node(key, value)\n            self.cache[key] = new_node\n            self._add_to_tail(new_node)\n```",
+    "wall_seconds": 30.88,
+    "usage": {
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "prompt_tokens": 173,
+      "total_tokens": 1495,
+      "completion_tokens": 1322,
+      "prompt_tokens_details": null,
+      "timings": {
+        "queue_s": 5.915301153436303e-05,
+        "prefill_s": 0.45762878899404313,
+        "decode_s": 30.397440119995736,
+        "inference_s": 30.85506890898978,
+        "ttft_s": 0.47597599029541016
+      }
+    },
+    "predicted_per_second": null,
+    "correct": true,
+    "score_note": "has LRUCache=True, OrderedDict=False, get/put=True/True"
+  },
+  "scribr_notulen": {
+    "content": "## Besluiten\n- De begrotingswijziging voor het zwembad is aangenomen: € 200.000 wordt nu vrijgemaakt uit de algemene reserve; het besluit over de resterende € 140.000 wordt uitgesteld tot na de subsidie-uitslag in juni.\n- Aan het zwembadbesluit is de harde voorwaarde verbonden dat bij afwijzing van de provinciale subsidie een nieuw raadsvoorstel moet komen (geen automatische bijstorting uit de reserve).\n- Het voorstel werd aangenomen met 6 stemmen voor en 1 tegen (raadslid Dijkstra).\n- Er is nog geen besluit genomen over het bestemmingsplan Noorderpark; eerst wordt een onafhankelijke verkeerstoets uitgevoerd.\n\n## Actiepunten (met wie verantwoordelijk is)\n- Wethouder Bakker: zorgt dat het raadsvoorstel voor de resterende € 140.000 (zwembad) uiterlijk in de raadsvergadering van juli wordt geagendeerd, ongeacht de subsidie-uitkomst.\n- Wethouder Smit: laat een onafhankelijke verkeerstoets uitvoeren voor het bestemmingsplan Noorderpark; resultaten terugkoppelen in de raadsvergadering van mei.\n- Burgemeester De Groot: vraagt de status van de fietsbrug bij het station na bij de projectleider en koppelt dit terug in de volgende vergadering.\n- Voorzitter (De Groot): zet de klacht over geluidsoverlast van een lokaal bedrijf door naar de wethouder Handhaving (niet aanwezig).\n\n## Openstaande vragen\n- Hoe wordt de parkeerdruk bij Noorderpark opgevangen als het deelauto-concept niet voldoende blijkt te zijn?\n- Wat is de actuele status van de fietsbrug bij het station (was volgens laatste update september klaar)?\n- Hoe wordt de klacht over geluidsoverlast van het lokale bedrijf opgepakt door de wethouder Handhaving?",
+    "wall_seconds": 24.85,
+    "usage": {
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "prompt_tokens": 1162,
+      "total_tokens": 1639,
+      "completion_tokens": 477,
+      "prompt_tokens_details": null,
+      "timings": {
+        "queue_s": 2.7604997740127146e-05,
+        "prefill_s": 13.88806967700657,
+        "decode_s": 10.94242967799073,
+        "inference_s": 24.8304993549973,
+        "ttft_s": 13.905884742736816
+      }
+    },
+    "predicted_per_second": null,
+    "correct": true,
+    "score_note": "headers present: ## Besluiten, ## Actiepunten, ## Openstaande vragen"
+  },
+  "strict_instructions": {
+    "content": "{\n  \"samenvatting\": \"Temperatuurafwijking van 8 graden gedurende 45 minuten, 12 eenheden afgekeurd, sensor vervangen, geen verzending naar klanten.\",\n  \"kernwoorden\": [\"temperatuur\", \"afwijking\", \"sensor\", \"afkeuring\", \"batch\"],\n  \"risico_score\": 0.35,\n  \"vereist_escalatie\": false\n}",
+    "wall_seconds": 2.64,
+    "usage": {
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "prompt_tokens": 239,
+      "total_tokens": 341,
+      "completion_tokens": 102,
+      "prompt_tokens_details": null,
+      "timings": {
+        "queue_s": 2.3509011953137815e-05,
+        "prefill_s": 0.2965063339943299,
+        "decode_s": 2.319304625998484,
+        "inference_s": 2.615810959992814,
+        "ttft_s": 0.31427764892578125
+      }
+    },
+    "predicted_per_second": null,
+    "correct": true,
+    "score_note": "valid JSON, keys=True, word_limit=True"
+  },
+  "_summary": {
+    "n_correct": 4,
+    "n_total": 4
+  }
+}

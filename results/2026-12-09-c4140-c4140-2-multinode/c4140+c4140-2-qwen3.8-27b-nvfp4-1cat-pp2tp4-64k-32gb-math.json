@@ -1,0 +1,96 @@
+{
+  "stap_korting": {
+    "question": "Een winkel past na elkaar drie kortingen toe op een product van 250 euro: eerst 20% korting, dan nog eens 10% korting op het resterende bedrag, en tot slot een vaste korting van 15 euro. Wat is de einprijs? Toon je berekening en geef het eindantwoord op de laatste regel als 'EINDANTWOORD: <bedrag>'.",
+    "answer": "Eerste korting: 20% van 250 euro = 50 euro  \nNieuw bedrag: 250 − 50 = 200 euro\n\nTweede korting: 10% van 200 euro = 20 euro  \nNieuw bedrag: 200 − 20 = 180 euro\n\nDerde korting: vaste korting van 15 euro  \nEindprijs: 180 − 15 = 165 euro\n\nEINDANTWOORD: 165 euro",
+    "predicted_answer": "165 euro",
+    "expected_answer": "165 euro",
+    "correct": true,
+    "wall_seconds": 5.37,
+    "completion_tokens": 264
+  },
+  "logica_ridders": {
+    "question": "Op een eiland zijn er Ridders (spreken altijd de waarheid) en Schurken (liegen altijd). Je ontmoet A en B. A zegt: 'B is een schurk.' B zegt: 'A en ik zijn beiden ridders.' Wat zijn A en B? Redeneer stap voor stap en geef het eindantwoord op de laatste regel als 'EINDANTWOORD: A=..., B=...'.",
+    "answer": "Stel eerst in dat A een ridder is.\n\n- Als A een ridder is, zegt A de waarheid.\n- A zegt: “B is een schurk.” Dus B is dan inderdaad een schurk.\n- B zegt: “A en ik zijn beiden ridders.”\n- Maar B is dan een schurk, dus B liegt. De zin “A en ik zijn beiden ridders” is inderdaad onwaar, omdat B geen ridder is.\n- Dit is consistent.\n\nStel nu in dat A een schurk is.\n\n- Als A een schurk is, liegt A.\n- A zegt: “B is een schurk.” Dat is dan onwaar, dus B is geen schurk; B is een ridder.\n- B zegt: “A en ik zijn beiden ridders.”\n- Maar A is dan een schurk, dus die zin is onwaar. Een ridder zou echter de waarheid moeten zeggen.\n- Dit is een tegenstrijdigheid.\n\nDus de enige consistente mogelijkheid is dat A een ridder is en B een schurk.\n\nEINDANTWOORD: A=ridder, B=schurk",
+    "predicted_answer": "a=ridder, b=schurk",
+    "expected_answer": "A=ridder, B=schurk",
+    "correct": true,
+    "wall_seconds": 11.4,
+    "completion_tokens": 566
+  },
+  "kans_dobbelsteen": {
+    "question": "Je gooit twee eerlijke dobbelstenen. Wat is de kans dat de som van de ogen precies 7 is? Geef het antwoord als breuk EN als percentage, op de laatste regel als 'EINDANTWOORD: <breuk> = <percentage>%'.",
+    "answer": "",
+    "predicted_answer": "",
+    "expected_answer": "1/6",
+    "correct": false,
+    "wall_seconds": 40.3,
+    "completion_tokens": 2000
+  },
+  "combinatoriek": {
+    "question": "Op hoeveel manieren kunnen 5 verschillende boeken worden verdeeld over 3 verschillende personen, als elke persoon minstens 1 boek moet krijgen? Toon je berekening en geef het eindantwoord op de laatste regel als 'EINDANTWOORD: <getal>'.",
+    "answer": "We tellen de verdelingen van 5 verschillende boeken over 3 verschillende personen waarbij niemand leeg blijft.\n\nGebruik de inclusie-exclusie:\n\n- Totaal aantal verdelingen zonder beperking:  \n  \\[\n  3^5 = 243\n  \\]\n\n- Trek af de verdelingen waarbij minstens 1 persoon geen boek krijgt.  \n  Kies de persoon die leeg blijft: \\(\\binom{3}{1}=3\\) manieren.  \n  De 5 boeken gaan dan naar de overige 2 personen: \\(2^5=32\\) manieren.  \n  \\[\n  3 \\cdot 32 = 96\n  \\]\n\n- Tel terug de verdelingen waarbij 2 personen leeg blijven, want die zijn dubbel afgetrokken.  \n  Kies de 2 personen die leeg blijven: \\(\\binom{3}{2}=3\\) manieren.  \n  Alle 5 boeken gaan dan naar de overige 1 persoon: \\(1^5=1\\) manier.  \n  \\[\n  3 \\cdot 1 = 3\n  \\]\n\nDus het aantal geldige verdelingen is:\n\\[\n3^5 - \\binom{3}{1}2^5 + \\binom{3}{2}1^5\n= 243 - 96 + 3\n= 150\n\\]\n\nEINDANTWOORD: 150",
+    "predicted_answer": "150",
+    "expected_answer": "150",
+    "correct": true,
+    "wall_seconds": 14.08,
+    "completion_tokens": 700
+  },
+  "algebra": {
+    "question": "Twee getallen hebben een som van 47 en een verschil van 13. Wat zijn de twee getallen? Geef het eindantwoord op de laatste regel als 'EINDANTWOORD: <groot getal> en <klein getal>'.",
+    "answer": "De twee getallen zijn 30 en 17.\n\nEINDANTWOORD: 30 en 17",
+    "predicted_answer": "30 en 17",
+    "expected_answer": "30 en 17",
+    "correct": true,
+    "wall_seconds": 2.83,
+    "completion_tokens": 138
+  },
+  "getaltheorie": {
+    "question": "Wat is de kleinste positieve gehele n waarvoor n! (n faculteit) deelbaar is door 1000? Toon je redenering en geef het eindantwoord op de laatste regel als 'EINDANTWOORD: <getal>'.",
+    "answer": "1000 = 10³ = 2³ · 5³.\n\nVoor n! moet dus gelden:\n- n! bevat minstens 3 factoren 2,\n- n! bevat minstens 3 factoren 5.\n\nFactoren 2 komen veel vaker voor dan factoren 5, dus de beperkende factor is het aantal factoren 5.\n\nHet aantal factoren 5 in n! is:\n\n\\[\n\\left\\lfloor \\frac{n}{5} \\right\\rfloor + \\left\\lfloor \\frac{n}{25} \\right\\rfloor + \\cdots\n\\]\n\nWe zoeken de kleinste n waarvoor dit minimaal 3 is.\n\n- Voor n = 14:  \n  \\[\n  \\left\\lfloor \\frac{14}{5} \\right\\rfloor = 2\n  \\]\n  dus nog maar 2 factoren 5.\n\n- Voor n = 15:  \n  \\[\n  \\left\\lfloor \\frac{15}{5} \\right\\rfloor = 3\n  \\]\n  dus precies 3 factoren 5.\n\nOok zijn er zeker minstens 3 factoren 2 in 15!, dus 15! is deelbaar door 1000.\n\nEINDANTWOORD: 15",
+    "predicted_answer": "15",
+    "expected_answer": "15",
+    "correct": true,
+    "wall_seconds": 9.82,
+    "completion_tokens": 488
+  },
+  "meetkunde": {
+    "question": "Een rechthoekige driehoek heeft een hypotenusa van 13 cm en een rechthoekszijde van 5 cm. Wat is de oppervlakte van de driehoek? Geef het eindantwoord op de laatste regel als 'EINDANTWOORD: <getal> cm2'.",
+    "answer": "De andere rechthoekszijde is:\n\n\\[\n\\sqrt{13^2 - 5^2} = \\sqrt{169 - 25} = \\sqrt{144} = 12 \\text{ cm}\n\\]\n\nDe oppervlakte is:\n\n\\[\n\\frac{1}{2} \\cdot 5 \\cdot 12 = 30 \\text{ cm}^2\n\\]\n\nEINDANTWOORD: 30 cm2",
+    "predicted_answer": "30 cm2",
+    "expected_answer": "30 cm2",
+    "correct": true,
+    "wall_seconds": 4.9,
+    "completion_tokens": 241
+  },
+  "rente": {
+    "question": "Je zet 1000 euro op een spaarrekening met 4% samengestelde rente per jaar. Na hoeveel volle jaren is het bedrag meer dan verdubbeld? Toon je berekening en geef het eindantwoord op de laatste regel als 'EINDANTWOORD: <getal> jaar'.",
+    "answer": "We zoeken het kleinste aantal volle jaren \\(n\\) waarvoor:\n\n\\[\n1000 \\cdot (1{,}04)^n > 2000\n\\]\n\nDelen door 1000:\n\n\\[\n(1{,}04)^n > 2\n\\]\n\nNeem de natuurlijke logaritme:\n\n\\[\nn \\cdot \\ln(1{,}04) > \\ln(2)\n\\]\n\n\\[\nn > \\frac{\\ln(2)}{\\ln(1{,}04)}\n\\]\n\n\\[\nn > \\frac{0{,}693147}{0{,}039221} \\approx 17{,}67\n\\]\n\nOmdat het om volle jaren gaat, moet \\(n\\) minimaal 18 zijn.\n\nControle:\n\n\\[\n1000 \\cdot 1{,}04^{17} \\approx 1947{,}90\n\\]\n\n\\[\n1000 \\cdot 1{,}04^{18} \\approx 2025{,}82\n\\]\n\nNa 17 jaar is het bedrag nog niet verdubbeld, maar na 18 jaar wel.\n\nEINDANTWOORD: 18 jaar",
+    "predicted_answer": "18 jaar",
+    "expected_answer": "18 jaar",
+    "correct": true,
+    "wall_seconds": 17.83,
+    "completion_tokens": 887
+  },
+  "valstrik_schapen": {
+    "question": "Een boer heeft 17 schapen. Op 1 na sterven ze allemaal. Hoeveel schapen heeft hij nog? Geef het eindantwoord op de laatste regel als 'EINDANTWOORD: <getal>'.",
+    "answer": "Er blijft 1 schaap over.\n\nEINDANTWOORD: 1",
+    "predicted_answer": "1",
+    "expected_answer": "1 schaap",
+    "correct": true,
+    "wall_seconds": 11.88,
+    "completion_tokens": 591
+  },
+  "valstrik_caesar": {
+    "question": "Julius Caesar werd geboren in juli 100 v.Chr. en stierf op 15 maart 44 v.Chr. Hoe oud was hij toen hij stierf? Let goed op of zijn verjaardag dat jaar al was geweest. Toon je redenering en geef het eindantwoord op de laatste regel als 'EINDANTWOORD: <getal> jaar'.",
+    "answer": "Julius Caesar werd geboren in **juli 100 v.Chr.** en stierf op **15 maart 44 v.Chr.**\n\nHet verschil tussen de jaartallen is:\n\n100 − 44 = 56\n\nMaar hij stierf in **maart**, dus vóór zijn verjaardag in **juli**. Dat betekent dat hij in 44 v.Chr. nog niet zijn 56e verjaardag had gevierd.\n\nDaarom was hij toen hij stierf nog **55 jaar** oud.\n\nEINDANTWOORD: 55 jaar",
+    "predicted_answer": "55 jaar",
+    "expected_answer": "55 jaar",
+    "correct": true,
+    "wall_seconds": 9.24,
+    "completion_tokens": 457
+  },
+  "_summary": {
+    "n_correct": 9,
+    "n_total": 10
+  }
+}
