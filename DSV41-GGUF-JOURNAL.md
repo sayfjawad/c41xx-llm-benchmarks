@@ -269,7 +269,14 @@ Gevolg: de experts die naar het RAM moeten, gaan naar **c4140** (meer RAM, meer 
     - Te controleren na het laden: of `--fit` bij de grotere KV-cache lagen naar het RAM heeft geschoven (VRAM-totaal
       vergelijken met de ~196 GB van run 4); dat zou de decode-snelheid verlagen.
 
-*(vervolg: run 5 resultaat)*
+30. **Run 5 geladen** (06:37 UTC, ~8,5 min; page cache warm voor Q2_K_XL). `n_ctx_slot = 262144`.
+    - VRAM: c4140 27,9/29,8/28,9/24,3 GB, c4140-2 27,1/22,8/24,4/30,5 GB = **~216 GB** (run 4: ~196 GB). De KV-cache
+      voor 262k kost dus maar **~20 GB** (DeepSeeks gecomprimeerde CSA/HCA-attention); er zijn geen lagen naar het RAM
+      geschoven.
+    - Decode bij 5k-prompt **26,9 t/s** (gelijk aan run 4), prefill 5k 437 t/s. Rooktest zonder thinking: 85 tokens,
+      correct.
+
+*(vervolg: run 5 lange-context-resultaten)*
 
 ## Herstellen na de test
 
