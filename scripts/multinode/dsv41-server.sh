@@ -17,15 +17,20 @@
 #  - Reasoning model: --jinja, give benchmarks a large max_tokens (empty answers = budget artefact).
 set -euo pipefail
 Q="${1:?quant dir, e.g. UD-IQ2_XXS}"; CTX="${2:-32768}"; shift $(( $# >= 2 ? 2 : 1 ))
-BIN=/data/llama.cpp-dsv41-bin                       # same build as c4140-2 (gcc 11, CUDA 12.4 image)
+# RDMA=1 (default) uses the GGML_RPC_RDMA build + llamacpp-rdma:local image; RDMA=0 = TCP build (run 1 baseline).
+if [ "${RDMA:-1}" = 1 ]; then
+  BIN=/data/llama.cpp-dsv41-bin-rdma; IMG=llamacpp-rdma:local; RDMA_ARGS=(--device /dev/infiniband --cap-add IPC_LOCK)
+else
+  BIN=/data/llama.cpp-dsv41-bin; IMG=nvidia/cuda:12.4.1-devel-ubuntu22.04; RDMA_ARGS=()
+fi                                                   # same build as c4140-2 (gcc 11, CUDA 12.4 image)
 DIR=/models/DeepSeek-V4.1-Flash-1214-GGUF/$Q
 FIRST=$(cd /data/models/DeepSeek-V4.1-Flash-1214-GGUF/$Q && ls *-00001-of-*.gguf)
 mkdir -p /data/bench-run/logs
 sudo docker rm -f dsv41-server 2>/dev/null || true
 sudo docker run -d --name dsv41-server --restart no --gpus all --network host --ipc host \
-  --ulimit memlock=-1 \
+  --ulimit memlock=-1 "${RDMA_ARGS[@]}" \
   -v /data/models:/models:ro -v "$BIN":/b:ro -e LD_LIBRARY_PATH=/b \
-  nvidia/cuda:12.4.1-devel-ubuntu22.04 \
+  "$IMG" \
   /b/llama-server -m "$DIR/$FIRST" --alias deepseek-v4.1-flash \
     --rpc 10.77.77.2:50052 -ngl 999 \
     -c "$CTX" -np 1 -kvu -fa auto -ctk q8_0 -ctv q8_0 \

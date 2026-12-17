@@ -86,7 +86,112 @@ Gevolg: de experts die naar het RAM moeten, gaan naar **c4140** (meer RAM, meer 
 7. **Scripts** (deze repo, `scripts/multinode/`): `dsv41-rpc-worker.sh` (c4140-2), `dsv41-server.sh` (c4140),
    `dsv41-tempguard.sh` (hp-z8: GPU of CPU ≥85 °C twee keer achter elkaar → beide containers weg).
 
-*(vervolg: eerste start, VRAM/RAM-verdeling, snelheid, kwaliteit)*
+8. **Download klaar** (03:19): 6 delen, 300.475.475.709 bytes, gelijk aan de grootte op Hugging Face. Deel 6 is
+   135 GB. Gemiddeld ~100 MB/s.
+9. **Start run 1** (UD-IQ2_XXS, ctx 32k, `--fit on --fit-target 1536`, `-fa auto`, `-ctk/-ctv q8_0`):
+   - RPC-worker op c4140-2 draait: 4× V100 aangeboden, luistert alleen op `10.77.77.2:50052`, transport TCP.
+   - Temperatuurbewaking gestart en **op verzoek van Sayf weer gestopt** ("ik accepteer dat de temperatuur kan
+     oplopen"). Er is in deze test dus géén automatische noodstop op temperatuur.
+   - llama-server waarschuwt: `/proc/sys/kernel/numa_balancing is enabled` (kan prestaties schaden bij CPU-offload);
+     nog niet aangepast, eerst zien of het laadt.
+
+10. **Laden gaat traag over RPC/TCP.** Het hele GGUF staat na ~2 min in de page cache (301 GB), daarna stuurt
+    llama-server het deel voor c4140-2 over de link met **~260 MB/s** (gemeten op `enp94s0np0` tx). Er staan
+    ~74 GB op c4140-2 na 3 min. Het log zegt niets tijdens het laden (verbosity 3): voortgang alleen via
+    `nvidia-smi`, `/proc/<pid>/io` en de tx-teller van de 100G-NIC.
+11. **Vraag Sayf: gebruiken we de Mellanox-100G met RDMA?** Antwoord: wel de 100G-link (`10.77.77.0/30`), **niet
+    RDMA**. De worker meldt `transport : TCP`. llama.cpp heeft sinds kort een Linux-RDMA-transport
+    (`GGML_RPC_RDMA`, ibverbs + `rdma_cm`, chunks van 256 KiB, auto-negotiatie bij de HELLO-handshake). Dat gaat
+    **alleen aan als `libibverbs` er bij het bouwen is**; het CUDA-image heeft die niet, dus onze build is TCP-only.
+    `rdma_cm` zoekt de GID zelf op via het IP, dus het probleem met de verschuivende GID-index (Flash-Next-service,
+    2026-11-28) speelt hier niet.
+    - Actie: tweede build `build-rdma` (zelfde commit) met `libibverbs-dev librdmacm-dev` en `-DGGML_RPC_RDMA=ON`.
+      Runtime-eisen in de container (zelfde als 1Cat/RoCE): `--device /dev/infiniband`, `--ulimit memlock=-1`,
+      `--cap-add IPC_LOCK`, mlx5-provider (`ibverbs-providers`) in het image.
+    - Plan: eerst TCP volledig meten (baseline), dan RDMA, en laadtijd + t/s naast elkaar zetten.
+
+12. **Run 1 geladen en gemeten** (03:28 klaar; laden ~8 min, vooral de RPC-overdracht):
+
+    | Meting (run 1: TCP, `--fit on --fit-target 1536`, ctx 32k) | Waarde |
+    |---|---|
+    | Laadtijd | ~8 min |
+    | VRAM gebruikt | ~167 van 256 GB (c4140 22/24/24/19 GB, c4140-2 19/17/20/21 GB) |
+    | Decode | **18,9–19,1 t/s** (gemeten, thinking aan en uit) |
+    | Prefill 5.063 tokens | **430 t/s**, 12 s tot eerste token |
+    | Prefill 20.257 tokens | **346 t/s**, 59 s tot eerste token |
+    | GPU-belasting tijdens decode | 5–8 % (de CPU/RAM-kant bepaalt het tempo) |
+    | Kwaliteit (rooktest) | correct, coherent Nederlands antwoord (Amsterdam/Den Haag, 1588); denkt eerst ~1.500 tekens |
+
+    - Sneller dan de schatting vooraf (8–15 t/s) en prefill veel beter dan `MOE-OFFLOAD.md` vreesde.
+    - Waarschuwing in het log: `resolve_fused_ops: fused DeepSeek V4 HC pre not supported, set to disabled` (een
+      laag valt op RPC1 terwijl zijn gefuseerde HC-pre-op op RPC0 staat). Kost mogelijk wat snelheid.
+    - **`--fit` laat ~85–90 GB VRAM ongebruikt.** Het schuift experts per hele laag (~7 GB per laag bij dit model),
+      verdeeld over 8 GPU's, plus een marge per apparaat. Opgemerkt door Sayf: "ik zie nog veel open ruimte in de VRAM".
+13. **Volgende runs, één variabele per run:**
+    - Run 2: zelfde `--fit`-verdeling, maar de **RDMA-build** (effect van RDMA los te zien, vooral laadtijd).
+    - Run 3: RDMA + **handmatige verdeling** (`-ot` per laag naar een vaste GPU, elke kaart tot ~30 GB) zodat de
+      CPU minder experts uit het RAM hoeft te lezen.
+    - RDMA-runtime-image `llamacpp-rdma:local` op beide nodes (CUDA-image + `libibverbs1 librdmacm1
+      ibverbs-providers rdma-core`). `ibv_devinfo` in de container: `mlx5_0`/`mlx5_1`, RoCE, PORT_ACTIVE.
+
+14. **Mellanox-compatibiliteit gecontroleerd** (vraag Sayf: "ik heb zowel CX-4 als CX-5"):
+
+    | | c4140 | c4140-2 |
+    |---|---|---|
+    | Kaart | ConnectX-5 (MT27800, `15b3:1017`), 1 poort | ConnectX-4 (MT27700, `15b3:1013`), 2 poorten |
+    | Firmware | 16.30.1206 | 12.20.1010 (oud, ~2017) |
+    | Driver | inbox `mlx5_core`, kernel 7.0.0-48 | inbox `mlx5_core`, kernel 7.0.0-42 |
+    | MLNX_OFED | nee | nee |
+    | 100G-link | `mlx5_0` = `enp94s0np0` | `mlx5_0` = `enp94s0f0np0` (tweede poort `mlx5_1` ook ACTIVE 100G) |
+    | RoCE v2-GID | index 3, `::ffff:10.77.77.1` | index 3, `::ffff:10.77.77.2` |
+
+    - Geen mix van driverstacks (beide inbox), beide RoCE v2, al bewezen samen via NCCL in de PP2×TP4-runs.
+    - **Ruwe RDMA-test** (`ibv_rc_pingpong -d mlx5_0 -g 3 -s 1048576 -m 4096`, in `llamacpp-rdma:local`):
+      **80,5 Gbit/s**, 208 µs per 1 MB-iteratie (gemeten). ~300× de 260 MB/s van RPC over TCP.
+    - Aandachtspunten: oude CX-4-firmware, licht verschillende kernels, en de tweede actieve CX-4-poort (pas op met
+      een vastgezet apparaat zoals `NCCL_IB_HCA`; `rdma_cm` kiest op IP en heeft er geen last van).
+15. **Run 2 gestart** (03:35:07): RDMA-build, verder gelijk aan run 1. Worker meldt
+    `transport : TCP (RDMA auto-negotiate enabled)`: de verbinding begint op TCP en schakelt bij de handshake over.
+
+16. **Run 2 resultaat:** worker logt `RDMA probed: dev=mlx5_0 gid=3 RoCEv2` en `RDMA activated … mtu=4096`.
+
+    | | Run 1 (TCP) | Run 2 (RDMA) |
+    |---|---|---|
+    | Laadtijd | ~8 min | 4 min 10 s (*vooral door de RPC-cache van run 1, niet door RDMA*) |
+    | Decode | 18,9 t/s | **24,0–24,5 t/s (+27 %)** |
+    | Prefill 5.063 tok | 430 t/s | 431 t/s |
+    | Prefill 20.257 tok | 346 t/s | 360 t/s |
+
+    Uitvoer identiek (zelfde 423 tokens bij temperatuur 0), dus puur transportwinst. Decode stuurt per token kleine
+    activaties over de link: daar telt latency, en RDMA wint precies daar. Prefill is rekenwerk en verandert nauwelijks.
+    - Valkuil bij vergelijken: de RPC-cache (`-c`) maakt de tweede laadtijd korter, los van de transportlaag. Laadtijd
+      eerlijk vergelijken vraagt een lege cache.
+
+17. **Correctie: er staan géén experts in het RAM.** Analyse van de GGUF (`gguf-layer-sizes.py`, gemeten):
+    - De 40 lagen samen: **164 GB** (157 GB experts + 7 GB attention/norm/router). Experts per laag 2,9–4,6 GB.
+    - **`per_layer_token_embd.weight` = 135 GB** (Q5_K, 768.022.850 × 256): de **Engram**-n-gramtabel van V4.1.
+      Dat is een opzoektabel (per token een paar rijen), en llama.cpp houdt hem in het RAM, net als `token_embd`.
+      In de quant staat hij volledig in het laatste deel (deel 6, 135,2 GB).
+    - Dus: alle lagen inclusief alle experts stonden al in VRAM (164 GB + KV + buffers ≈ 167 GB gemeten). De
+      "ongebruikte" VRAM kan de snelheid niet verbeteren door experts te verplaatsen: er valt niets te verplaatsen.
+    - **Mijn eerdere uitleg aan Sayf (130–140 GB experts in het RAM, 25–30 t/s door VRAM te vullen) was fout.** Ik had
+      het aangenomen uit de totale grootte en de ongebruikte VRAM, zonder de tensoren te bekijken.
+    - Waarom de GPU's maar 5–8 % doen: llama.cpp's layer-split draait de lagen na elkaar over 8 GPU's (elk hooguit
+      ~1/8 van de tijd bezig) en elke token gaat over de RPC-link. Daarom gaf RDMA (latency) +27 %.
+18. **Wat de vrije VRAM wél kan doen.** Laatste deel = Engram-tabel (uit de HF-lijst; voor IQ2_XXS bevestigd):
+
+    | Quant | Totaal | Engram (RAM) | Lagen (VRAM) | Past? |
+    |---|---|---|---|---|
+    | UD-IQ2_XXS | 300 GB | 135 GB | 165 GB | ja, ~85 GB over |
+    | **UD-Q2_K_XL** | 335 GB | 135 GB | **200 GB** | **ja**, ~50 GB over voor KV/buffers |
+    | UD-IQ3_XXS | 395 GB | 161 GB | 234 GB | net, weinig ruimte voor KV |
+    | UD-IQ3_S | 424 GB | 161 GB | 262 GB | nee |
+
+    - Besluit: **UD-Q2_K_XL downloaden** (03:47; door Sayf eerder goedgekeurd als optie 3). Verwachting: betere
+      kwaliteit bij ongeveer dezelfde snelheid, omdat alles in VRAM blijft.
+    - Intussen test: `-sm tensor` (lagen over GPU's verdelen zodat ze tegelijk rekenen) op de huidige quant.
+
+*(vervolg: -sm tensor, run met UD-Q2_K_XL)*
 
 ## Herstellen na de test
 
@@ -107,8 +212,18 @@ Gevolg: de experts die naar het RAM moeten, gaan naar **c4140** (meer RAM, meer 
 - Cordon beide nodes in k3s voor een test, en geef altijd `--context k3s-multicode` mee.
 - Bewaak GPU **en** CPU-temperatuur bij expert-offload.
 - Bind `ggml-rpc-server` alleen aan het 100G-link-IP (geen authenticatie).
+- Bouw llama.cpp-RPC **met RDMA** (`libibverbs-dev librdmacm-dev` in het build-image, `GGML_RPC_RDMA=ON`) en draai
+  het in een image met `libibverbs1 librdmacm1 ibverbs-providers` + `--device /dev/infiniband --ulimit memlock=-1
+  --cap-add IPC_LOCK`. Gemeten: decode +27 % (18,9 → 24,0 t/s) bij identieke uitvoer.
+- Controleer de Mellanox-kaarten aan beide kanten (`/sys/class/infiniband/*`: fw, netdev, RoCE v2-GID) en doe een
+  ruwe RDMA-test (`ibv_rc_pingpong -g 3`) voordat je een RDMA-pad vertrouwt. CX-5 ↔ CX-4 met inbox-drivers: 80 Gbit/s.
 
 **Don't**
 - Geen host-build met nvcc 12.4 op een systeem met gcc 13 (Ubuntu 26.04 op c4140).
 - Niet vertrouwen op `docker stop` voor containers met een supervisor of `restart=unless-stopped`.
 - Niet uitgaan van oude targetnamen: `rpc-server` → `ggml-rpc-server`.
+- Niet aannemen waar een model "in het RAM" staat zonder de tensoren te bekijken. Lees de GGUF per tensor
+  (`gguf-layer-sizes.py`) voordat je een VRAM/RAM-verdeling verklaart of een verbetering belooft. Bij V4.1 is
+  135 GB van de 300 GB een opzoektabel (Engram), geen experts.
+- Niet aannemen dat "over de 100G-link" ook RDMA betekent: controleer de `transport`-regel van `ggml-rpc-server`.
+  Een build zonder `libibverbs-dev` is stilletjes TCP-only.

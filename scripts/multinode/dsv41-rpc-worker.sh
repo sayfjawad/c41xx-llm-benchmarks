@@ -7,11 +7,19 @@
 #    in that image (nvcc 12.4 + host gcc 13 fails on amxtileintrin.h).
 #  - --ipc host (rule 13: never the default 64 MB /dev/shm for multi-GPU work).
 #  - -c: local tensor cache, so a restart does not resend ~130 GB over the link.
+#  - RDMA=1 (default): build with GGML_RPC_RDMA (needs libibverbs at build time, else silently TCP-only) in image
+#    llamacpp-rdma:local (CUDA image + libibverbs1/librdmacm1/ibverbs-providers), plus /dev/infiniband + memlock.
+#    rdma_cm resolves the GID from the IP, so no NCCL_IB_GID_INDEX-style pinning. RDMA=0 = plain TCP build.
 set -euo pipefail
-BIN=/data/llama.cpp-dsv41/build-docker/bin          # llama.cpp 26c4f74c (2026-12-16), sm_70 + RPC
+if [ "${RDMA:-1}" = 1 ]; then
+  BIN=/data/llama.cpp-dsv41/build-rdma/bin; IMG=llamacpp-rdma:local
+  RDMA_ARGS=(--device /dev/infiniband --ulimit memlock=-1 --cap-add IPC_LOCK)
+else
+  BIN=/data/llama.cpp-dsv41/build-docker/bin; IMG=nvidia/cuda:12.4.1-devel-ubuntu22.04; RDMA_ARGS=()
+fi                                                   # llama.cpp 26c4f74c (2026-12-16), sm_70 + RPC
 docker rm -f dsv41-rpc 2>/dev/null || true
 mkdir -p /data/bench-run/rpc-cache
-docker run -d --name dsv41-rpc --restart no --gpus all --network host --ipc host \
+docker run -d --name dsv41-rpc --restart no --gpus all --network host --ipc host "${RDMA_ARGS[@]}" \
   -v "$BIN":/b:ro -v /data/bench-run/rpc-cache:/root/.cache/llama.cpp \
-  -e LD_LIBRARY_PATH=/b nvidia/cuda:12.4.1-devel-ubuntu22.04 \
+  -e LD_LIBRARY_PATH=/b "$IMG" \
   /b/ggml-rpc-server -H 10.77.77.2 -p 50052 -d CUDA0,CUDA1,CUDA2,CUDA3 -c
