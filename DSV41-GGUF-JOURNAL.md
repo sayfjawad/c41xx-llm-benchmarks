@@ -191,7 +191,17 @@ Gevolg: de experts die naar het RAM moeten, gaan naar **c4140** (meer RAM, meer 
       kwaliteit bij ongeveer dezelfde snelheid, omdat alles in VRAM blijft.
     - Intussen test: `-sm tensor` (lagen over GPU's verdelen zodat ze tegelijk rekenen) op de huidige quant.
 
-*(vervolg: -sm tensor, run met UD-Q2_K_XL)*
+19. **Run 3: `-sm tensor` (RDMA, verder gelijk) — mislukt als versnelling.**
+    - `--fit` werkt niet in deze modus: `llama_params_fit is not implemented for SPLIT_MODE_TENSOR, abort`; het
+      model laadt dan zonder fit (alle 8 GPU's gelijk, ~22 GB elk). Laadtijd 8 min 45 s.
+    - **Decode ~0,63 t/s** (gemeten via `n_decode_total`: 19 stappen in 30 s), tegen 24 t/s met layer-split: ~38×
+      trager. GPU's op 1 %, één CPU-thread op ~100 %. Elke laag vraagt nu synchronisatie over alle 8 GPU's, ook de 4
+      achter de RPC-link.
+    - Uitvoer bij temperatuur 0 is **anders** dan bij layer-split (na 452 tokens nog niet klaar, layer-split stopt
+      op 423): de rekenvolgorde verandert.
+    - Afgebroken na ~15 min, terug naar de run 2-instelling (layer-split + RDMA).
+
+*(vervolg: run met UD-Q2_K_XL)*
 
 ## Herstellen na de test
 
@@ -225,5 +235,7 @@ Gevolg: de experts die naar het RAM moeten, gaan naar **c4140** (meer RAM, meer 
 - Niet aannemen waar een model "in het RAM" staat zonder de tensoren te bekijken. Lees de GGUF per tensor
   (`gguf-layer-sizes.py`) voordat je een VRAM/RAM-verdeling verklaart of een verbetering belooft. Bij V4.1 is
   135 GB van de 300 GB een opzoektabel (Engram), geen experts.
+- Geen `-sm tensor` over llama.cpp-RPC: ~38× trager dan `-sm layer` (0,63 tegen 24 t/s), en `--fit` werkt er niet
+  mee. Over twee machines blijft layer-split de enige zinnige modus.
 - Niet aannemen dat "over de 100G-link" ook RDMA betekent: controleer de `transport`-regel van `ggml-rpc-server`.
   Een build zonder `libibverbs-dev` is stilletjes TCP-only.
