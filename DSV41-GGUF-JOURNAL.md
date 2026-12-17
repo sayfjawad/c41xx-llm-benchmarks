@@ -201,7 +201,18 @@ Gevolg: de experts die naar het RAM moeten, gaan naar **c4140** (meer RAM, meer 
       op 423): de rekenvolgorde verandert.
     - Afgebroken na ~15 min, terug naar de run 2-instelling (layer-split + RDMA).
 
-*(vervolg: run met UD-Q2_K_XL)*
+20. **Download UD-Q2_K_XL klaar** (tijdens de nacht): 7 delen, 334.793.555.357 bytes, gelijk aan HF.
+21. **Besluit Sayf (ochtend):** "alleen een echt goede RDMA-test, geen tijd verspillen met TCP; doe de runs die
+    ertoe doen." Vanaf hier alleen RDMA. Machines blijven in testtoestand tot Sayf anders zegt.
+22. **Run 4 gestart** (05:59:47 UTC): UD-Q2_K_XL, RDMA, layer-split, `--fit on`, ctx 32k. Nieuw model, dus de
+    RPC-cache is leeg voor deze tensoren: dit is de eerste eerlijke meting van laden over RDMA. Throughput wordt
+    elke 15 s gelogd uit `mlx5_0/ports/1/counters/port_xmit_data` (×4 bytes).
+    - Plan na het laden: rooktest (zelfde vraag als run 1/2), prefill 5k/20k, daarna de kwaliteitsbatterij
+      (hard, longctx, notulen, tools, knowledge, math) met `BENCH_MAX_TOKENS=8000` (les C4140-NODES §5.6).
+      De long-context-sweep slaan we over bij een 32k-venster: die gaat ervan uit dat thinking standaard uit staat
+      op de server, en bij deze llama-server staat het aan.
+
+*(vervolg: run 4 resultaat)*
 
 ## Herstellen na de test
 
