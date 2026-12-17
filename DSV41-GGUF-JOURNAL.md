@@ -242,7 +242,27 @@ Gevolg: de experts die naar het RAM moeten, gaan naar **c4140** (meer RAM, meer 
       int8-paden) goedkoper uit te pakken is. Zolang alles in VRAM past, kost meer bits hier geen snelheid.
     - Kwaliteitsbatterij gestart 06:15:56 UTC (duurt enkele uren).
 
-*(vervolg: run 4 kwaliteit)*
+27. **Run 4 kwaliteit: 41/43** (batterij 06:15:56–06:22:50 UTC, dus ~7 min, niet uren; korte antwoorden bij ~26 t/s).
+
+    | Zwaar | Long-ctx | Betrouwb. | Tools | Kennis | Rekenen | **Totaal** |
+    |---|---|---|---|---|---|---|
+    | 4/4 | 6/6 | 5/5 | 4/4 | 12/14 | 10/10 | **41/43** |
+
+    Ter vergelijking (zelfde batterij en scorer): Flash-Next 41/43, DeepSeek-V4-Flash NVFP4 40/43, Qwen3.8-27B 39/43.
+    Ruwe resultaten: `results/dsv41/run4-q2kxl-rdma/`.
+28. **De twee "fouten" zijn scorerfouten.** Het model antwoordde beide keren goed:
+    - `muziek_1`: "Vier delen." De scorer eist `"deel"` in het antwoord, en het meervoud **"delen"** bevat dat niet
+      (d-e-l-e-n). Juist antwoord afgekeurd.
+    - `geografie_1`: "Calypso-diepte … ongeveer **5.267** meter". De scorer kent `5267` en `5 267`, niet de Nederlandse
+      duizendtalpunt `5.267`.
+    - Dus feitelijk **43/43**. Maar de fout is **systematisch**: in `results/` zijn 19 eerdere runs op dezelfde
+      manier afgekeurd (o.a. DeepSeek-V4-Flash op beide vragen, Flash-Next, Qwen3.5-397B, GLM-5.3-Flash, Llama-3.3).
+      De onderlinge vergelijking blijft eerlijk (iedereen met dezelfde scorer), maar alle absolute scores staan
+      1–2 punten te laag.
+    - **Niet zelf herberekend**: dat verandert het gepubliceerde dashboard. Voorstel aan Sayf: `bench_knowledge.py`
+      repareren (`"delen"` en `5.267`/`5.270` accepteren) en alle bewaarde antwoorden opnieuw scoren.
+
+*(vervolg: run 5, lange context)*
 
 ## Herstellen na de test
 
@@ -280,6 +300,8 @@ Gevolg: de experts die naar het RAM moeten, gaan naar **c4140** (meer RAM, meer 
   tijdens een echte overdracht). Meet aan de ontvangende kant of met `hw_counters`.
 - Niet automatisch de kleinste quant kiezen: op V100 was UD-Q2_K_XL (335 GB) **sneller** dan UD-IQ2_XXS
   (300 GB), 26–27 tegen 24 t/s, zolang alle lagen in VRAM passen. Meet beide.
+- Een "fout" in de batterij niet zomaar als modelfout boeken: lees het antwoord. Keyword-scorers struikelen over
+  Nederlandse vormen (meervoud "delen", duizendtalpunt "5.267").
 - Lange metingen niet vanaf de laptop laten lopen: start ze met `setsid nohup` op de GPU-machine zelf en schrijf
   alles naar `/data/bench-run/...` (de laptop valt geregeld uit).
 - Geen `-sm tensor` over llama.cpp-RPC: ~38× trager dan `-sm layer` (0,63 tegen 24 t/s), en `--fit` werkt er niet

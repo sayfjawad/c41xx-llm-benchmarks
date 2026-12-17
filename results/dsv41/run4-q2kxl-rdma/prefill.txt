@@ -1,0 +1,2 @@
+prompt 5063 tok: prefill 436.3 t/s (12 s), decode 27.0 t/s, wall 13 s
+prompt 20257 tok: prefill 364.6 t/s (56 s), decode 26.5 t/s, wall 57 s

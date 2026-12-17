@@ -1,0 +1,66 @@
+{
+  "hard_reasoning": {
+    "content": "- **Ploeg 1:** 3 uur × 120 = 360 pakketten. Daarna 5 uur × 90 = 450 pakketten. Totaal: 360 + 450 = 810 pakketten.\n- **Ploeg 2:** Werkt 8 uur, met 45 minuten pauze na 5 uur. Effectieve werktijd: 8 − 0,75 = 7,25 uur. Totaal: 7,25 × 100 = 725 pakketten.\n- **Ploeg 3:** Werkt van 10:00 tot 16:00, dus 6 uur. Totaal: 6 × 110 = 660 pakketten.\n- **Samen:** 810 + 725 + 660 = 2195 pakketten.\n\nEINDANTWOORD: 2195",
+    "wall_seconds": 19.97,
+    "usage": {
+      "completion_tokens": 504,
+      "prompt_tokens": 265,
+      "total_tokens": 769,
+      "prompt_tokens_details": {
+        "cached_tokens": 1
+      }
+    },
+    "predicted_per_second": 27.204893029873837,
+    "correct": true,
+    "score_note": "expected 2195, got 2195"
+  },
+  "hard_coding": {
+    "content": "```python\nfrom collections import OrderedDict\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.capacity = capacity\n        self.cache = OrderedDict()\n\n    def get(self, key: int) -> int:\n        if key not in self.cache:\n            return -1\n        self.cache.move_to_end(key)\n        return self.cache[key]\n\n    def put(self, key: int, value: int) -> None:\n        if key in self.cache:\n            self.cache[key] = value\n            self.cache.move_to_end(key)\n        else:\n            self.cache[key] = value\n            if len(self.cache) > self.capacity:\n                self.cache.popitem(last=False)\n```",
+    "wall_seconds": 11.63,
+    "usage": {
+      "completion_tokens": 296,
+      "prompt_tokens": 199,
+      "total_tokens": 495,
+      "prompt_tokens_details": {
+        "cached_tokens": 27
+      }
+    },
+    "predicted_per_second": 27.56790348430265,
+    "correct": true,
+    "score_note": "has LRUCache=True, OrderedDict=True, get/put=True/True"
+  },
+  "scribr_notulen": {
+    "content": "## Besluiten\n- De agenda wordt vastgesteld met drie punten: begrotingswijziging zwembad, bestemmingsplan Noorderpark en rondvraag.\n- Voorstel-Verhoeven (met voorwaarde El Amrani) aangenomen met 6 stemmen voor en 1 tegen (Dijkstra): 200.000 euro nu vrijmaken uit de algemene reserve voor de zwembadrenovatie; de resterende 140.000 euro pas na de subsidie-uitslag in juni.\n- Harde voorwaarde van El Amrani aangenomen: bij afwijzing van de subsidie komt er een nieuw raadsvoorstel en wordt er niet automatisch bijgestort uit de reserve.\n- Over het bestemmingsplan Noorderpark wordt nog geen besluit genomen; eerst volgt een onafhankelijke verkeerstoets.\n\n## Actiepunten (met wie verantwoordelijk is)\n- Wethouder Bakker: raadsvoorstel voor de resterende 140.000 euro uiterlijk in de raadsvergadering van juli agenderen, ongeacht de uitkomst van de subsidie.\n- Wethouder Smit: onafhankelijke verkeerstoets laten uitvoeren voor het bestemmingsplan Noorderpark; resultaten terugkoppelen in de vergadering van mei.\n- Burgemeester De Groot: status van de fietsbrug bij het station navragen bij de projectleider; terugkoppeling in de volgende vergadering.\n- Klacht over geluidsoverlast doorgezet naar wethouder Handhaving (niet aanwezig bij de vergadering).\n\n## Openstaande vragen\n- Hoe wordt de parkeerdruk opgevangen als het deelauto-concept niet voldoende blijkt?\n- Wat is de actuele status van de fietsbrug bij het station (aanvankelijk zou deze in september klaar zijn)?\n- Wat is de uitkomst van de lopende provinciale subsidieaanvraag voor het zwembad (uitslag in juni)?",
+    "wall_seconds": 20.63,
+    "usage": {
+      "completion_tokens": 458,
+      "prompt_tokens": 1162,
+      "total_tokens": 1620,
+      "prompt_tokens_details": {
+        "cached_tokens": 1
+      }
+    },
+    "predicted_per_second": 26.378934256422866,
+    "correct": true,
+    "score_note": "headers present: ## Besluiten, ## Actiepunten, ## Openstaande vragen"
+  },
+  "strict_instructions": {
+    "content": "{\"samenvatting\":\"Temperatuurafwijking van 8 graden gedurende 45 minuten op lijn 3; 12 van 400 eenheden afgekeurd door defecte sensor. Sensor vervangen, geen klantzendingen.\",\"kernwoorden\":[\"temperatuurafwijking\",\"lijn 3\",\"defecte sensor\",\"kwaliteitscontrole\",\"batch\"],\"risico_score\":0.35,\"vereist_escalatie\":false}",
+    "wall_seconds": 5.47,
+    "usage": {
+      "completion_tokens": 110,
+      "prompt_tokens": 239,
+      "total_tokens": 349,
+      "prompt_tokens_details": {
+        "cached_tokens": 1
+      }
+    },
+    "predicted_per_second": 24.93815794410741,
+    "correct": true,
+    "score_note": "valid JSON, keys=True, word_limit=True"
+  },
+  "_summary": {
+    "n_correct": 4,
+    "n_total": 4
+  }
+}

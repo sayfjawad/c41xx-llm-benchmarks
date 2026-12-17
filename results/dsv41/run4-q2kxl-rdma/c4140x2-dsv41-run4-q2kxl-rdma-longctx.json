@@ -1,0 +1,25 @@
+{
+  "content": "ANTWOORD 1: Het toegekende budget voor ERP-project PRJ-2247 is 487.300 euro, te besteden over drie kwartalen. Dit budget dekt uitdrukkelijk geen maatwerk-koppelingen met externe klantsystemen.\n\nANTWOORD 2: Fatima El Ouazzani wordt per 1 september de nieuwe hoofd Inkoop. De vertrekkende voorganger is Robert Dijkhuis, die per 1 september met pensioen gaat.\n\nANTWOORD 3: De deadline voor de CRM-migratie is uiterlijk 15 november. Als die deadline niet wordt gehaald, vervalt de korting van 12 procent op de licentiekosten volledig.\n\nANTWOORD 4: Het ziekteverzuim is gedaald met 2,5 procentpunt, van 6,8 procent naar 4,3 procent.\n\nANTWOORD 5: Het voorstel is aangenomen met 9 stemmen voor en 3 tegen. De gestelde voorwaarde is dat de huurovereenkomst niet langer dan 5 jaar mag lopen.\n\nANTWOORD 6: Bas Kremer (juridisch adviseur) is actiehouder voor de juridische toets van het huurcontract, met een deadline van 20 december.\n\nTOTAALSAMENVATTING:\n- ERP-project PRJ-2247 heeft een budget van 487.300 euro, exclusief maatwerk-koppelingen met externe klantsystemen.\n- Fatima El Ouazzani volgt Robert Dijkhuis per 1 september op als hoofd Inkoop.\n- CRM-migratie moet voor 15 november afgerond zijn om 12 procent korting te behouden.\n- Hybride werkbeleid verlaagde ziekteverzuim van 6,8 naar 4,3 procent (2,5 procentpunt daling).\n- Kantoorlocatie Overste den Oudenlaan aangenomen (9 voor, 3 tegen) met voorwaarde van maximaal 5 jaar huur; juridische toets door Bas Kremer voor 20 december.",
+  "usage": {
+    "completion_tokens": 463,
+    "prompt_tokens": 10278,
+    "total_tokens": 10741,
+    "prompt_tokens_details": {
+      "cached_tokens": 1
+    }
+  },
+  "timings": {
+    "cache_n": 1,
+    "prompt_n": 10277,
+    "prompt_ms": 26188.142,
+    "prompt_per_token_ms": 2.5482282767344557,
+    "prompt_per_second": 392.4295202004021,
+    "predicted_n": 463,
+    "predicted_ms": 19039.496,
+    "predicted_per_token_ms": 41.2110303030303,
+    "predicted_per_second": 24.265348200393543
+  },
+  "wall_seconds": 45.29,
+  "score": 6,
+  "n_needles": 6
+}

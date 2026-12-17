@@ -1,0 +1,12 @@
+2026-12-17T06:03:31Z START run4-q2kxl-rdma — waiting for server
+2026-12-17T06:14:35Z server ready
+2026-12-17T06:14:35Z smoke test
+smoke: decode 25.59 t/s n=237 | De hoofdstad van Nederland is Amsterdam; dit is in de Grondwet vastgelegd. De regering, het parlement en de koning zitten echter in Den Haag, omdat die stad sin
+2026-12-17T06:14:46Z prefill 5k/20k
+prompt 5063 tok: prefill 436.3 t/s (12 s), decode 27.0 t/s, wall 13 s
+prompt 20257 tok: prefill 364.6 t/s (56 s), decode 26.5 t/s, wall 57 s
+2026-12-17T06:15:56Z quality battery
+| Run | Zware 4 | Long-ctx 6 | Betrouwb. 5 | Tools 4 | Kennis 14 | Rekenen 10 | Sweep 5/5 tot | Prefill/decode t/s @32k | idem @max | Chat t/s totaal |
+|---|---|---|---|---|---|---|---|---|---|---|
+| c4140x2-dsv41-run4-q2kxl-rdma | 4/4 | 6/6 | 5/5 | 4/4 | 12/14 | 10/10 | – | – | – | – |
+2026-12-17T06:22:50Z DONE run4-q2kxl-rdma
