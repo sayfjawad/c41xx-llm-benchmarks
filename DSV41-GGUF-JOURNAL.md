@@ -292,7 +292,23 @@ Gevolg: de experts die naar het RAM moeten, gaan naar **c4140** (meer RAM, meer 
     - 07:36 UTC: de wachtlus op de laptop is door Claude Code gestopt (geheugentekort op de laptop); de meting op
       c4140 loopt gewoon door. Bevestigt de do "metingen op de GPU-machine zelf draaien".
 
-*(vervolg: run 5 sweep)*
+32. **Run 5 klaar** (08:37 UTC). Batterij **41/43** (feitelijk 43/43, zelfde scorerfouten), betrouwbaarheid 5/5,
+    **sweep 5/5 op elke grootte tot 252.580 tokens**:
+
+    | Sweep | Prompt | Prefill | Decode | Score |
+    |---|---|---|---|---|
+    | 8k | 10.109 | 401 t/s | 26,4 t/s | 5/5 |
+    | 32k | 38.428 | 276 t/s | 26,6 t/s | 5/5 |
+    | 64k | 75.989 | 189 t/s | 25,7 t/s | 5/5 |
+    | 128k | 150.986 | 114 t/s | 23,2 t/s | 5/5 |
+    | 220k | 252.580 | 74 t/s (~57 min) | 23,2 t/s | 5/5 |
+
+    - VRAM bleef constant (~216 GB) over alle groottes: de KV-cache is vooraf volledig gereserveerd.
+    - **Conclusie DSV4.1-Flash UD-Q2_K_XL op 8× V100 over RDMA:** volle 262k context, foutloos ophalen tot 252k,
+      decode 23–27 t/s, kwaliteit gelijk aan onze beste modellen. Zwakte: prefill (74 t/s bij 252k).
+    - Ruwe resultaten: `results/dsv41/run5-q2kxl-rdma-262k/`.
+
+*(vervolg: volgende runs op verzoek van Sayf)*
 
 ## Herstellen na de test
 

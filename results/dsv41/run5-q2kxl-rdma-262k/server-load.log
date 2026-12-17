@@ -1,0 +1,28 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.4.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+0.00.224.589 W Setting 'enable_thinking' via --chat-template-kwargs is deprecated. Use --reasoning on / --reasoning off instead.
+0.00.225.016 I srv  llama_server: initializing ...
+0.00.228.083 W /proc/sys/kernel/numa_balancing is enabled, this has been observed to impair performance
+0.00.228.102 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.232.010 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.246.099 I srv    load_model: loading model '/models/DeepSeek-V4.1-Flash-1214-GGUF/UD-Q2_K_XL/DeepSeek-V4.1-Flash-1214-UD-Q2_K_XL-00001-of-00007.gguf'
+8.27.374.854 W resolve_fused_ops: layer 6 is assigned to device RPC1 but fused DeepSeek V4 HC pre is assigned to device RPC0 (usually due to missing support)
+8.27.374.860 W resolve_fused_ops: fused DeepSeek V4 HC pre not supported, set to disabled
+8.27.753.731 I cmn          init: llama threadpool init, n_threads = 40
+8.28.161.807 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 262144, kv_unified = 'true'
+8.28.173.533 W srv          init: chat template supports preserving reasoning, it is enabled by default (may use more tokens, disable via --no-reasoning-preserve)
+8.28.173.638 I srv  server_run_i: model loaded
+8.28.175.808 I srv  server_on_li: listening on http://localhost:8092

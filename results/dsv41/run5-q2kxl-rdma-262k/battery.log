@@ -1,0 +1,333 @@
+
+=== [07:02:01] hard
+=== hard_reasoning (22.1s, 516 tok, 25.4 t/s) [OK] ===
+- **Ploeg 1:**  
+  Eerste 3 uur: 3 × 120 = 360 pakketten.  
+  Resterende 5 uur: 5 × 90 = 450 pakketten.  
+  Totaal ploeg 1: 360 + 450 = 810 pakketten.
+
+- **Ploeg 2:**  
+  Werktijd: 8 uur minus 45 minuten pauze = 7 uur en 15 minuten = 7,25 uur.  
+  Totaal ploeg 2: 7,25 × 100 = 725 pakketten.
+
+- **Ploeg 3:**  
+  Werkt van 10:00 tot 16:00 = 6 uur.  
+  Totaal ploeg 3: 6 × 110 = 660 pakketten.
+
+- **Totaal:** 810 + 725 + 660 = 2195 pakketten.
+
+EINDANTWOORD: 2195
+  score: expected 2195, got 2195
+
+=== hard_coding (11.8s, 269 tok, 24.9 t/s) [OK] ===
+```python
+from collections import OrderedDict
+
+class LRUCache:
+    def __init__(self, capacity: int):
+        self.capacity = capacity
+        self.cache = OrderedDict()
+
+    def get(self, key: int) -> int:
+        if key not in self.cache:
+            return -1
+        self.cache.move_to_end(key)
+        return self.cache[key]
+
+    def put(self, key: int, value: int) -> None:
+        if self.capacity <= 0:
+            return
+        if key in self.cache:
+            self.cache[key] = value
+            self.cache.move_to_end(key)
+        else:
+            self.cache[key] = value
+            if len(self.cache) > self.capacity:
+                self.cache.popitem(last=False)
+```
+  score: has LRUCache=True, OrderedDict=True, get/put=True/True
+
+=== scribr_notulen (28.4s, 627 tok, 25.0 t/s) [OK] ===
+## Besluiten
+- De agenda met drie punten (begrotingswijziging zwembad, bestemmingsplan Noorderpark, rondvraag) wordt vastgesteld.
+- Begrotingswijziging zwembad: voorstel-Verhoeven (met voorwaarde El Amrani) aangenomen met 6 stemmen voor en 1 tegen (Dijkstra).
+  - €200.000 nu vrijmaken uit de algemene reserve voor de renovatie van het zwembad (€340.000 duurder dan begroot door gestegen materiaalkosten en onvoorziene asbestsanering).
+  - Besluit over de resterende €140.000 pas na de uitslag van de provinciale subsidieaanvraag in juni.
+  - Harde voorwaarde (El Amrani): bij afwijzing van de subsidie komt er een nieuw raadsvoorstel; er wordt niet automatisch bijgestort uit de reserve. Wethouder Bakker is hiermee akkoord gegaan.
+- Bestemmingsplan Noorderpark: géén besluit over het plan zelf; eerst een onafhankelijke verkeerstoets, met terugkoppeling in de vergadering van mei. Dit voorstel (van Jansen) wordt gesteund door een meerderheid.
+
+## Actiepunten (met wie verantwoordelijk is)
+- **Wethouder Bakker**: zorgt dat het raadsvoorstel voor de resterende €140.000 uiterlijk in de raadsvergadering van juli wordt geagendeerd, ongeacht de uitkomst van de subsidie.
+- **Wethouder Smit**: laat een onafhankelijke verkeerstoets uitvoeren voor het bestemmingsplan Noorderpark; resultaten terugkoppelen in de vergadering van mei.
+- **Burgemeester De Groot**: vraagt de status van de fietsbrug bij het station na bij de projectleider; terugkoppeling in de volgende vergadering.
+- **Wethouder Handhaving** (niet aanwezig): klacht over geluidsoverlast van een lokaal bedrijf (gemeld door El Amrani) is naar hem doorgezet voor handhaving.
+
+## Openstaande vragen
+- Hoe wordt de parkeerdruk in Noorderpark opgevangen als het deelauto-concept niet voldoende blijkt? (Plan voorziet 1 parkeerplaats per woning vs. gemeentelijke norm 1,3; bewuste keuze om meer sociale huurwoningen mogelijk te maken binnen budget.)
+- Wat is de actuele status van de fietsbrug bij het station (aanvankelijk zou deze in september klaar zijn)?
+- Uitslag van de provinciale subsidieaanvraag voor het zwembad volgt pas in juni.
+  score: headers present: ## Besluiten, ## Actiepunten, ## Openstaande vragen
+
+=== strict_instructions (5.6s, 110 tok, 24.4 t/s) [OK] ===
+{"samenvatting":"Temperatuurafwijking van 8 graden gedurende 45 minuten op lijn 3; 12 van 400 eenheden afgekeurd door defecte sensor. Sensor vervangen, geen klantzendingen.","kernwoorden":["temperatuurafwijking","lijn 3","defecte sensor","kwaliteitscontrole","batch"],"risico_score":0.35,"vereist_escalatie":false}
+  score: valid JSON, keys=True, word_limit=True
+
+Saved to /data/bench-run/dsv41-results/run5-q2kxl-rdma-262k/.tmp-c4140x2-dsv41-run5-q2kxl-rdma-262k/deepseek-v4.1-flash-hard.json  |  SCORE: 4/4
+
+=== [07:03:09] longctx
+=== long_context (44.8s, prompt_tokens=10278, completion_tokens=454, prompt_t/s=396.4, gen_t/s=24.0) ===
+ANTWOORD 1: Het toegekende budget voor ERP-project PRJ-2247 is 487.300 euro, te besteden over drie kwartalen. Dit budget dekt uitdrukkelijk geen maatwerk-koppelingen met externe klantsystemen.
+
+ANTWOORD 2: Fatima El Ouazzani wordt per 1 september de nieuwe hoofd Inkoop. De vertrekkende voorganger is Robert Dijkhuis, die per 1 september met pensioen gaat.
+
+ANTWOORD 3: De deadline voor de CRM-migratie is uiterlijk 15 november. Als die deadline niet wordt gehaald, vervalt de korting van 12 procent op de licentiekosten volledig.
+
+ANTWOORD 4: Het ziekteverzuim is gedaald met 2,5 procentpunt, van 6,8 procent naar 4,3 procent.
+
+ANTWOORD 5: Het voorstel is aangenomen met 9 stemmen voor en 3 tegen. De gestelde voorwaarde is dat de huurovereenkomst niet langer dan 5 jaar mag lopen.
+
+ANTWOORD 6: Bas Kremer is actiehouder voor de juridische toets van het huurcontract, met een deadline van 20 december.
+
+TOTAALSAMENVATTING:
+- ERP-project PRJ-2247 heeft een budget van 487.300 euro, exclusief maatwerk-koppelingen met externe klantsystemen.
+- Fatima El Ouazzani volgt Robert Dijkhuis per 1 september op als hoofd Inkoop.
+- CRM-migratie moet voor 15 november afgerond zijn om 12 procent korting te behouden.
+- Hybride werkbeleid verlaagde ziekteverzuim van 6,8 naar 4,3 procent (2,5 procentpunt daling).
+- Kantoorlocatie Utrecht (Overste den Oudenlaan) aangenomen met 9-3 stemmen, huurcontract max 5 jaar; juridische toets door Bas Kremer voor 20 december.
+
+--- scoring (needle retrieval) ---
+  [OK] vraag 1 (vroeg): verwacht ['487.300', 'maatwerk']
+  [OK] vraag 2 (vroeg-midden): verwacht ['Fatima El Ouazzani', 'Robert Dijkhuis']
+  [OK] vraag 3 (midden): verwacht ['15 november', '12 procent']
+  [OK] vraag 4 (midden-laat): verwacht ['6,8', '4,3']
+  [OK] vraag 5 (laat): verwacht ['9', '3', '5 jaar']
+  [OK] vraag 6 (zeer laat): verwacht ['Bas Kremer', '20 december']
+SCORE: 6/6
+Saved to /data/bench-run/dsv41-results/run5-q2kxl-rdma-262k/.tmp-c4140x2-dsv41-run5-q2kxl-rdma-262k/deepseek-v4.1-flash-longctx.json  |  SCORE: 6/6
+
+=== [07:03:54] notulen
+run 1: OK (22.2s, 514 tok, content_len=1732)
+run 2: OK (21.3s, 533 tok, content_len=1809)
+run 3: OK (21.5s, 538 tok, content_len=1805)
+run 4: OK (18.9s, 473 tok, content_len=1624)
+run 5: OK (22.0s, 553 tok, content_len=1885)
+
+BETROUWBAARHEID: 5/5 geslaagd
+Saved to /data/bench-run/dsv41-results/run5-q2kxl-rdma-262k/.tmp-c4140x2-dsv41-run5-q2kxl-rdma-262k/deepseek-v4.1-flash-notulen-repeat.json  |  BETROUWBAARHEID: 5/5
+
+=== [07:05:40] tools
+=== single_tool_call ===
+  -> tool_call: get_weather({'city': 'Utrecht'}) = {'city': 'Utrecht', 'temperature_c': 9}
+  eindantwoord (4.4s, 1 tool-calls) [OK]: De huidige temperatuur in Utrecht is 9 °C.
+
+=== chained_tool_calls ===
+  -> tool_call: get_weather({'city': 'Utrecht'}) = {'city': 'Utrecht', 'temperature_c': 9}
+  -> tool_call: calculate({'expression': '(9 + 15) * 2'}) = {'result': 48}
+  eindantwoord (5.1s, 2 tool-calls) [OK]: 48
+
+=== irrelevant_tool_avoidance ===
+  eindantwoord (0.9s, 0 tool-calls) [OK]: De hoofdstad van Frankrijk is Parijs.
+
+=== multi_entity_tool_use ===
+  -> tool_call: search_klantendatabase({'naam': 'Jansen BV'}) = {'naam': 'Jansen BV', 'klant_id': 'KL-48213', 'status': 'actief', 'openstaand_bedrag': 0}
+  -> tool_call: get_weather({'city': 'Rotterdam'}) = {'city': 'Rotterdam', 'temperature_c': 8}
+  eindantwoord (6.9s, 2 tool-calls) [OK]: Klant Jansen BV (klant-ID KL-48213) heeft de status actief en een openstaand bedrag van € 0. De actuele temperatuur in Rotterdam is 8 °C.
+
+Saved to /data/bench-run/dsv41-results/run5-q2kxl-rdma-262k/.tmp-c4140x2-dsv41-run5-q2kxl-rdma-262k/deepseek-v4.1-flash-tools.json  |  SCORE: 4/4
+
+=== [07:05:58] knowledge
+=== scheikunde_1 (2.2s) [OK] ===
+Q: Wat is de scheikundige brutoformule van cafeïne?
+A: C₈H₁₀N₄O₂
+
+=== geschiedenis_1 (3.1s) [OK] ===
+Q: In welk jaar werd het Verdrag van Utrecht getekend dat de Spaanse Successieoorlog beëindigde?
+A: 1713.
+
+=== geografie_1 (5.7s) [FOUT] ===
+Q: Wat is de diepste plek in de Middellandse Zee en hoe diep is die ongeveer?
+A: De Calypso Deep in de Ionische Zee, ongeveer 5.267 meter diep.
+  missing keywords: ['5267']
+
+=== biologie_1 (3.2s) [OK] ===
+Q: Welk enzym zet zetmeel om in maltose, al in de mond via speeksel?
+A: Speekselamylase (ptyaline).
+
+=== wiskunde_1 (2.1s) [OK] ===
+Q: Wat is de Euler-Mascheroniconstante, tot 4 decimalen?
+A: 0,5772
+
+=== technologie_1 (5.9s) [OK] ===
+Q: Op welke datum werd TCP/IP officieel de standaard voor ARPANET?
+A: 1 januari 1983.
+
+=== literatuur_1 (3.1s) [OK] ===
+Q: Wie schreef 'De ontdekking van de hemel' en in welk jaar verscheen het?
+A: Harry Mulisch, in 1992.
+
+=== astronomie_1 (3.7s) [OK] ===
+Q: Wat is de omlooptijd van Pluto rond de zon, in aardse jaren?
+A: Ongeveer 248 aardse jaren.
+
+=== economie_1 (6.3s) [OK] ===
+Q: In welk jaar werd de eerste effectenbeurs ter wereld opgericht in Amsterdam, en welk bedrijf was de directe aanleiding?
+A: 1602, de Verenigde Oostindische Compagnie (VOC).
+
+=== scheikunde_2 (3.7s) [OK] ===
+Q: Wat is het smeltpunt van wolfraam in graden Celsius (het metaal met het hoogste smeltpunt)?
+A: 3422 °C.
+
+=== muziek_1 (3.2s) [FOUT] ===
+Q: Uit hoeveel delen (bewegingen) bestaat Beethovens 9e symfonie?
+A: Vier.
+  missing keywords: ['4']
+
+=== natuurkunde_1 (3.0s) [OK] ===
+Q: Wat is de dichtheid van kwik bij kamertemperatuur, in g/cm3?
+A: 13,53 g/cm³
+
+=== combo_1 (6.4s) [OK] ===
+Q: Wie was de Franse koning tijdens de bestorming van de Bastille in 1789, en hoeveel jaar had hij op dat moment geregeerd sinds zijn troonsbestijging?
+A: Lodewijk XVI; hij regeerde op dat moment ruim 15 jaar sinds zijn troonsbestijging in 1774.
+
+=== combo_2 (3.0s) [OK] ===
+Q: De Slag bij Waterloo vond plaats in 1815. Napoleon werd geboren in 1769. Hoe oud was hij tijdens die slag (juni 1815)?
+A: 45 jaar.
+
+Saved to /data/bench-run/dsv41-results/run5-q2kxl-rdma-262k/.tmp-c4140x2-dsv41-run5-q2kxl-rdma-262k/deepseek-v4.1-flash-knowledge.json  |  SCORE: 12/14
+
+=== [07:06:52] math
+=== stap_korting (6.7s, 153 tok) [OK] ===
+Berekening:
+- Eerste korting: 250 × 0,80 = €200
+- Tweede korting: 200 × 0,90 = €180
+- Vaste korting: 180 − 15 = €165
+
+EINDANTWOORD: €165
+
+=== logica_ridders (21.3s, 539 tok) [OK] ===
+Stap 1: A zegt: “B is een schurk.”  
+- Als A een ridder is, is zijn uitspraak waar en is B dus een schurk.  
+- Als A een schurk is, is zijn uitspraak onwaar en is B dus geen schurk, maar een ridder.  
+Dus A en B hebben altijd tegengestelde rollen.
+
+Stap 2: B zegt: “A en ik zijn beiden ridders.”  
+- Als B een ridder zou zijn, zou deze uitspraak waar zijn, waardoor ook A een ridder is. Dat botst met stap 1, waarin A en B tegengesteld zijn.  
+- Dus B kan geen ridder zijn; B is een schurk.
+
+Stap 3: Omdat A en B tegengesteld zijn, is A dan een ridder. Controle: A zegt dat B een schurk is, wat klopt. B liegt met zijn bewering dat ze beiden ridders zijn, wat ook klopt.
+
+EINDANTWOORD: A=ridder, B=schurk
+
+=== kans_dobbelsteen (11.4s, 286 tok) [OK] ===
+Er zijn 36 mogelijke uitkomsten bij twee dobbelstenen. De som is 7 bij 6 uitkomsten: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1). Dus de kans is 6/36 = 1/6.
+
+EINDANTWOORD: 1/6 = 16⅔%
+
+=== combinatoriek (12.4s, 310 tok) [OK] ===
+We verdelen 5 verschillende boeken over 3 verschillende personen, waarbij iedere persoon minstens 1 boek krijgt. Dit is het aantal surjectieve functies van 5 boeken naar 3 personen.
+
+Met inclusie-exclusie:
+\[
+3^5 - \binom{3}{1}2^5 + \binom{3}{2}1^5
+= 243 - 3\cdot 32 + 3\cdot 1
+= 243 - 96 + 3
+= 150.
+\]
+
+Alternatief: het aantal manieren om 5 verschillende boeken in 3 niet-lege groepen te verdelen is \(S(5,3)=25\), en daarna kunnen de 3 groepen op \(3!=6\) manieren aan de 3 personen worden toegewezen:
+\[
+25\cdot 6=150.
+\]
+
+EINDANTWOORD: 150
+
+=== algebra (4.3s, 95 tok) [OK] ===
+Het grootste getal is \((47+13)/2 = 30\).  
+Het kleinste getal is \((47-13)/2 = 17\).
+
+EINDANTWOORD: 30 en 17
+
+=== getaltheorie (19.0s, 434 tok) [OK] ===
+1000 = 2³ · 5³. Voor deelbaarheid van n! door 1000 moeten er minstens drie factoren 2 en drie factoren 5 in n! voorkomen.
+
+De factor 5 is hierin beperkend. Het aantal factoren 5 in n! is
+\[
+\left\lfloor \frac n5 \right\rfloor + \left\lfloor \frac n{25} \right\rfloor + \cdots
+\]
+Voor n = 14 is dit \(\lfloor 14/5\rfloor = 2\), dus onvoldoende.
+Voor n = 15 is dit \(\lfloor 15/5\rfloor = 3\), dus voldoende. Er zijn bovendien ruim voldoende factoren 2 aanwezig (15! bevat meer dan drie factoren 2).
+
+Daarom is de kleinste positieve gehele n gelijk aan 15.
+
+EINDANTWOORD: 15
+
+=== meetkunde (5.9s, 136 tok) [OK] ===
+De andere rechthoekszijde is \(\sqrt{13^2-5^2}=\sqrt{144}=12\) cm.  
+De oppervlakte is \(\frac{1}{2}\cdot 5\cdot 12=30\) cm².
+
+EINDANTWOORD: 30 cm2
+
+=== rente (16.2s, 400 tok) [OK] ===
+We lossen op:
+
+\[
+1000 \cdot (1{,}04)^n > 2000
+\]
+
+Dus:
+
+\[
+(1{,}04)^n > 2
+\]
+
+Neem de natuurlijke logaritme:
+
+\[
+n \cdot \ln(1{,}04) > \ln(2)
+\]
+
+\[
+n > \frac{\ln(2)}{\ln(1{,}04)}
+\approx \frac{0{,}693147}{0{,}039221}
+\approx 17{,}67
+\]
+
+Na 17 jaar is het bedrag nog niet verdubbeld; na 18 jaar wel. Daarom zijn er 18 volle jaren nodig.
+
+EINDANTWOORD: 18 jaar
+
+=== valstrik_schapen (3.1s, 65 tok) [OK] ===
+Hij heeft nog 1 schaap over.
+
+EINDANTWOORD: 1
+
+=== valstrik_caesar (22.0s, 546 tok) [OK] ===
+Caesar werd geboren in juli 100 v.Chr. Zijn verjaardag in 44 v.Chr. zou pas in juli zijn geweest; hij stierf op 15 maart, dus vóór zijn verjaardag. Zijn laatste verjaardag was in juli 45 v.Chr., toen hij 55 werd. Daarom was hij bij zijn dood nog 55 jaar.
+
+EINDANTWOORD: 55 jaar
+
+Saved to /data/bench-run/dsv41-results/run5-q2kxl-rdma-262k/.tmp-c4140x2-dsv41-run5-q2kxl-rdma-262k/deepseek-v4.1-flash-math.json  |  SCORE: 10/10
+
+=== [07:08:55] sweep
+=== long-context sweep — deepseek-v4.1-flash (poort 8092) ===
+sizes: [8192, 32768, 65536, 131072, 220000]
+
+--- 8192 tokens ---
+  status=ok score=5/5 prompt_tokens=10109 prefill=400.95 t/s decode=26.39 t/s peak_vram_mb=[27950, 29754, 28902, 24306]
+
+--- 32768 tokens ---
+  status=ok score=5/5 prompt_tokens=38428 prefill=275.68 t/s decode=26.62 t/s peak_vram_mb=[27950, 29754, 28902, 24306]
+
+--- 65536 tokens ---
+  status=ok score=5/5 prompt_tokens=75989 prefill=189.23 t/s decode=25.66 t/s peak_vram_mb=[27950, 29754, 28902, 24306]
+
+--- 131072 tokens ---
+  status=ok score=5/5 prompt_tokens=150986 prefill=114.4 t/s decode=23.16 t/s peak_vram_mb=[27950, 29754, 28902, 24306]
+
+--- 220000 tokens ---
+  status=ok score=5/5 prompt_tokens=252580 prefill=73.77 t/s decode=23.22 t/s peak_vram_mb=[27950, 29754, 28902, 24306]
+
+Saved to /data/bench-run/dsv41-results/run5-q2kxl-rdma-262k/.tmp-c4140x2-dsv41-run5-q2kxl-rdma-262k/deepseek-v4.1-flash-longctx-sweep.json
+
+=== [08:37:43] DONE -> /data/bench-run/dsv41-results/run5-q2kxl-rdma-262k/c4140x2-dsv41-run5-q2kxl-rdma-262k-*

@@ -1,0 +1,235 @@
+{
+  "model": "deepseek-v4.1-flash",
+  "sizes": [
+    {
+      "ctx_requested": 8192,
+      "prompt_tokens": 10109,
+      "completion_tokens": 83,
+      "content": "ANTWOORD 1: De projectreferentie is PRJ-2247 en het toegekende budget is 487.300 euro.\nANTWOORD 2: RK-93810-214.\nANTWOORD 3: RK-13278-859.\nANTWOORD 4: RK-46048-350.\nANTWOORD 5: RK-39256-242.",
+      "status": "ok",
+      "failure_mode": null,
+      "score": 5,
+      "n_needles": 5,
+      "needles": [
+        {
+          "q": 1,
+          "positie": "0%",
+          "ok": true
+        },
+        {
+          "q": 2,
+          "positie": "25%",
+          "ok": true
+        },
+        {
+          "q": 3,
+          "positie": "50%",
+          "ok": true
+        },
+        {
+          "q": 4,
+          "positie": "75%",
+          "ok": true
+        },
+        {
+          "q": 5,
+          "positie": "100%",
+          "ok": true
+        }
+      ],
+      "wall_seconds": 28.37,
+      "prefill_tps": 400.95,
+      "decode_tps": 26.39,
+      "peak_vram_mb": [
+        27950,
+        29754,
+        28902,
+        24306
+      ]
+    },
+    {
+      "ctx_requested": 32768,
+      "prompt_tokens": 38428,
+      "completion_tokens": 83,
+      "content": "ANTWOORD 1: De projectreferentie is PRJ-2247 en het toegekende budget is 487.300 euro.\nANTWOORD 2: RK-93810-214.\nANTWOORD 3: RK-13278-859.\nANTWOORD 4: RK-46048-350.\nANTWOORD 5: RK-39256-242.",
+      "status": "ok",
+      "failure_mode": null,
+      "score": 5,
+      "n_needles": 5,
+      "needles": [
+        {
+          "q": 1,
+          "positie": "0%",
+          "ok": true
+        },
+        {
+          "q": 2,
+          "positie": "25%",
+          "ok": true
+        },
+        {
+          "q": 3,
+          "positie": "50%",
+          "ok": true
+        },
+        {
+          "q": 4,
+          "positie": "75%",
+          "ok": true
+        },
+        {
+          "q": 5,
+          "positie": "100%",
+          "ok": true
+        }
+      ],
+      "wall_seconds": 142.57,
+      "prefill_tps": 275.68,
+      "decode_tps": 26.62,
+      "peak_vram_mb": [
+        27950,
+        29754,
+        28902,
+        24306
+      ]
+    },
+    {
+      "ctx_requested": 65536,
+      "prompt_tokens": 75989,
+      "completion_tokens": 83,
+      "content": "ANTWOORD 1: De projectreferentie is PRJ-2247 en het toegekende budget is 487.300 euro.\nANTWOORD 2: RK-93810-214.\nANTWOORD 3: RK-13278-859.\nANTWOORD 4: RK-46048-350.\nANTWOORD 5: RK-39256-242.",
+      "status": "ok",
+      "failure_mode": null,
+      "score": 5,
+      "n_needles": 5,
+      "needles": [
+        {
+          "q": 1,
+          "positie": "0%",
+          "ok": true
+        },
+        {
+          "q": 2,
+          "positie": "25%",
+          "ok": true
+        },
+        {
+          "q": 3,
+          "positie": "50%",
+          "ok": true
+        },
+        {
+          "q": 4,
+          "positie": "75%",
+          "ok": true
+        },
+        {
+          "q": 5,
+          "positie": "100%",
+          "ok": true
+        }
+      ],
+      "wall_seconds": 404.99,
+      "prefill_tps": 189.23,
+      "decode_tps": 25.66,
+      "peak_vram_mb": [
+        27950,
+        29754,
+        28902,
+        24306
+      ]
+    },
+    {
+      "ctx_requested": 131072,
+      "prompt_tokens": 150986,
+      "completion_tokens": 83,
+      "content": "ANTWOORD 1: De projectreferentie is PRJ-2247 en het toegekende budget is 487.300 euro.\nANTWOORD 2: RK-93810-214.\nANTWOORD 3: RK-13278-859.\nANTWOORD 4: RK-46048-350.\nANTWOORD 5: RK-39256-242.",
+      "status": "ok",
+      "failure_mode": null,
+      "score": 5,
+      "n_needles": 5,
+      "needles": [
+        {
+          "q": 1,
+          "positie": "0%",
+          "ok": true
+        },
+        {
+          "q": 2,
+          "positie": "25%",
+          "ok": true
+        },
+        {
+          "q": 3,
+          "positie": "50%",
+          "ok": true
+        },
+        {
+          "q": 4,
+          "positie": "75%",
+          "ok": true
+        },
+        {
+          "q": 5,
+          "positie": "100%",
+          "ok": true
+        }
+      ],
+      "wall_seconds": 1323.82,
+      "prefill_tps": 114.4,
+      "decode_tps": 23.16,
+      "peak_vram_mb": [
+        27950,
+        29754,
+        28902,
+        24306
+      ]
+    },
+    {
+      "ctx_requested": 220000,
+      "prompt_tokens": 252580,
+      "completion_tokens": 83,
+      "content": "ANTWOORD 1: De projectreferentie is PRJ-2247 en het toegekende budget is 487.300 euro.\nANTWOORD 2: RK-93810-214.\nANTWOORD 3: RK-13278-859.\nANTWOORD 4: RK-46048-350.\nANTWOORD 5: RK-39256-242.",
+      "status": "ok",
+      "failure_mode": null,
+      "score": 5,
+      "n_needles": 5,
+      "needles": [
+        {
+          "q": 1,
+          "positie": "0%",
+          "ok": true
+        },
+        {
+          "q": 2,
+          "positie": "25%",
+          "ok": true
+        },
+        {
+          "q": 3,
+          "positie": "50%",
+          "ok": true
+        },
+        {
+          "q": 4,
+          "positie": "75%",
+          "ok": true
+        },
+        {
+          "q": 5,
+          "positie": "100%",
+          "ok": true
+        }
+      ],
+      "wall_seconds": 3428.23,
+      "prefill_tps": 73.77,
+      "decode_tps": 23.22,
+      "peak_vram_mb": [
+        27950,
+        29754,
+        28902,
+        24306
+      ]
+    }
+  ]
+}

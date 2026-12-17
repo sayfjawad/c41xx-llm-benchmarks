@@ -1,0 +1,13 @@
+2026-12-17T06:28:39Z START run5-q2kxl-rdma-262k — waiting for server
+2026-12-17T06:37:12Z server ready
+2026-12-17T06:37:12Z smoke test
+smoke: decode 23.68 t/s n=85 | De hoofdstad van Nederland is Amsterdam, maar de regering zetelt in Den Haag. Dat komt doordat Den Haag historisch de residentie van de koninklijke familie en h
+2026-12-17T06:37:17Z prefill 4000 32000 120000
+prompt 5063 tok: prefill 436.8 t/s (12 s), decode 26.9 t/s, wall 13 s
+prompt 40521 tok: prefill 276.7 t/s (146 s), decode 24.2 t/s, wall 148 s
+prompt 151960 tok: prefill 115.0 t/s (1321 s), decode 24.5 t/s, wall 1323 s
+2026-12-17T07:02:01Z battery steps=hard,longctx,notulen,tools,knowledge,math,sweep sweep_sizes=8192,32768,65536,131072,220000
+| Run | Zware 4 | Long-ctx 6 | Betrouwb. 5 | Tools 4 | Kennis 14 | Rekenen 10 | Sweep 5/5 tot | Prefill/decode t/s @32k | idem @max | Chat t/s totaal |
+|---|---|---|---|---|---|---|---|---|---|---|
+| c4140x2-dsv41-run5-q2kxl-rdma-262k | 4/4 | 6/6 | 5/5 | 4/4 | 12/14 | 10/10 | 252k | – | – | – |
+2026-12-17T08:37:43Z DONE run5-q2kxl-rdma-262k

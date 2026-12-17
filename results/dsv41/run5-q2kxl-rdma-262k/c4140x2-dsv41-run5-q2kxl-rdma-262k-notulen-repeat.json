@@ -1,0 +1,43 @@
+{
+  "_summary": {
+    "n_ok": 5,
+    "n_total": 5
+  },
+  "runs": [
+    {
+      "run": 1,
+      "ok": true,
+      "wall_seconds": 22.24,
+      "completion_tokens": 514,
+      "content_len": 1732
+    },
+    {
+      "run": 2,
+      "ok": true,
+      "wall_seconds": 21.31,
+      "completion_tokens": 533,
+      "content_len": 1809
+    },
+    {
+      "run": 3,
+      "ok": true,
+      "wall_seconds": 21.46,
+      "completion_tokens": 538,
+      "content_len": 1805
+    },
+    {
+      "run": 4,
+      "ok": true,
+      "wall_seconds": 18.9,
+      "completion_tokens": 473,
+      "content_len": 1624
+    },
+    {
+      "run": 5,
+      "ok": true,
+      "wall_seconds": 22.0,
+      "completion_tokens": 553,
+      "content_len": 1885
+    }
+  ]
+}
