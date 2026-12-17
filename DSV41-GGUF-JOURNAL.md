@@ -308,6 +308,12 @@ Gevolg: de experts die naar het RAM moeten, gaan naar **c4140** (meer RAM, meer 
       decode 23–27 t/s, kwaliteit gelijk aan onze beste modellen. Zwakte: prefill (74 t/s bij 252k).
     - Ruwe resultaten: `results/dsv41/run5-q2kxl-rdma-262k/`.
 
+33. **Oordeel Sayf (2026-12-17): "mogelijk, maar niet praktisch".** Tijd tot het eerste token is te lang: 2,5 min
+    bij 40k, 22 min bij 152k, ~57 min bij 253k. Decode (23–27 t/s) en kwaliteit (41/43) zijn goed, maar de prefill
+    (74–437 t/s) maakt lange context onbruikbaar voor interactief werk.
+    - Nog niet geprobeerd: grotere `-b`/`-ub` (standaard ubatch 512; GPU-belasting was maar 5–8%), en prefix-caching
+      voor herhaalde vragen over hetzelfde document.
+
 *(vervolg: volgende runs op verzoek van Sayf)*
 
 ## Herstellen na de test
