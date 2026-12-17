@@ -276,7 +276,23 @@ Gevolg: de experts die naar het RAM moeten, gaan naar **c4140** (meer RAM, meer 
     - Decode bij 5k-prompt **26,9 t/s** (gelijk aan run 4), prefill 5k 437 t/s. Rooktest zonder thinking: 85 tokens,
       correct.
 
-*(vervolg: run 5 lange-context-resultaten)*
+31. **Run 5 lange-context-prefill** (prompts groter dan gevraagd door de tokenizer):
+
+    | Prompt | Prefill | Tijd | Decode daarna |
+    |---|---|---|---|
+    | 5.063 tok | 437 t/s | 12 s | 26,9 t/s |
+    | 40.521 tok | 277 t/s | 146 s | 24,2 t/s |
+    | 151.960 tok | **115 t/s** | **22 min** | 24,5 t/s |
+
+    - **Decode blijft ~24–27 t/s, ook bij 152k context**: de gecomprimeerde attention houdt de KV-leeskosten laag.
+    - **Prefill is de zwakke plek**: bij 152k tokens 22 minuten wachten op het eerste token. Praktisch bruikbaar tot
+      ~40k (2,5 min); daarboven alleen voor batch/achtergrondwerk.
+    - Batterij met 262k context (thinking per verzoek): zwaar 4/4, long-ctx 6/6, tools 4/4, kennis 12/14 (dezelfde
+      twee scorerfouten), rekenen 10/10. Notulen-score en sweep volgen.
+    - 07:36 UTC: de wachtlus op de laptop is door Claude Code gestopt (geheugentekort op de laptop); de meting op
+      c4140 loopt gewoon door. Bevestigt de do "metingen op de GPU-machine zelf draaien".
+
+*(vervolg: run 5 sweep)*
 
 ## Herstellen na de test
 
