@@ -314,7 +314,23 @@ Gevolg: de experts die naar het RAM moeten, gaan naar **c4140** (meer RAM, meer 
     - Nog niet geprobeerd: grotere `-b`/`-ub` (standaard ubatch 512; GPU-belasting was maar 5–8%), en prefix-caching
       voor herhaalde vragen over hetzelfde document.
 
-*(vervolg: volgende runs op verzoek van Sayf)*
+34. **Run 6: ubatch 512 → 2048** (zelfde Q2_K_XL, RDMA, 262k). `-ub 2048 -b 2048`:
+
+    | Prompt | Run 5 (ub 512) | Run 6 (ub 2048) | Δ |
+    |---|---|---|---|
+    | 5k | 437 t/s (12 s) | 562 t/s (9 s) | **+28%** |
+    | 40k | 277 t/s (146 s) | 319 t/s (127 s) | **+15%** |
+    | 152k | 115 t/s (22 min) | 119 t/s (21 min) | +3% |
+
+    - **ubatch helpt alleen kort/middel**: bij 152k is prefill volledig attention-gebonden; de GPU's zitten dan aan
+      hun rekenplafond en een grotere batch doet niets meer. Bevestigt dat lange-context-prefill op V100 (geen FA2,
+      geen BF16) tegen het hardware-plafond zit.
+    - Decode zakte licht (24,0/23,4/22,0 tegen 26,9/24,2/24,5) — de grotere batch reserveert meer VRAM/registers.
+    - **Do:** `-ub` groter helpt prefill tot ~40k context (+15–28%), daarna niet; meten per regime, niet één waarde.
+    - **Do:** bij "GPU-belasting 5–8%" altijd eerst `nvidia-smi dmon` tijdens *prefill* kijken, niet tijdens decode —
+      de twee regimes zijn anders gebonden.
+
+*(vervolg: Strata-spike alleen op verzoek van Sayf; is single-node en kan de 2-node 763B niet versnellen)*
 
 ## Herstellen na de test
 
