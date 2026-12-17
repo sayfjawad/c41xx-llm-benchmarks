@@ -227,7 +227,22 @@ Gevolg: de experts die naar het RAM moeten, gaan naar **c4140** (meer RAM, meer 
     wacht op de server en doet dan rooktest, prefill en batterij. Voortgang:
     `/data/bench-run/dsv41-results/run4-q2kxl-rdma/progress.log`. Reden: Sayfs laptop valt geregeld uit.
 
-*(vervolg: run 4 resultaat)*
+26. **Run 4 resultaat (snelheid)** — geladen in 14 min 36 s (van NVMe, page cache niet warm):
+
+    | | Run 2 (UD-IQ2_XXS, RDMA) | **Run 4 (UD-Q2_K_XL, RDMA)** |
+    |---|---|---|
+    | Decode | 24,0–24,5 t/s | **25,6–27,0 t/s** |
+    | Prefill 5.063 tok | 431 t/s (12 s) | 436 t/s (12 s) |
+    | Prefill 20.257 tok | 360 t/s (56 s) | 365 t/s (56 s) |
+    | VRAM | ~167 GB | ~196 GB (c4140 25,8/27,6/26,8/22,2 GB; c4140-2 93,6 GB): alle lagen in VRAM |
+    | Rooktest | correct, 423 tokens | correct en vollediger (noemt ook de koning), 237 tokens (korter redeneren) |
+
+    - **Grotere quant, toch sneller.** Waarschijnlijke verklaring (niet bewezen): IQ2_XXS is een i-quant met
+      zwaardere dequantisatie per gewicht (codeboeken), Q2_K een eenvoudige K-quant die op Volta (geen moderne
+      int8-paden) goedkoper uit te pakken is. Zolang alles in VRAM past, kost meer bits hier geen snelheid.
+    - Kwaliteitsbatterij gestart 06:15:56 UTC (duurt enkele uren).
+
+*(vervolg: run 4 kwaliteit)*
 
 ## Herstellen na de test
 
@@ -263,6 +278,8 @@ Gevolg: de experts die naar het RAM moeten, gaan naar **c4140** (meer RAM, meer 
   135 GB van de 300 GB een opzoektabel (Engram), geen experts.
 - RDMA-doorvoer niet meten met `port_xmit_data` of netdev-tellers: RoCE-verkeer staat daar niet in (gemeten 0 MB/s
   tijdens een echte overdracht). Meet aan de ontvangende kant of met `hw_counters`.
+- Niet automatisch de kleinste quant kiezen: op V100 was UD-Q2_K_XL (335 GB) **sneller** dan UD-IQ2_XXS
+  (300 GB), 26–27 tegen 24 t/s, zolang alle lagen in VRAM passen. Meet beide.
 - Lange metingen niet vanaf de laptop laten lopen: start ze met `setsid nohup` op de GPU-machine zelf en schrijf
   alles naar `/data/bench-run/...` (de laptop valt geregeld uit).
 - Geen `-sm tensor` over llama.cpp-RPC: ~38× trager dan `-sm layer` (0,63 tegen 24 t/s), en `--fit` werkt er niet
