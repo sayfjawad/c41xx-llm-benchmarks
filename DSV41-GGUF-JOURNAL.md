@@ -212,6 +212,21 @@ Gevolg: de experts die naar het RAM moeten, gaan naar **c4140** (meer RAM, meer 
       De long-context-sweep slaan we over bij een 32k-venster: die gaat ervan uit dat thinking standaard uit staat
       op de server, en bij deze llama-server staat het aan.
 
+23. **Meetfout: RoCE-verkeer is onzichtbaar in de gewone tellers.** Tijdens het laden van run 4 gaven
+    `mlx5_0/ports/1/counters/port_xmit_data` en de netdev-`tx_bytes` op c4140 **0 MB/s**, terwijl de RPC-cache op
+    c4140-2 groeide (148 → 158 GB) en de VRAM daar volliep tot 93,6 GB, en de worker twee RDMA-QP's actief meldde.
+    RDMA omzeilt de kernel-netwerkstack, en op deze kaarten telt `port_xmit_data` het RoCE-verkeer niet mee. Ook de
+    "0 MB/s" bij run 2 (toegeschreven aan de cache) is dus niet betrouwbaar. Meet RDMA-overdracht aan de
+    **ontvangende kant** (groei van RPC-cache/VRAM) of met de `hw_counters` (`rx_write_requests` e.d.).
+    - De overdracht naar c4140-2 was binnen ~2,5 min klaar (eerste meting op 15 s toonde al volle VRAM op c4140;
+      bij de controle op ~4 min stond c4140-2 stil op 93,6 GB). Exacte RDMA-doorvoer: niet vastgelegd.
+24. **Laden run 4 duurt langer door de page cache.** De page cache (310 GB RAM) zat vol met UD-IQ2_XXS; de nieuwe
+    335 GB past er niet naast, dus llama-server leest van de NVMe (63 GB na ~4 min). Bij het vergelijken van laadtijden
+    altijd vermelden of het model al in de page cache stond.
+25. **Meting draait nu los van de laptop** (`dsv41-measure.sh run4-q2kxl-rdma`, `setsid nohup` op c4140):
+    wacht op de server en doet dan rooktest, prefill en batterij. Voortgang:
+    `/data/bench-run/dsv41-results/run4-q2kxl-rdma/progress.log`. Reden: Sayfs laptop valt geregeld uit.
+
 *(vervolg: run 4 resultaat)*
 
 ## Herstellen na de test
@@ -246,6 +261,10 @@ Gevolg: de experts die naar het RAM moeten, gaan naar **c4140** (meer RAM, meer 
 - Niet aannemen waar een model "in het RAM" staat zonder de tensoren te bekijken. Lees de GGUF per tensor
   (`gguf-layer-sizes.py`) voordat je een VRAM/RAM-verdeling verklaart of een verbetering belooft. Bij V4.1 is
   135 GB van de 300 GB een opzoektabel (Engram), geen experts.
+- RDMA-doorvoer niet meten met `port_xmit_data` of netdev-tellers: RoCE-verkeer staat daar niet in (gemeten 0 MB/s
+  tijdens een echte overdracht). Meet aan de ontvangende kant of met `hw_counters`.
+- Lange metingen niet vanaf de laptop laten lopen: start ze met `setsid nohup` op de GPU-machine zelf en schrijf
+  alles naar `/data/bench-run/...` (de laptop valt geregeld uit).
 - Geen `-sm tensor` over llama.cpp-RPC: ~38× trager dan `-sm layer` (0,63 tegen 24 t/s), en `--fit` werkt er niet
   mee. Over twee machines blijft layer-split de enige zinnige modus.
 - Niet aannemen dat "over de 100G-link" ook RDMA betekent: controleer de `transport`-regel van `ggml-rpc-server`.
