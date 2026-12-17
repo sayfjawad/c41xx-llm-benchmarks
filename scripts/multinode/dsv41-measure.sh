@@ -23,12 +23,15 @@ log "smoke test"
 curl -s -m 900 "$URL/v1/chat/completions" -H 'Content-Type: application/json' -d '{"model":"'$MODEL'","messages":[{"role":"user","content":"Wat is de hoofdstad van Nederland, en waarom zit de regering in een andere stad? Antwoord in 3 zinnen."}],"max_tokens":600,"temperature":0}' > "$OUT/smoke.json"
 python3 -c "import json;d=json.load(open('$OUT/smoke.json'));t=d['timings'];print('smoke: decode %.2f t/s n=%s | %s'%(t['predicted_per_second'],t['predicted_n'],d['choices'][0]['message']['content'][:160].replace(chr(10),' ')))" | tee -a "$LOG"
 
-log "prefill 5k/20k"
-python3 /data/bench-run/dsv41-prefill.py "$URL" 4000 16000 2>&1 | tee -a "$LOG" > "$OUT/prefill.txt"
+PREFILL_SIZES="${PREFILL_SIZES:-4000 16000}"
+STEPS="${STEPS:-hard,longctx,notulen,tools,knowledge,math}"     # add ",sweep" only if the server defaults to thinking OFF
+SWEEP_SIZES="${SWEEP_SIZES:-8192,32768}"
+log "prefill $PREFILL_SIZES"
+python3 /data/bench-run/dsv41-prefill.py "$URL" $PREFILL_SIZES 2>&1 | tee -a "$LOG" > "$OUT/prefill.txt"
 
-log "quality battery"
+log "battery steps=$STEPS sweep_sizes=$SWEEP_SIZES"
 cd /data/bench-run/c41xx/scripts
 BENCH_MAX_TOKENS=8000 OUT_DIR="$OUT" ./run_vllm_battery.sh "$MODEL" "$PORT" "c4140x2-dsv41-$LABEL" \
-  --steps hard,longctx,notulen,tools,knowledge,math >> "$OUT/battery.log" 2>&1
+  --steps "$STEPS" --sizes "$SWEEP_SIZES" >> "$OUT/battery.log" 2>&1
 python3 summarize_runs.py --results-dir "$OUT" "c4140x2-dsv41-$LABEL" >> "$LOG" 2>&1 || true
 log "DONE $LABEL"

@@ -262,7 +262,14 @@ Gevolg: de experts die naar het RAM moeten, gaan naar **c4140** (meer RAM, meer 
     - **Niet zelf herberekend**: dat verandert het gepubliceerde dashboard. Voorstel aan Sayf: `bench_knowledge.py`
       repareren (`"delen"` en `5.267`/`5.270` accepteren) en alle bewaarde antwoorden opnieuw scoren.
 
-*(vervolg: run 5, lange context)*
+29. **Run 5 gestart** (06:28 UTC): UD-Q2_K_XL, RDMA, **ctx 262.144**, server-standaard thinking uit
+    (`--chat-template-kwargs '{"enable_thinking":false}'`, zodat de sweep geldig is; de batterij zet thinking per
+    verzoek aan voor hard/kennis/rekenen). Meting: prefill 4k/32k/120k + volledige batterij met sweep
+    8k/32k/64k/128k/220k (≈253k tokens). Eis uit `MODELKEUZE-256GB.md`: context ≥ 262k.
+    - Te controleren na het laden: of `--fit` bij de grotere KV-cache lagen naar het RAM heeft geschoven (VRAM-totaal
+      vergelijken met de ~196 GB van run 4); dat zou de decode-snelheid verlagen.
+
+*(vervolg: run 5 resultaat)*
 
 ## Herstellen na de test
 
