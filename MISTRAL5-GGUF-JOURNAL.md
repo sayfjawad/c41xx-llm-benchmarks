@@ -60,3 +60,10 @@ vergelijkbaar met Qwen3.8-Flash-Next (41/43 op twee nodes).
 3. Snelheid: 1 gebruiker (Nederlands en code apart), 1/4/8/16 gebruikers, unieke prompts (prefix-cache-les 27-11).
 4. Context: naalden bij 32k, 128k, 253k, ~500k, ~990k.
 5. 43-puntenbatterij met `BENCH_MAX_TOKENS=8000`, plus de Python/Java-praktijktest (batterij is verzadigd op 39–41).
+
+## Tijdlijn (vervolg)
+
+6. 2026-12-18 20:53 UTC: `dsv41-server` op c4140 verwijderd (akkoord Sayf), 4 GPU's vrij. `dsv41-rpc` op c4140-2 staat nog aan.
+7. 20:56 UTC: `m5-nano-run.sh` los gestart op c4140: wacht op image en gewichten, daarna doctor, plan, server, rooktest, snelheid,
+   controle dat MTP echt tokens voorstelt, batterij, praktijktest, contextsweep. Stopt zelf bij een fout. Resultaten:
+   `c4140:/data/bench-run/m5-results/nano/`. Docker Hub is traag (~1,7 MB/s); de gewichten komen met ~120 MB/s binnen.
