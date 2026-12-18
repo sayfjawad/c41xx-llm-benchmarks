@@ -80,3 +80,29 @@ vergelijkbaar met Qwen3.8-Flash-Next (41/43 op twee nodes).
 13. Alleen het antwoord geteld (`m5-answerspeed.py`, effort low): NL 179-250 t/s, code T=0 375 t/s; antwoord begint pas na 5-15 s denken.
 14. Gestart: herhaling met max_tokens 8000 (`m5-rerun-budget.sh`), daarna `m5-reliability.py`: denkgrens (`thinking_token_budget`) tegen
     denken uit/low/high, 10 keer per instelling. Uitkomst volgt.
+15. 21:25-21:29 UTC, herhaling met max_tokens 8000: betrouwbaarheid 5/5, Python 30/30, Java 29/30 (1 echte fout: verkeerd bestand),
+    5/5 feiten in 979.485 tokens in 165 s op één node, geen OOM. Hoogste GPU-temperatuur 80 °C.
+16. 21:33 UTC, notulen 10x per instelling, 5 tegelijk, max_tokens 3000 tenzij anders vermeld (`m5-reliability.py`; toetst alleen of de 3 koppen er zijn):
+
+    | Instelling | Goed | Mediaan tijd | Tokens (mediaan / max) |
+    |---|---|---|---|
+    | denken uit | 5/10 | 22,0 s | 2.979 / 3.000 |
+    | low | 8/10 | 9,2 s | 1.189 / 3.000 |
+    | high | 4/10 | 22,3 s | 3.000 / 3.000 |
+    | denken uit, max_tokens 8000 | 10/10 | 24,9 s | 3.248 / 4.932 |
+    | **low + thinking_token_budget 500** | **10/10** | 9,1 s | 865 / 909 |
+    | low + thinking_token_budget 1000 | 10/10 | 12,1 s | 1.231 / 1.435 |
+    | high + thinking_token_budget 1000 | 10/10 | 14,4 s | 1.367 / 1.396 |
+
+17. 21:38 UTC, kwaliteit met denkgrens (500 en 1000 gaven dezelfde scores, 1 run per grens): batterij 41/43, Python 30/30, Java 30/30.
+    De 2 missers zijn fouten van de scorer, niet van Nano: "5.267 meter" en "3.422 °C" (Nederlandse punt) worden niet herkend.
+    Zonder die fout 43/43; dezelfde correctie maakt de eerste run 14/14 op kennis. `bench_knowledge.py` is nog niet aangepast.
+18. Snelheid met denkgrens, 1 gebruiker, T=0.6: antwoord begint na 3,4 s (grens 500) of 5,5 s (1000), maar schrijft met ~147 t/s in plaats van
+    215-352. Oorzaak gemeten: met grens 0 MTP-voorstellen, zonder grens 1.222. De code (`ThinkingBudgetMask::supports_spec_verify`) zet MTP
+    tijdens het denken bewust uit; waarom het in het antwoord niet terugkomt is niet uitgezocht. Geen bestaande 1Cat-issue gevonden.
+
+### Do's en don'ts (Nano op 1Cat)
+- Do: `reasoning_effort: "low"` + `thinking_token_budget: 500` meesturen; de grens werkt niet samen met `enable_thinking: false`.
+- Don't: op `enable_thinking: false` vertrouwen; Nano denkt dan toch, soms tot de limiet, en geeft een leeg antwoord.
+- Don't: snelheid mét denkgrens vergelijken met snelheid zónder; MTP staat dan uit.
+- Let op: lange prompts brengen de GPU's tot 80 °C (grens 85).

@@ -3,6 +3,7 @@
 Answer tokens are counted with /tokenize. Usage: BENCH_URL=... m5-answerspeed.py MODEL OUT.json"""
 import json, os, statistics as st, sys, time, urllib.request
 BASE, MODEL, OUT = os.environ.get("BENCH_URL", "http://127.0.0.1:8093"), sys.argv[1], sys.argv[2]
+CAP = int(os.environ.get("CAP", 0)); TEMPS = [float(x) for x in os.environ.get("TEMPS", "0,0.6,1").split(",")]
 P = {"nl": "Leg in ongeveer 400 woorden uit hoe een warmtepomp werkt voor een huiseigenaar zonder technische kennis.",
      "nl2": "Schrijf een nieuwsbericht van ongeveer 400 woorden over een gemeente die een nieuwe fietsbrug opent.",
      "code": "Write a complete Python class implementing an LRU cache with TTL, type hints, docstrings and pytest unit tests."}
@@ -11,6 +12,7 @@ def cnt(t): return json.load(post("/tokenize", {"model": MODEL, "prompt": t}))["
 def one(p, temp):
     b = {"model": MODEL, "messages": [{"role": "user", "content": f"[{time.time_ns()}] {p}"}], "max_tokens": 8000, "temperature": temp,
          "stream": True, "stream_options": {"include_usage": True}, "reasoning_effort": "low"}
+    if CAP: b["thinking_token_budget"] = CAP
     t0 = time.perf_counter(); s = {"reasoning_content": ["", None], "content": ["", None]}; u = {}; fin = None
     with post("/v1/chat/completions", b) as r:
         for raw in r:
@@ -26,7 +28,7 @@ def one(p, temp):
             "total_tokens": u.get("completion_tokens"), "finish": fin, "answer": s["content"][0]}
 res = {}
 for k, p in P.items():
-    for temp in (0.0, 0.6, 1.0):
+    for temp in TEMPS:
         r = [one(p, temp) for _ in range(3)]; res[f"{k}-T{temp}"] = r; v = [x["answer_tps"] for x in r if x["answer_tps"]]
         print(f"{k:4} T={temp}: answer {st.median(v) if v else None} t/s, answer starts after {st.median(x['wait_for_answer_s'] or 0 for x in r)} s, tokens answer/total {r[0]['answer_tokens']}/{r[0]['total_tokens']}, finish {[x['finish'] for x in r]}", flush=True)
 json.dump(res, open(OUT, "w"), indent=1, ensure_ascii=False)
