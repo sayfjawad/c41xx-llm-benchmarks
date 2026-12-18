@@ -1,0 +1,54 @@
+{
+  "hard_reasoning": {
+    "content": "Om het totale aantal verwerkte pakketten te berekenen, analyseren we de prestaties van elke ploeg afzonderlijk voor de periode van 08:00 tot 16:00.\n\n**Ploeg 1:**\n*   **Tijd:** 08:00 tot 16:00 (totaal 8 uur).\n*   **Eerste 3 uur (08:00 - 11:00):**\n    *   Snelheid: 120 pakketten/uur.\n    *   Aantal pakketten: $3 \\text{ uur} \\times 120 \\text{ pakketten/uur} = 360$ pakketten.\n*   **Resterende tijd (11:00 - 16:00):**\n    *   Duur: $8 \\text{ uur} - 3 \\text{ uur} = 5$ uur.\n    *   Snelheid: 90 pakketten/uur.\n    *   Aantal pakketten: $5 \\text{ uur} \\times 90 \\text{ pakketten/uur} = 450$ pakketten.\n*   **Totaal Ploeg 1:** $360 + 450 = 810$ pakketten.\n\n**Ploeg 2:**\n*   **Tijd:** 08:00 tot 16:00 (totaal 8 uur beschikbaar).\n*   **Werkritme:**\n    *   De ploeg werkt constant 100 pakketten/uur.\n    *   Na 5 uur werken (dus om 13:00) neemt de ploeg een pauze van 45 minuten.\n    *   Werkuren: Van 08:00 tot 13:00 zijn er 5 uur gewerkt.\n    *   Pauze: 13:00 tot 13:45 (45 minuten).\n    *   Werkuren na pauze: Van 13:45 tot 16:00.\n        *   Duur: $16:00 - 13:45 = 2$ uur en $15$ minuten.\n        *   Omrekenen naar uren: $2 + \\frac{15}{60} = 2,25$ uur.\n*   **Berekening:**\n    *   Pakketten eerste 5 uur: $5 \\text{ uur} \\times 100 \\text{ pakketten/uur} = 500$ pakketten.\n    *   Pakketten na pauze: $2,25 \\text{ uur} \\times 100 \\text{ pakketten/uur} = 225$ pakketten.\n*   **Totaal Ploeg 2:** $500 + 225 = 725$ pakketten.\n\n**Ploeg 3:**\n*   **Tijd:** Begint om 10:00, eindigt om 16:00.\n*   **Duur:** $16:00 - 10:00 = 6$ uur.\n*   **Snelheid:** 110 pakketten/uur.\n*   **Berekening:**\n    *   Aantal pakketten: $6 \\text{ uur} \\times 110 \\text{ pakketten/uur} = 660$ pakketten.\n*   **Totaal Ploeg 3:** 660 pakketten.\n\n**Totaal voor alle drie de ploegen:**\n$$ \\text{Totaal} = \\text{Ploeg 1} + \\text{Ploeg 2} + \\text{Ploeg 3} $$\n$$ \\text{Totaal} = 810 + 725 + 660 $$\n\nStapsgewijs optellen:\n1.  $810 + 725 = 1535$\n2.  $1535 + 660 = 2195$\n\nHet totale aantal verwerkte pakketten is 2195.\n\nEINDANTWOORD: 2195",
+    "wall_seconds": 6.94,
+    "usage": {
+      "prompt_tokens": 248,
+      "completion_tokens": 962,
+      "total_tokens": 1210
+    },
+    "predicted_per_second": null,
+    "correct": true,
+    "score_note": "expected 2195, got 2195"
+  },
+  "hard_coding": {
+    "content": "```python\nclass Node:\n    __slots__ = ('key', 'value', 'prev', 'next')\n    \n    def __init__(self, key=0, value=0):\n        self.key = key\n        self.value = value\n        self.prev = None\n        self.next = None\n\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.capacity = capacity\n        self.cache = {}\n        # Dummy head and tail nodes\n        self.head = Node()\n        self.tail = Node()\n        self.head.next = self.tail\n        self.tail.prev = self.head\n    \n    def _remove(self, node: Node) -> None:\n        node.prev.next = node.next\n        node.next.prev = node.prev\n    \n    def _add_to_front(self, node: Node) -> None:\n        node.next = self.head.next\n        node.prev = self.head\n        self.head.next.prev = node\n        self.head.next = node\n    \n    def get(self, key: int) -> int:\n        if key not in self.cache:\n            return -1\n        node = self.cache[key]\n        self._remove(node)\n        self._add_to_front(node)\n        return node.value\n    \n    def put(self, key: int, value: int) -> None:\n        if key in self.cache:\n            node = self.cache[key]\n            node.value = value\n            self._remove(node)\n            self._add_to_front(node)\n        else:\n            new_node = Node(key, value)\n            self.cache[key] = new_node\n            self._add_to_front(new_node)\n            if len(self.cache) > self.capacity:\n                lru_node = self.tail.prev\n                self._remove(lru_node)\n                del self.cache[lru_node.key]\n```",
+    "wall_seconds": 1.9,
+    "usage": {
+      "prompt_tokens": 178,
+      "completion_tokens": 395,
+      "total_tokens": 573
+    },
+    "predicted_per_second": null,
+    "correct": true,
+    "score_note": "has LRUCache=True, OrderedDict=False, get/put=True/True"
+  },
+  "scribr_notulen": {
+    "content": "## Besluiten\n*   **Begrotingswijziging zwembad:** De raad stemt in met het vrijmaken van €200.000 uit de algemene reserve voor de overloop van de zwembadrenovatie.\n*   **Voorwaarde zwembad:** Als de provinciale subsidie (uitslag in juni) wordt afgewezen, moet er een nieuw raadsvoorstel komen voor de resterende €140.000; automatische bijstorting uit de reserve is uitgesloten.\n*   **Bestemmingsplan Noorderpark:** Er wordt nog geen besluit genomen over het herziene bestemmingsplan.\n*   **Verkeerstoets Noorderpark:** De raad stemt in met het uitvoeren van een onafhankelijke verkeerstoets voordat er definitief wordt besloten over het plan.\n\n## Actiepunten (met wie verantwoordelijk is)\n*   **Wethouder Bakker:** Zorgt dat het raadsvoorstel voor de resterende €140.000 (zwembad) uiterlijk in de raadsvergadering van juli wordt geagendeerd, ongeacht de uitkomst van de subsidie.\n*   **Wethouder Smit:** Laat een onafhankelijke verkeerstoets uitvoeren voor het bestemmingsplan Noorderpark en koppelt de resultaten terug in de vergadering van mei.\n*   **Burgemeester De Groot:** Vraagt de status van de fietsbrug bij het station na bij de projectleider en koppelt dit terug in de volgende vergadering.\n*   **Voorzitter (Burgemeester De Groot):** Doet de klacht over geluidsoverlast van een lokaal bedrijf door naar de wethouder Handhaving (die niet aanwezig was).\n\n## Openstaande vragen\n*   Hoe wordt de parkeerdruk opgevangen als het deelauto-concept in het Noorderpark niet voldoende blijkt?",
+    "wall_seconds": 4.36,
+    "usage": {
+      "prompt_tokens": 1134,
+      "completion_tokens": 438,
+      "total_tokens": 1572
+    },
+    "predicted_per_second": null,
+    "correct": true,
+    "score_note": "headers present: ## Besluiten, ## Actiepunten, ## Openstaande vragen"
+  },
+  "strict_instructions": {
+    "content": "{\n  \"samenvatting\": \"Temperatuurafwijking op lijn drie veroorzaakte twaalf afgekeurde eenheden. Defecte sensor vervangen. Geen product naar klanten verzonden. Risico beperkt tot interne afval.\",\n  \"kernwoorden\": [\n    \"temperatuurafwijking\",\n    \"defecte sensor\",\n    \"kwaliteitscontrole\",\n    \"afkeuring\",\n    \"lijn drie\"\n  ],\n  \"risico_score\": 0.25,\n  \"vereist_escalatie\": false\n}",
+    "wall_seconds": 1.18,
+    "usage": {
+      "prompt_tokens": 235,
+      "completion_tokens": 132,
+      "total_tokens": 367
+    },
+    "predicted_per_second": null,
+    "correct": true,
+    "score_note": "valid JSON, keys=True, word_limit=True"
+  },
+  "_summary": {
+    "n_correct": 4,
+    "n_total": 4
+  }
+}

@@ -148,3 +148,8 @@ vergelijkbaar met Qwen3.8-Flash-Next (41/43 op twee nodes).
 35. 23:27 UTC, voorstel Sayf: c4140-2 meegebruiken. FP8 en Qwen4 draaien daar nu tegelijk met run 3 en 4 op c4140. `dsv41-rpc` gestopt (niet
     verwijderd; `sudo docker start dsv41-rpc`). Image en scripts gekopieerd, gewichten QUASAR en DFlash2 met sha256 gelijk bevonden. Verschillen:
     ECC aan (c4140) / uit (c4140-2), driver 580.196 / 580.178, Xeon 6138 / 6152. Daarom eerst een ijkmeting op c4140-2 (`fair-run-node2.sh`).
+36. 23:52 UTC: run 3 (QUASAR op nieuwe 1Cat) klaar. Zonder denken NL 129 t/s (+19%), code 444 (+6%), 4 gebruikers 576 (-6%), 16 gebruikers 968
+    (+39%, wachten 0,3 s in plaats van 21 s). Kwaliteit gelijk. Onbeperkt denken bij code: weer 16 van 17 zonder volledig antwoord. Geen
+    herhaalde zinnen: het model blijft zinnig controleren en uitbreiden zonder af te ronden. De engine is dus niet de oorzaak.
+37. IJkmeting c4140-2 binnen 4% van c4140. GPU's daar 80-83 °C onder volle last (afremmen bij 87, noodstop test bij 85). Run 5 (FP8) loopt
+    sinds 23:39 UTC, sha256 66/66 goed. Run 4 (NVIDIA) downloadt op c4140.

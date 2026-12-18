@@ -1,0 +1,12 @@
+{
+  "content": "ANTWOORD 1: Het budget voor ERP-project PRJ-2247 bedraagt 487.300 euro (te besteden over drie kwartalen) en dekt uitdrukkelijk géén maatwerk-koppelingen met externe klantsystemen; daarvoor moet een apart budget bij de directie worden aangevraagd.\n\nANTWOORD 2: Fatima El Ouazzani (momenteel senior inkoper bij vestiging Rotterdam) wordt per 1 september de nieuwe hoofd Inkoop; de vertrekkende voorganger is Robert Dijkhuis, die na 28 jaar dienstverband met pensioen gaat.\n\nANTWOORD 3: De deadline voor de CRM-migratie is 15 november; als die niet wordt gehaald, vervalt de korting van 12 procent op de licentiekosten van de huidige CRM-leverancier volledig.\n\nANTWOORD 4: Het ziekteverzuim is gedaald met 2,5 procentpunt, van 6,8 procent naar 4,3 procent, sinds de invoering van het hybride werkbeleid voor kantoorpersoneel.\n\nANTWOORD 5: Het voorstel voor de locatie aan de Overste den Oudenlaan in Utrecht is aangenomen met 9 stemmen voor en 3 tegen, onder de voorwaarde dat de huurovereenkomst niet langer dan 5 jaar mag lopen.\n\nANTWOORD 6: Bas Kremer (juridisch adviseur) is actiehouder voor de juridische toets van het huurcontract, met een deadline van 20 december.\n\nTOTAALSAMENVATTING\n- ERP-project PRJ-2247 (€487.300) vervangt het planningssysteem; CRM-migratie moet vóór 15 november klaar zijn om een 12%-korting te behouden.\n- Hoofd Inkoop wisselt per 1 september: Robert Dijkhuis (pensioen) → Fatima El Ouazzani, met zes weken overdracht.\n- Ziekteverzuim daalde met 2,5 pp (6,8→4,3%) door hybride werken; beleid wordt uitgebreid naar planners.\n- Verduurzaming: 25% elektrisch/waterstof binnen 3 jaar; fase 1 (kortere ritten, 2 DC's) goedgekeurd, fase 2 wacht op RVO-subsidie.\n- Nieuw kantoor Utrecht (Overste den Oudenlaan, max. 5 jaar huur) aangenomen met 9-3; juridische toets door Bas Kremer vóór 20 december.",
+  "usage": {
+    "prompt_tokens": 10000,
+    "completion_tokens": 1086,
+    "total_tokens": 11086
+  },
+  "timings": {},
+  "wall_seconds": 9.82,
+  "score": 6,
+  "n_needles": 6
+}

@@ -1,0 +1,96 @@
+{
+  "stap_korting": {
+    "question": "Een winkel past na elkaar drie kortingen toe op een product van 250 euro: eerst 20% korting, dan nog eens 10% korting op het resterende bedrag, en tot slot een vaste korting van 15 euro. Wat is de einprijs? Toon je berekening en geef het eindantwoord op de laatste regel als 'EINDANTWOORD: <bedrag>'.",
+    "answer": "Eerste korting: 20% van €250 = €50  \nNieuw bedrag: €250 − €50 = €200  \n\nTweede korting: 10% van €200 = €20  \nNieuw bedrag: €200 − €20 = €180  \n\nVaste korting: €15  \nEindprijs: €180 − €15 = €165  \n\nEINDANTWOORD: 165 euro",
+    "predicted_answer": "165 euro",
+    "expected_answer": "165 euro",
+    "correct": true,
+    "wall_seconds": 1.49,
+    "completion_tokens": 248
+  },
+  "logica_ridders": {
+    "question": "Op een eiland zijn er Ridders (spreken altijd de waarheid) en Schurken (liegen altijd). Je ontmoet A en B. A zegt: 'B is een schurk.' B zegt: 'A en ik zijn beiden ridders.' Wat zijn A en B? Redeneer stap voor stap en geef het eindantwoord op de laatste regel als 'EINDANTWOORD: A=..., B=...'.",
+    "answer": "Stap 1: Stel dat A een ridder is.  \n- Dan is wat A zegt waar: “B is een schurk.”  \n- Dus B is een schurk.  \n- B zegt: “A en ik zijn beiden ridders.”  \n- Omdat B een schurk is, moet dit een leugen zijn. En inderdaad: B is geen ridder, dus de uitspraak is inderdaad onwaar.  \n- Dit is consistent.\n\nStap 2: Stel dat A een schurk is.  \n- Dan is wat A zegt onwaar: “B is een schurk.”  \n- Dus B is geen schurk, dus B is een ridder.  \n- B zegt: “A en ik zijn beiden ridders.”  \n- Omdat B een ridder is, moet dit waar zijn. Maar A is in deze aanname een schurk, dus de uitspraak is onwaar.  \n- Dit is een tegenstrijdigheid.\n\nDus de enige consistente mogelijkheid is: A is een ridder en B is een schurk.\n\nEINDANTWOORD: A=ridder, B=schurk",
+    "predicted_answer": "a=ridder, b=schurk",
+    "expected_answer": "A=ridder, B=schurk",
+    "correct": true,
+    "wall_seconds": 4.09,
+    "completion_tokens": 549
+  },
+  "kans_dobbelsteen": {
+    "question": "Je gooit twee eerlijke dobbelstenen. Wat is de kans dat de som van de ogen precies 7 is? Geef het antwoord als breuk EN als percentage, op de laatste regel als 'EINDANTWOORD: <breuk> = <percentage>%'.",
+    "answer": "Er zijn 36 mogelijke uitkomsten, en 6 daarvan geven som 7.\n\nEINDANTWOORD: 1/6 = 16,67%",
+    "predicted_answer": "1/6 = 16,67%",
+    "expected_answer": "1/6",
+    "correct": true,
+    "wall_seconds": 4.97,
+    "completion_tokens": 771
+  },
+  "combinatoriek": {
+    "question": "Op hoeveel manieren kunnen 5 verschillende boeken worden verdeeld over 3 verschillende personen, als elke persoon minstens 1 boek moet krijgen? Toon je berekening en geef het eindantwoord op de laatste regel als 'EINDANTWOORD: <getal>'.",
+    "answer": "We tellen de verdelingen van 5 verschillende boeken over 3 verschillende personen waarbij niemand leeg blijft.\n\nElk boek kan naar 1 van de 3 personen:  \n\\[\n3^5 = 243\n\\]\n\nTrek af de verdelingen waarbij minstens 1 persoon niets krijgt.\n\n- Kies 1 persoon die niets krijgt: \\(\\binom{3}{1}\\) manieren.  \n  De 5 boeken gaan dan naar de overige 2 personen: \\(2^5\\) manieren.  \n  \\[\n  \\binom{3}{1}2^5 = 3 \\cdot 32 = 96\n  \\]\n\n- Tel de verdelingen dubbel getrokken terug waarbij 2 personen niets krijgen: \\(\\binom{3}{2}\\) manieren.  \n  Alle 5 boeken gaan dan naar de 1 overgebleven persoon: \\(1^5\\) manieren.  \n  \\[\n  \\binom{3}{2}1^5 = 3 \\cdot 1 = 3\n  \\]\n\nDus het aantal geldige verdelingen is:\n\\[\n3^5 - \\binom{3}{1}2^5 + \\binom{3}{2}1^5\n= 243 - 96 + 3\n= 150\n\\]\n\nEINDANTWOORD: 150",
+    "predicted_answer": "150",
+    "expected_answer": "150",
+    "correct": true,
+    "wall_seconds": 3.6,
+    "completion_tokens": 528
+  },
+  "algebra": {
+    "question": "Twee getallen hebben een som van 47 en een verschil van 13. Wat zijn de twee getallen? Geef het eindantwoord op de laatste regel als 'EINDANTWOORD: <groot getal> en <klein getal>'.",
+    "answer": "De twee getallen zijn 30 en 17.\n\nEINDANTWOORD: 30 en 17",
+    "predicted_answer": "30 en 17",
+    "expected_answer": "30 en 17",
+    "correct": true,
+    "wall_seconds": 0.92,
+    "completion_tokens": 135
+  },
+  "getaltheorie": {
+    "question": "Wat is de kleinste positieve gehele n waarvoor n! (n faculteit) deelbaar is door 1000? Toon je redenering en geef het eindantwoord op de laatste regel als 'EINDANTWOORD: <getal>'.",
+    "answer": "1000 = 10³ = 2³ · 5³.\n\nVoor n! om deelbaar te zijn door 1000, moet n! dus minstens drie factoren 2 en drie factoren 5 bevatten.\n\nFactoren 2 komen veel vaker voor dan factoren 5, dus de beperkende factor is het aantal factoren 5.\n\nWe tellen het aantal factoren 5 in n!:\n\n- 5! bevat 1 factor 5\n- 10! bevat 2 factoren 5\n- 15! bevat 3 factoren 5\n\nDus de kleinste n waarvoor n! minstens drie factoren 5 bevat, is n = 15.\n\nEINDANTWOORD: 15",
+    "predicted_answer": "15",
+    "expected_answer": "15",
+    "correct": true,
+    "wall_seconds": 2.55,
+    "completion_tokens": 352
+  },
+  "meetkunde": {
+    "question": "Een rechthoekige driehoek heeft een hypotenusa van 13 cm en een rechthoekszijde van 5 cm. Wat is de oppervlakte van de driehoek? Geef het eindantwoord op de laatste regel als 'EINDANTWOORD: <getal> cm2'.",
+    "answer": "De andere rechthoekszijde is:\n\n\\[\n\\sqrt{13^2 - 5^2} = \\sqrt{169 - 25} = \\sqrt{144} = 12 \\text{ cm}\n\\]\n\nDe oppervlakte is:\n\n\\[\n\\frac{1}{2} \\cdot 5 \\cdot 12 = 30 \\text{ cm}^2\n\\]\n\nEINDANTWOORD: 30 cm2",
+    "predicted_answer": "30 cm2",
+    "expected_answer": "30 cm2",
+    "correct": true,
+    "wall_seconds": 1.33,
+    "completion_tokens": 241
+  },
+  "rente": {
+    "question": "Je zet 1000 euro op een spaarrekening met 4% samengestelde rente per jaar. Na hoeveel volle jaren is het bedrag meer dan verdubbeld? Toon je berekening en geef het eindantwoord op de laatste regel als 'EINDANTWOORD: <getal> jaar'.",
+    "answer": "Het bedrag na \\(n\\) volle jaren is:\n\n\\[\n1000 \\cdot (1{,}04)^n\n\\]\n\nWe willen dat dit meer is dan het dubbele, dus:\n\n\\[\n1000 \\cdot (1{,}04)^n > 2000\n\\]\n\n\\[\n(1{,}04)^n > 2\n\\]\n\nNeem de natuurlijke logaritme:\n\n\\[\nn \\cdot \\ln(1{,}04) > \\ln(2)\n\\]\n\n\\[\nn > \\frac{\\ln(2)}{\\ln(1{,}04)}\n\\]\n\n\\[\nn > \\frac{0{,}693147}{0{,}039221} \\approx 17{,}67\n\\]\n\nOmdat het aantal jaren een vol getal moet zijn, is het kleinste aantal jaren:\n\n\\[\nn = 18\n\\]\n\nControle:\n\n\\[\n1000 \\cdot (1{,}04)^{17} \\approx 1947{,}99\n\\]\n\n\\[\n1000 \\cdot (1{,}04)^{18} \\approx 2025{,}91\n\\]\n\nNa 17 jaar is het bedrag nog niet verdubbeld, maar na 18 jaar wel.\n\nEINDANTWOORD: 18 jaar",
+    "predicted_answer": "18 jaar",
+    "expected_answer": "18 jaar",
+    "correct": true,
+    "wall_seconds": 3.92,
+    "completion_tokens": 621
+  },
+  "valstrik_schapen": {
+    "question": "Een boer heeft 17 schapen. Op 1 na sterven ze allemaal. Hoeveel schapen heeft hij nog? Geef het eindantwoord op de laatste regel als 'EINDANTWOORD: <getal>'.",
+    "answer": "EINDANTWOORD: 1",
+    "predicted_answer": "1",
+    "expected_answer": "1 schaap",
+    "correct": true,
+    "wall_seconds": 4.38,
+    "completion_tokens": 493
+  },
+  "valstrik_caesar": {
+    "question": "Julius Caesar werd geboren in juli 100 v.Chr. en stierf op 15 maart 44 v.Chr. Hoe oud was hij toen hij stierf? Let goed op of zijn verjaardag dat jaar al was geweest. Toon je redenering en geef het eindantwoord op de laatste regel als 'EINDANTWOORD: <getal> jaar'.",
+    "answer": "Julius Caesar werd geboren in **juli 100 v.Chr.** en stierf op **15 maart 44 v.Chr.**\n\nVan juli 100 v.Chr. tot juli 44 v.Chr. zijn er:\n\n100 − 44 = **56 jaar**\n\nMaar hij stierf in **maart 44 v.Chr.**, dus **vóór** zijn verjaardag in juli. Dat betekent dat hij in dat jaar nog niet zijn 56e verjaardag had gevierd.\n\nHij was dus nog **55 jaar** oud.\n\nEINDANTWOORD: 55 jaar",
+    "predicted_answer": "55 jaar",
+    "expected_answer": "55 jaar",
+    "correct": true,
+    "wall_seconds": 3.33,
+    "completion_tokens": 471
+  },
+  "_summary": {
+    "n_correct": 10,
+    "n_total": 10
+  }
+}

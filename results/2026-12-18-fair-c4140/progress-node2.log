@@ -1,0 +1,18 @@
+23:28:18 start calib
+calib qwen long 140000 chars: 40322 tokens, answer starts after 8.54 s = 4722 t/s read
+calib qwen long 560000 chars: 161162 tokens, answer starts after 50.18 s = 3212 t/s read
+calib qwen long 901000 chars: 259322 tokens, answer starts after 105.07 s = 2468 t/s read
+calib qwen off     1 user nl  : waits 0.1 s, answer 130.9 t/s, done after 4.9 s, tokens answer/total 631/632, cut 0
+calib qwen off     1 user nl2 : waits 0.1 s, answer 129.7 t/s, done after 5.8 s, tokens answer/total 741/742, cut 0
+calib qwen off     1 user code: waits 0.1 s, answer 450.3 t/s, done after 9.5 s, tokens answer/total 4219/4220, cut 0
+calib qwen off      4 users: answers 577.6 t/s total (with thinking 578.0), typical wait 0.1 s, done 12.1 s, all done 16.3 s, failed 0
+calib qwen off      8 users: answers 807.6 t/s total (with thinking 808.0), typical wait 0.2 s, done 18.7 s, all done 29.3 s, failed 0
+calib qwen off     16 users: answers 1003.7 t/s total (with thinking 1004.1), typical wait 0.3 s, done 25.0 s, all done 42.0 s, failed 0
+23:34:32 calib tested
+23:34:36 download Qwen/Qwen3.8-27B-FP8
+Qwen/Qwen3.8-27B-FP8 sha256 ok: 66 / 66
+23:39:27 start qwenfp8
+qwen vram 29870 MiB 29870 MiB 29870 MiB 29870 MiB
+check qwen off thinking chars 0 answer '391'
+check qwen cap500 thinking chars 117 answer '391'
+check qwen on thinking chars 207 answer '391'

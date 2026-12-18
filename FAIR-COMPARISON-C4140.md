@@ -1,6 +1,6 @@
 # Mistral 5 Nano vs Qwen3.8-27B on four Tesla V100s: a like-for-like test
 
-*Started 18 December 2026. Status: runs 1 and 2 done, run 3 running, runs 4 to 6 queued.*
+*Started 18 December 2026. Status: runs 1 to 3 done, runs 4 and 5 running, run 6 queued.*
 *All numbers are our own measurements unless marked as a claim or an estimate. Live log (Dutch): [MISTRAL5-GGUF-JOURNAL.md](MISTRAL5-GGUF-JOURNAL.md). Tables: [TABLES.md](results/2026-12-18-fair-c4140/TABLES.md). Raw data: [results/2026-12-18-fair-c4140](results/2026-12-18-fair-c4140).*
 
 ## Why we did this
@@ -63,18 +63,41 @@ Everything else was at or near the maximum in all modes.
 - With 4 users it also leads (613 against 511 t/s). Beyond its 4 slots, people queue: with 16 users the typical wait is 21 s, against 0.1 s for Nano.
 - Reading is its weak side: about 259,000 tokens took 116 s. Nano read 236,000 tokens in 26 s.
 - **Unlimited thinking is not usable for writing code in this setup.** In 16 of 17 coding requests Qwen used all 16,000 tokens for thinking and gave no answer. All 20 Dutch requests in the same test did get an answer.
-- This fits [1Cat issue #649](https://github.com/1CatAI/1CatRT/issues/649), which reports that exactly these weights do not stop thinking. We did not save the thinking text in this run, so we cannot say if it went round in circles or was just very long. Later runs do save the end of it.
+- This fits [1Cat issue #649](https://github.com/1CatAI/1CatRT/issues/649), which reports that exactly these weights do not stop thinking. See run 3 for what the thinking looks like.
 - **The quality tests missed this completely.** Qwen scored 30/30 on Java questions and 4/4 on hard tasks with unlimited thinking. Only a longer coding task showed the problem.
 - The 453 t/s for Dutch is only the answer. A person waits 22 s first, so the answer is finished later (23 s) than without thinking (6 s).
 
-## Runs 3 to 6
+## Run 3: the same Qwen weights, new 1Cat
 
-Runs 3 and 4 run on the first node, runs 5 and 6 at the same time on a second one (C4140-2), to save time. The nodes have the same four GPUs, clock speed and NVLink layout, but differ in ECC (on / off), driver (580.196 / 580.178) and CPU (Xeon 6138 / 6152). So the second node starts with a **calibration**: the speed test of run 3 without thinking, with the same files. If that differs, we report how much.
+**Setup:** same files as run 2, on 1CatRT `c961b11`, DFlash2 with up to 7 draft tokens, up to 64 requests at once (chosen by 1Cat).
+
+**Why:** to separate the software from the model, and to see if the new version solves the endless thinking.
+
+| Without thinking | Old 1Cat (4 slots) | New 1Cat | Difference |
+|---|---|---|---|
+| Dutch, 1 user | 109 t/s | 129 t/s | +19% |
+| Code, 1 user | 417 t/s | 444 t/s | +6% |
+| 4 users, total | 613 t/s | 576 t/s | -6% |
+| 8 users, total | 663 t/s | 809 t/s | +22% |
+| 16 users, total | 696 t/s | 968 t/s | +39% |
+| Typical wait with 16 users | 21 s | 0.3 s | |
+| Reading 259,000 tokens | 116 s | 103 s | 11% less time |
+
+**What we learned**
+- Quality did not change beyond one point: Python 30, Java 28 / 28 / 30 (none, capped, unlimited), the same as on the old version.
+- **The new 1Cat does not solve the endless thinking.** Again 16 of 17 coding requests with unlimited thinking had no complete answer after 16,000 tokens. All 20 Dutch requests did.
+- **It is not a simple loop.** The end of the thinking in the three single-user requests is sensible text about the code. The model keeps checking and extending ("Now, final answer." and then more thinking) instead of finishing. That differs from the repeated sentences in issue #649.
+- So the engine is not the cause. What remains is this set of weights or the model itself. Runs 4 and 5 use other weights.
+- 1Cat's own `thinking_token_budget` also works for Qwen, but writes slower (about 97 t/s overall for Dutch), as with Nano.
+- With the same engine, most of Nano's lead with 16 users is gone: 971 against 968 t/s. Nano keeps a clear lead in reading and in Dutch.
+
+## Runs 4 to 6
+
+Runs 3 and 4 run on the first node, runs 5 and 6 at the same time on a second one (C4140-2), to save time. The nodes have the same four GPUs, clock speed and NVLink layout, but differ in ECC (on / off), driver (580.196 / 580.178) and CPU (Xeon 6138 / 6152). So the second node starts with a **calibration**: the speed test of run 3 without thinking, with the same files. **Result: the second node is equal within 4%** (Dutch 130 against 129 t/s, code 450 against 444, 16 users 1,004 against 968, reading within 2%). Its GPUs do run hotter, 80 to 83 °C under full load.
 
 | Run | Model | Question it should answer |
 |---|---|---|
-| 3 | Same Qwen weights, new 1Cat | How much is the software, and how much the model? It allows up to 64 requests at once instead of 4. |
-| 4 | `nvidia/Qwen3.8-27B-NVFP4` | Do 8-bit attention layers help? Issue #649 points at the 4-bit ones. |
+| 4 | `nvidia/Qwen3.8-27B-NVFP4` | Do 8-bit attention layers help? Issue #649 points at the 4-bit ones. And does it finish its thinking when writing code? |
 | 5 | `Qwen/Qwen3.8-27B-FP8` | Is full 8-bit better, and what does it cost in speed? We expect slower: a dense model reads all its weights for every token. |
 | 6 | `RadixArk/Qwen4-35B-A3B-NVFP4` | Does a Qwen that, like Nano, uses only a small part of itself per token combine the best of both? Two open reports ([#1937](https://github.com/1CatAI/1CatRT/issues/1937), [#1938](https://github.com/1CatAI/1CatRT/issues/1938)) describe lower quality for this model on 1Cat 2.0, so we watch the scores. |
 
@@ -93,7 +116,7 @@ Runs 3 and 4 run on the first node, runs 5 and 6 at the same time on a second on
 - Both models are close to the maximum on most tests, so these tests separate them mainly on speed.
 - Speed prompts are short Dutch texts and one coding task. With speculative decoding, speed depends strongly on the kind of text.
 - The code answers differ in length per model, so compare tokens per second there, not the time to finish.
-- The models run on different engine versions until run 3 is done.
+- Compare Nano (run 1) with Qwen on the same engine (run 3), not with run 2, if you want to judge the models.
 
 ## Repeat it yourself
 

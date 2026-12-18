@@ -45,8 +45,8 @@ for sub, fam, name in RUNS:
         print(f"| {name} | {mo} | {c[0]} | {c[1]} | {c[2]} | {c[3]} | {k}/14 | {c[5]} | {g('python')} | {g('java')} | {needle} |")
 print("\n## Speed, one user (T=0.6, median of 3)\n\nWait = time until the first word of the answer. Speed counts answer tokens only.\n\n| Model | Thinking | Dutch: wait s | Dutch: t/s | Dutch: done s | Code: wait s | Code: t/s | Code: done s | Code: thinking tokens |\n|---|---|---|---|---|---|---|---|---|")
 def code(c):
-    empty = sum(x['answer_tokens'] == 0 for x in c)
-    if empty: return f'– | **no answer in {empty} of {len(c)}** | {m(c,"done_s"):.1f} | {round(m(c,"total_tokens"))}'
+    empty = sum(x['finish'] == 'length' for x in c)
+    if empty: return f'– | **no complete answer in {empty} of {len(c)}** | {m(c,"done_s"):.1f} | {round(m(c,"total_tokens"))}'
     return f'{m(c,"wait_s"):.1f} | {m(c,"answer_tps"):.0f} | {m(c,"done_s"):.1f} | {max(0, round(m(c,"total_tokens") - m(c,"answer_tokens")))}'
 S = [(name, load(f"{D}/{sub}/{fam}-speed.json" if sub else f"{D}/{fam}-speed.json")) for sub, fam, name in RUNS]
 for name, d in S:
@@ -54,12 +54,12 @@ for name, d in S:
         if not d or mo not in d: continue
         r = d[mo]; nl = r["nl"] + r["nl2"]; c = r["code"]
         print(f"| {name} | {mo} | {m(nl,'wait_s'):.1f} | {m(nl,'answer_tps'):.0f} | {m(nl,'done_s'):.1f} | {code(c)} |")
-print("\n## Speed, several users (half Dutch, half code)\n\nTotal = answer tokens per second for all users together, thinking not counted.\n\n| Model | Thinking | 4 users: total t/s | wait s | 8 users: total t/s | wait s | 16 users: total t/s | wait s | done s | failed | no answer |\n|---|---|---|---|---|---|---|---|---|---|---|")
+print("\n## Speed, several users (half Dutch, half code)\n\nTotal = answer tokens per second for all users together, thinking not counted.\n\n| Model | Thinking | 4 users: total t/s | wait s | 8 users: total t/s | wait s | 16 users: total t/s | wait s | done s | failed | no complete answer |\n|---|---|---|---|---|---|---|---|---|---|---|")
 for name, d in S:
     for mo in MODES:
         if not d or "u16" not in (d.get(mo) or {}): continue
         u = [d[mo][f"u{n}"] for n in (4, 8, 16)]; ok = [[x for x in y["runs"] if "error" not in x] for y in u]
-        print(f"| {name} | {mo} | " + " | ".join(f"{y['answer_tps_total']:.0f} | {m(o,'wait_s'):.1f}" for y, o in zip(u, ok)) + f" | {m(ok[2],'done_s'):.1f} | {sum(y['failed'] for y in u)} | {sum(x['answer_tokens'] == 0 for o in ok for x in o)} of {sum(len(o) for o in ok)} |")
+        print(f"| {name} | {mo} | " + " | ".join(f"{y['answer_tps_total']:.0f} | {m(o,'wait_s'):.1f}" for y, o in zip(u, ok)) + f" | {m(ok[2],'done_s'):.1f} | {sum(y['failed'] for y in u)} | {sum(x['finish'] == 'length' for o in ok for x in o)} of {sum(len(o) for o in ok)} |")
 print("\n## Reading speed (unique text, no cache)\n\n| Model | Characters | Prompt tokens | Seconds to first word | tokens/s |\n|---|---|---|---|---|")
 for name, d in S:
     for k, v in (d or {}).items():

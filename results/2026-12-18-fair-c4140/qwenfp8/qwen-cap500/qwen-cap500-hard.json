@@ -1,0 +1,54 @@
+{
+  "hard_reasoning": {
+    "content": "## Stap-voor-stap oplossing\n\n### Ploeg 1 (08:00 – 16:00, totaal 8 uur)\n\n- **Eerste 3 uur** (08:00 → 11:00): 3 × 120 = **360** pakketten\n- **Resterende 5 uur** (11:00 → 16:00): 5 × 90 = **450** pakketten\n- **Totaal Ploeg 1:** 360 + 450 = **810**\n\n### Ploeg 2 (08:00 – 16:00, met pauze)\n\n- **Eerste 5 uur** (08:00 → 13:00): 5 × 100 = **500** pakketten\n- **Pauze** (13:00 → 13:45): 45 min, geen verwerking\n- **Na pauze** (13:45 → 16:00): 2 uur 15 min = 2,25 uur → 2,25 × 100 = **225** pakketten\n- **Totaal Ploeg 2:** 500 + 225 = **725**\n\n### Ploeg 3 (10:00 – 16:00, totaal 6 uur)\n\n- 6 × 110 = **660** pakketten\n- **Totaal Ploeg 3:** **660**\n\n### Eindtotaal\n\n810 + 725 + 660 = **2195**\n\nEINDANTWOORD: 2195",
+    "wall_seconds": 5.53,
+    "usage": {
+      "prompt_tokens": 246,
+      "completion_tokens": 909,
+      "total_tokens": 1155
+    },
+    "predicted_per_second": null,
+    "correct": true,
+    "score_note": "expected 2195, got 2195"
+  },
+  "hard_coding": {
+    "content": "```python\nclass Node:\n    __slots__ = ('key', 'value', 'prev', 'next')\n\n    def __init__(self, key=0, value=0):\n        self.key = key\n        self.value = value\n        self.prev = None\n        self.next = None\n\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.capacity = capacity\n        self.cache = {}\n        self.head = Node()\n        self.tail = Node()\n        self.head.next = self.tail\n        self.tail.prev = self.head\n\n    def _remove(self, node: Node) -> None:\n        node.prev.next = node.next\n        node.next.prev = node.prev\n\n    def _add_front(self, node: Node) -> None:\n        node.next = self.head.next\n        node.prev = self.head\n        self.head.next.prev = node\n        self.head.next = node\n\n    def get(self, key: int) -> int:\n        if key not in self.cache:\n            return -1\n        node = self.cache[key]\n        self._remove(node)\n        self._add_front(node)\n        return node.value\n\n    def put(self, key: int, value: int) -> None:\n        if key in self.cache:\n            node = self.cache[key]\n            node.value = value\n            self._remove(node)\n            self._add_front(node)\n        else:\n            if len(self.cache) >= self.capacity:\n                lru = self.tail.prev\n                self._remove(lru)\n                del self.cache[lru.key]\n            node = Node(key, value)\n            self.cache[key] = node\n            self._add_front(node)\n```",
+    "wall_seconds": 4.63,
+    "usage": {
+      "prompt_tokens": 176,
+      "completion_tokens": 876,
+      "total_tokens": 1052
+    },
+    "predicted_per_second": null,
+    "correct": true,
+    "score_note": "has LRUCache=True, OrderedDict=False, get/put=True/True"
+  },
+  "scribr_notulen": {
+    "content": "## Besluiten\n\n- **Begrotingswijziging zwembad:** 200.000 euro wordt nu vrijgemaakt uit de algemene reserve; de resterende 140.000 euro wordt pas beslist na de subsidie-uitslag in juni. Voorwaarde (El Amrani): bij afwijzing van de subsidie komt er een nieuw raadsvoorstel in plaats van automatisch bijstorten uit de reserve. Aangenomen met 6 stemmen voor, 1 tegen (Dijkstra).\n- **Bestemmingsplan Noorderpark:** Er wordt nog géén besluit genomen over het plan. Eerst wordt een onafhankelijke verkeerstoets uitgevoerd; de resultaten worden in de vergadering van mei teruggekoppeld.\n\n## Actiepunten (met wie verantwoordelijk is)\n\n- **Wethouder Bakker:** Raadsvoorstel voor de resterende 140.000 euro (zwembad) uiterlijk agenderen in de raadsvergadering van juli, ongeacht de subsidie-uitslag.\n- **Wethouder Smit:** Onafhankelijke verkeerstoets voor het bestemmingsplan Noorderpark laten uitvoeren; resultaten terugkoppelen in de vergadering van mei.\n- **Burgemeester De Groot:** Status fietsbrug bij het station navragen bij de projectleider; terugkoppeling in de volgende vergadering.\n- **Burgemeester De Groot (doorverwijzing):** Klacht geluidsoverlast (El Amrani) doorzetten naar wethouder Handhaving (niet aanwezig).\n\n## Openstaande vragen\n\n- Hoe wordt de parkeerdruk opgevangen als het deelauto-concept (Noorderpark) niet voldoende blijkt?\n- Wat is de actuele status van de fietsbrug bij het station (oorspronkelijk klaar in september)?\n- Wat is de uitkomst van de provinciale subsidieaanvraag voor het zwembad (uitslag verwacht in juni)?",
+    "wall_seconds": 9.17,
+    "usage": {
+      "prompt_tokens": 1132,
+      "completion_tokens": 946,
+      "total_tokens": 2078
+    },
+    "predicted_per_second": null,
+    "correct": true,
+    "score_note": "headers present: ## Besluiten, ## Actiepunten, ## Openstaande vragen"
+  },
+  "strict_instructions": {
+    "content": "{\"samenvatting\":\"Temperatuurafwijking van 8 graden op lijn 3 gedurende 45 minuten; 12 van 400 eenheden afgekeurd. Oorzaak: defecte sensor, vervangen. Geen product naar klanten verzonden.\",\"kernwoorden\":[\"temperatuurafwijking\",\"defecte sensor\",\"kwaliteitscontrole\",\"lijn 3\",\"batch\"],\"risico_score\":0.30,\"vereist_escalatie\":false}",
+    "wall_seconds": 4.18,
+    "usage": {
+      "prompt_tokens": 233,
+      "completion_tokens": 608,
+      "total_tokens": 841
+    },
+    "predicted_per_second": null,
+    "correct": true,
+    "score_note": "valid JSON, keys=True, word_limit=True"
+  },
+  "_summary": {
+    "n_correct": 4,
+    "n_total": 4
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "stap_korting": {
+    "question": "Een winkel past na elkaar drie kortingen toe op een product van 250 euro: eerst 20% korting, dan nog eens 10% korting op het resterende bedrag, en tot slot een vaste korting van 15 euro. Wat is de einprijs? Toon je berekening en geef het eindantwoord op de laatste regel als 'EINDANTWOORD: <bedrag>'.",
+    "answer": "Om de eindprijs te berekenen, passen we de kortingen stap voor stap toe op het oorspronkelijke bedrag van 250 euro.\n\n**Stap 1: Eerste korting (20%)**\nWe berekenen eerst het bedrag na de eerste korting van 20%.\n- Kortingbedrag: $250 \\times 0,20 = 50$ euro\n- Nieuw bedrag: $250 - 50 = 200$ euro\n\n**Stap 2: Tweede korting (10% op het resterende bedrag)**\nNu passen we een korting van 10% toe op het bedrag van 200 euro.\n- Kortingbedrag: $200 \\times 0,10 = 20$ euro\n- Nieuw bedrag: $200 - 20 = 180$ euro\n\n**Stap 3: Derde korting (vaste korting van 15 euro)**\nTot slot trekken we de vaste korting van 15 euro af van het bedrag van 180 euro.\n- Eindprijs: $180 - 15 = 165$ euro\n\nEINDANTWOORD: 165",
+    "predicted_answer": "165",
+    "expected_answer": "165 euro",
+    "correct": true,
+    "wall_seconds": 1.86,
+    "completion_tokens": 284
+  },
+  "logica_ridders": {
+    "question": "Op een eiland zijn er Ridders (spreken altijd de waarheid) en Schurken (liegen altijd). Je ontmoet A en B. A zegt: 'B is een schurk.' B zegt: 'A en ik zijn beiden ridders.' Wat zijn A en B? Redeneer stap voor stap en geef het eindantwoord op de laatste regel als 'EINDANTWOORD: A=..., B=...'.",
+    "answer": "Laten we de situatie stap voor stap analyseren door de mogelijke identiteiten van A en B te testen. We weten dat Ridders altijd de waarheid spreken en Schurken altijd liegen.\n\n**Stap 1: Analyseer de uitspraak van B**\nB zegt: \"A en ik zijn beiden ridders.\"\n\nLaten we de twee mogelijke identiteiten voor B bekijken:\n\n*   **Geval 1: B is een Ridder.**\n    *   Als B een Ridder is, moet zijn uitspraak waar zijn.\n    *   Zijn uitspraak is: \"A is een Ridder EN B is een Ridder.\"\n    *   Dit impliceert dat A ook een Ridder is.\n    *   Nu kijken we naar A. Als A een Ridder is, moet A de waarheid spreken.\n    *   A zegt: \"B is een schurk.\"\n    *   Maar we hebben aangenomen dat B een Ridder is. Dus A's uitspraak is onwaar.\n    *   Een Ridder kan niet liegen. Dit is een tegenstrijdigheid.\n    *   Conclusie: **B kan geen Ridder zijn.**\n\n*   **Geval 2: B is een Schurk.**\n    *   Als B een Schurk is, moet zijn uitspraak onwaar zijn.\n    *   Zijn uitspraak is: \"A en ik zijn beiden ridders.\"\n    *   Omdat B een Schurk is, is het deel \"ik ben een ridder\" al onwaar, dus de hele zin is onwaar. Dit is consistent met het feit dat B een Schurk is.\n    *   Nu moeten we bepalen wie A is. We weten dat B een Schurk is.\n    *   Laten we kijken naar A's uitspraak: \"B is een schurk.\"\n    *   We weten nu dat B inderdaad een Schurk is. Dus A's uitspraak is **waar**.\n    *   Als A de waarheid spreekt, moet A een Ridder zijn.\n\n**Stap 2: Verificatie**\nLaten we de conclusie controleren:\n*   A is een Ridder.\n*   B is een Schurk.\n\nControleer A: A (Ridder) zegt \"B is een schurk\". Dit is waar, omdat B een Schurk is. Consistent.\nControleer B: B (Schurk) zegt \"A en ik zijn beiden ridders\". Dit is een leugen, omdat B een Schurk is (en A een Ridder). Consistent.\n\nEr is geen tegenstrijdigheid.\n\nEINDANTWOORD: A=Ridder, B=Schurk",
+    "predicted_answer": "a=ridder, b=schurk",
+    "expected_answer": "A=ridder, B=schurk",
+    "correct": true,
+    "wall_seconds": 4.03,
+    "completion_tokens": 608
+  },
+  "kans_dobbelsteen": {
+    "question": "Je gooit twee eerlijke dobbelstenen. Wat is de kans dat de som van de ogen precies 7 is? Geef het antwoord als breuk EN als percentage, op de laatste regel als 'EINDANTWOORD: <breuk> = <percentage>%'.",
+    "answer": "Om de kans te berekenen dat de som van twee eerlijke dobbelstenen precies 7 is, volgen we deze stappen:\n\n1.  **Bepaal het totale aantal mogelijke uitkomsten:**\n    Elke dobbelsteen heeft 6 gezichten. Omdat er twee dobbelstenen worden gegooid, is het totale aantal mogelijke combinaties:\n    $$6 \\times 6 = 36$$\n\n2.  **Bepaal het aantal gunstige uitkomsten (waarbij de som 7 is):**\n    We zoeken naar paren $(a, b)$ waarbij $a + b = 7$, met $a, b \\in \\{1, 2, 3, 4, 5, 6\\}$.\n    De mogelijke paren zijn:\n    -   $1 + 6 = 7$\n    -   $2 + 5 = 7$\n    -   $3 + 4 = 7$\n    -   $4 + 3 = 7$\n    -   $5 + 2 = 7$\n    -   $6 + 1 = 7$\n\n    Er zijn dus **6** gunstige uitkomsten.\n\n3.  **Bereken de kans als breuk:**\n    $$P(\\text{som } 7) = \\frac{\\text{aantal gunstige uitkomsten}}{\\text{totaal aantal uitkomsten}} = \\frac{6}{36}$$\n    Deze breuk kan worden vereenvoudigd door teller en noemer te delen door 6:\n    $$\\frac{6}{36} = \\frac{1}{6}$$\n\n4.  **Bereken de kans als percentage:**\n    Om de breuk $\\frac{1}{6}$ om te zetten naar een percentage, vermenigvuldigen we met 100:\n    $$\\frac{1}{6} \\times 100\\% = 16,666...\\%$$\n    Afgerond op twee decimalen is dit $16,67\\%$. (Vaak wordt in dit soort contexten ook $16,67\\%$ of $16\\frac{2}{3}\\%$ gebruikt. We gebruiken de standaard afronding op twee decimalen voor het percentage).\n\nEINDANTWOORD: 1/6 = 16.67%",
+    "predicted_answer": "1/6 = 16.67%",
+    "expected_answer": "1/6",
+    "correct": true,
+    "wall_seconds": 3.53,
+    "completion_tokens": 529
+  },
+  "combinatoriek": {
+    "question": "Op hoeveel manieren kunnen 5 verschillende boeken worden verdeeld over 3 verschillende personen, als elke persoon minstens 1 boek moet krijgen? Toon je berekening en geef het eindantwoord op de laatste regel als 'EINDANTWOORD: <getal>'.",
+    "answer": "Om dit probleem op te lossen, kunnen we gebruikmaken van de **Stirling-getallen van de tweede soort** in combinatie met permutaties, of we kunnen de methode van **inclusie-exclusie** toepassen. Hieronder werk ik de methode van inclusie-exclusie uit, omdat deze vaak het meest intuïtief is voor dit type vraagstuk.\n\n### Stap 1: Totaal aantal verdelingen zonder beperkingen\nAls er geen beperking is dat elke persoon minstens één boek moet krijgen, kan elk van de 5 verschillende boeken naar een van de 3 verschillende personen gaan.\nAantal manieren = $3^5$\n$$3^5 = 243$$\n\n### Stap 2: Afhaken van situaties waarbij minstens één persoon niets krijgt\nWe moeten de situaties aftrekken waarin ten minste één persoon geen boek krijgt. We gebruiken de inclusie-exclusie principe.\n\nLaat $A$ de verzameling zijn van verdelingen waar Persoon 1 niets krijgt.\nLaat $B$ de verzameling zijn van verdelingen waar Persoon 2 niets krijgt.\nLaat $C$ de verzameling zijn van verdelingen waar Persoon 3 niets krijgt.\n\nWe zoeken het aantal verdelingen waar niemand niets krijgt, wat gelijk is aan:\n$$|U| - (|A| + |B| + |C|) + (|A \\cap B| + |A \\cap C| + |B \\cap C|) - |A \\cap B \\cap C|$$\n\n1.  **$|A| + |B| + |C|$**:\n    Als Persoon 1 niets krijgt, moeten alle 5 boeken naar Persoon 2 of 3 gaan. Er zijn dan 2 keuzes per boek.\n    Aantal manieren voor één specifieke persoon die niets krijgt: $2^5 = 32$.\n    Er zijn 3 personen, dus: $3 \\times 32 = 96$.\n\n2.  **$|A \\cap B| + |A \\cap C| + |B \\cap C|$**:\n    Als Persoon 1 en Persoon 2 niets krijgen, moeten alle 5 boeken naar Persoon 3 gaan. Er is dan 1 keuze per boek.\n    Aantal manieren voor twee specifieke personen die niets krijgen: $1^5 = 1$.\n    Er zijn $\\binom{3}{2} = 3$ manieren om twee personen te kiezen, dus: $3 \\times 1 = 3$.\n\n3.  **$|A \\cap B \\cap C|$**:\n    Als alle drie de personen niets krijgen, is het onmogelijk om de 5 boeken te verdelen (er is geen ontvanger).\n    Aantal manieren: $0$.\n\n### Stap 3: Berekening\nNu vullen we de waarden in de inclusie-exclusie formule in:\n\n$$ \\text{Geldige verdelingen} = 243 - 96 + 3 - 0 $$\n\n$$ 243 - 96 = 147 $$\n$$ 147 + 3 = 150 $$\n\n### Alternatieve controle met Stirling-getallen\nHet aantal manieren om $n$ verschillende objecten te verdelen over $k$ verschillende dozen, waarbij geen doos leeg mag zijn, is gegeven door $k! \\cdot S(n, k)$, waarbij $S(n, k)$ het Stirling-getal van de tweede soort is.\n\nVoor $n=5$ en $k=3$:\n$S(5, 3) = 25$ (Dit is een bekend getal; het aantal manieren om 5 elementen in 3 niet-leeg, ongelabelde blokken te verdelen).\nAantal manieren = $3! \\times 25 = 6 \\times 25 = 150$.\n\nBeide methoden geven hetzelfde resultaat.\n\nEINDANTWOORD: 150",
+    "predicted_answer": "150",
+    "expected_answer": "150",
+    "correct": true,
+    "wall_seconds": 6.58,
+    "completion_tokens": 886
+  },
+  "algebra": {
+    "question": "Twee getallen hebben een som van 47 en een verschil van 13. Wat zijn de twee getallen? Geef het eindantwoord op de laatste regel als 'EINDANTWOORD: <groot getal> en <klein getal>'.",
+    "answer": "Laten we de twee getallen $x$ en $y$ noemen, waarbij $x$ het grotere getal is en $y$ het kleinere getal.\n\nWe krijgen twee vergelijkingen:\n1. $x + y = 47$\n2. $x - y = 13$\n\nOm $x$ te vinden, tellen we de twee vergelijkingen bij elkaar op:\n$(x + y) + (x - y) = 47 + 13$\n$2x = 60$\n$x = 30$\n\nNu dat we $x$ kennen, kunnen we $y$ vinden door $x$ in de eerste vergelijking te substitueren:\n$30 + y = 47$\n$y = 47 - 30$\n$y = 17$\n\nControle:\nSom: $30 + 17 = 47$ (correct)\nVerschil: $30 - 17 = 13$ (correct)\n\nDe twee getallen zijn dus 30 en 17.\n\nEINDANTWOORD: 30 en 17",
+    "predicted_answer": "30 en 17",
+    "expected_answer": "30 en 17",
+    "correct": true,
+    "wall_seconds": 1.59,
+    "completion_tokens": 260
+  },
+  "getaltheorie": {
+    "question": "Wat is de kleinste positieve gehele n waarvoor n! (n faculteit) deelbaar is door 1000? Toon je redenering en geef het eindantwoord op de laatste regel als 'EINDANTWOORD: <getal>'.",
+    "answer": "Om de kleinste positieve gehele $n$ te vinden waarvoor $n!$ deelbaar is door 1000, moeten we eerst de priemfactorisatie van 1000 bepalen.\n\n$$1000 = 10^3 = (2 \\cdot 5)^3 = 2^3 \\cdot 5^3$$\n\nDit betekent dat $n!$ minstens drie factoren 2 en drie factoren 5 moet bevatten in zijn priemfactorisatie.\n\nLaten we het aantal keer dat een priemgetal $p$ in $n!$ voorkomt, $E_p(n!)$, berekenen met de formule van Legendre:\n$$E_p(n!) = \\sum_{k=1}^{\\infty} \\left\\lfloor \\frac{n}{p^k} \\right\\rfloor$$\n\n**Stap 1: Bepaal het aantal factoren 5**\nWe hebben minstens 3 factoren 5 nodig ($E_5(n!) \\ge 3$).\nLaten we $n$ testen:\n- Voor $n=5$: $E_5(5!) = \\lfloor \\frac{5}{5} \\rfloor = 1$. (Niet genoeg)\n- Voor $n=10$: $E_5(10!) = \\lfloor \\frac{10}{5} \\rfloor + \\lfloor \\frac{10}{25} \\rfloor = 2 + 0 = 2$. (Niet genoeg)\n- Voor $n=15$: $E_5(15!) = \\lfloor \\frac{15}{5} \\rfloor + \\lfloor \\frac{15}{25} \\rfloor = 3 + 0 = 3$. (Voldoende)\n\nDus, om aan de eis voor de factor 5 te voldoen, moet $n$ minstens 15 zijn.\n\n**Stap 2: Bepaal het aantal factoren 2**\nWe hebben minstens 3 factoren 2 nodig ($E_2(n!) \\ge 3$).\nLaten we controleren of $n=15$ ook voldoet aan de eis voor de factor 2.\nVoor $n=15$:\n$$E_2(15!) = \\lfloor \\frac{15}{2} \\rfloor + \\lfloor \\frac{15}{4} \\rfloor + \\lfloor \\frac{15}{8} \\rfloor + \\lfloor \\frac{15}{16} \\rfloor$$\n$$E_2(15!) = 7 + 3 + 1 + 0 = 11$$\n\nAangezien $11 \\ge 3$, is er meer dan genoeg factoren 2 aanwezig in $15!$.\n\n**Stap 3: Controleer of een kleiner $n$ mogelijk is**\nWe weten dat voor $n < 15$, het aantal factoren 5 kleiner is dan 3.\n- Voor $n=14$: $E_5(14!) = \\lfloor \\frac{14}{5} \\rfloor = 2$. Dit is niet genoeg om deelbaar te zijn door $5^3=125$, laat staan door 1000.\n- Voor $n=13, 12, \\dots$: Het aantal factoren 5 is nog steeds 2 of minder.\n\nDe beperkende factor is dus het aantal factoren 5. De kleinste $n$ waarvoor $E_5(n!) \\ge 3$ is $n=15$. Voor dit $n$ is $E_2(n!)$ al ruim voldoende.\n\nDus, $15!$ is deelbaar door $2^3 \\cdot 5^3 = 1000$.\n$14!$ is niet deelbaar door $5^3$, dus niet door 1000.\n\nEINDANTWOORD: 15",
+    "predicted_answer": "15",
+    "expected_answer": "15",
+    "correct": true,
+    "wall_seconds": 5.58,
+    "completion_tokens": 892
+  },
+  "meetkunde": {
+    "question": "Een rechthoekige driehoek heeft een hypotenusa van 13 cm en een rechthoekszijde van 5 cm. Wat is de oppervlakte van de driehoek? Geef het eindantwoord op de laatste regel als 'EINDANTWOORD: <getal> cm2'.",
+    "answer": "Om de oppervlakte van de rechthoekige driehoek te berekenen, moeten we eerst de lengte van de andere rechthoekszijde bepalen. We gebruiken hiervoor de stelling van Pythagoras.\n\nLaten we de zijden van de driehoek als volgt benoemen:\n*   $c$ = hypotenusa = 13 cm\n*   $a$ = bekende rechthoekszijde = 5 cm\n*   $b$ = onbekende rechthoekszijde\n\nVolgens de stelling van Pythagoras geldt:\n$$a^2 + b^2 = c^2$$\n\nWe vullen de bekende waarden in:\n$$5^2 + b^2 = 13^2$$\n$$25 + b^2 = 169$$\n\nNu lossen we op voor $b^2$:\n$$b^2 = 169 - 25$$\n$$b^2 = 144$$\n\nOm $b$ te vinden, nemen we de wortel:\n$$b = \\sqrt{144} = 12 \\text{ cm}$$\n\nDe twee rechthoekszijden zijn dus 5 cm en 12 cm.\n\nDe oppervlakte ($A$) van een rechthoekige driehoek wordt berekend met de formule:\n$$A = \\frac{1}{2} \\times \\text{basis} \\times \\text{hoogte}$$\n$$A = \\frac{1}{2} \\times a \\times b$$\n$$A = \\frac{1}{2} \\times 5 \\times 12$$\n$$A = \\frac{1}{2} \\times 60$$\n$$A = 30 \\text{ cm}^2$$\n\nEINDANTWOORD: 30 cm2",
+    "predicted_answer": "30 cm2",
+    "expected_answer": "30 cm2",
+    "correct": true,
+    "wall_seconds": 2.71,
+    "completion_tokens": 418
+  },
+  "rente": {
+    "question": "Je zet 1000 euro op een spaarrekening met 4% samengestelde rente per jaar. Na hoeveel volle jaren is het bedrag meer dan verdubbeld? Toon je berekening en geef het eindantwoord op de laatste regel als 'EINDANTWOORD: <getal> jaar'.",
+    "answer": "Om te bepalen na hoeveel volle jaren het bedrag meer dan verdubbeld is, gebruiken we de formule voor samengestelde rente:\n\n$$ A = P \\cdot (1 + r)^n $$\n\nWaarbij:\n*   $A$ het eindbedrag is.\n*   $P$ het startbedrag is ($1000$ euro).\n*   $r$ het rentepercentage per jaar is ($4\\% = 0,04$).\n*   $n$ het aantal jaren is.\n\nWe willen weten wanneer het bedrag meer dan verdubbeld is, dus $A > 2 \\cdot P$.\n$$ 1000 \\cdot (1,04)^n > 2 \\cdot 1000 $$\n\nDe $1000$ kan weggewerkt worden:\n$$ (1,04)^n > 2 $$\n\nOm $n$ te isoleren, nemen we de natuurlijke logaritme ($\\ln$) van beide kanten:\n$$ \\ln((1,04)^n) > \\ln(2) $$\n$$ n \\cdot \\ln(1,04) > \\ln(2) $$\n$$ n > \\frac{\\ln(2)}{\\ln(1,04)} $$\n\nNu berekenen we de waarde:\n$$ \\ln(2) \\approx 0,693147 $$\n$$ \\ln(1,04) \\approx 0,039221 $$\n\n$$ n > \\frac{0,693147}{0,039221} \\approx 17,673 $$\n\nDit betekent dat na 17,673 jaar het bedrag precies is verdubbeld.\n*   Na 17 jaar is het bedrag nog niet verdubbeld (want $17 < 17,673$).\n*   Na 18 jaar is het bedrag wél meer dan verdubbeld (want $18 > 17,673$).\n\nDe vraag vraagt naar het aantal **volle jaren** waar het bedrag **meer dan** verdubbeld is. Het eerste volle jaar waar dit geldt is dus 18.\n\nControle:\n*   Na 17 jaar: $1000 \\cdot (1,04)^{17} \\approx 1000 \\cdot 1,9479 = 1947,90$ euro (niet meer dan 2000).\n*   Na 18 jaar: $1000 \\cdot (1,04)^{18} \\approx 1000 \\cdot 2,0258 = 2025,80$ euro (wel meer dan 2000).\n\nEINDANTWOORD: 18 jaar",
+    "predicted_answer": "18 jaar",
+    "expected_answer": "18 jaar",
+    "correct": true,
+    "wall_seconds": 4.63,
+    "completion_tokens": 631
+  },
+  "valstrik_schapen": {
+    "question": "Een boer heeft 17 schapen. Op 1 na sterven ze allemaal. Hoeveel schapen heeft hij nog? Geef het eindantwoord op de laatste regel als 'EINDANTWOORD: <getal>'.",
+    "answer": "De boer begint met 17 schapen. Als \"op 1 na\" allemaal sterven, betekent dit dat er 1 schap overblijft.\n\nEINDANTWOORD: 1",
+    "predicted_answer": "1",
+    "expected_answer": "1 schaap",
+    "correct": true,
+    "wall_seconds": 0.94,
+    "completion_tokens": 46
+  },
+  "valstrik_caesar": {
+    "question": "Julius Caesar werd geboren in juli 100 v.Chr. en stierf op 15 maart 44 v.Chr. Hoe oud was hij toen hij stierf? Let goed op of zijn verjaardag dat jaar al was geweest. Toon je redenering en geef het eindantwoord op de laatste regel als 'EINDANTWOORD: <getal> jaar'.",
+    "answer": "Om de leeftijd van Julius Caesar bij zijn dood te berekenen, moeten we kijken naar het verschil tussen zijn geboortejaar en zijn sterfjaar, en rekening houden met de maanden.\n\n1.  **Geboorte:** Juli 100 v.Chr.\n2.  **Sterfdatum:** 15 maart 44 v.Chr.\n\nEerst berekenen we het ruwe verschil in jaren:\n$100 - 44 = 56$ jaar.\n\nDit betekent dat hij in het jaar 44 v.Chr. zijn 56e verjaardag zou vieren. Nu moeten we controleren of hij die verjaardag al had gevierd op het moment van zijn dood.\n\n*   Zijn verjaardag is in **juli**.\n*   Hij stierf op **15 maart**.\n\nMaart komt in de kalender vóór juli. Dit betekent dat in het jaar 44 v.Chr. zijn verjaardag (in juli) nog niet was geweest toen hij stierf (in maart). Hij had dus nog niet zijn 56e verjaardag gevierd.\n\nDaarom was hij nog 55 jaar oud.\n\nEINDANTWOORD: 55 jaar",
+    "predicted_answer": "55 jaar",
+    "expected_answer": "55 jaar",
+    "correct": true,
+    "wall_seconds": 2.58,
+    "completion_tokens": 277
+  },
+  "_summary": {
+    "n_correct": 10,
+    "n_total": 10
+  }
+}

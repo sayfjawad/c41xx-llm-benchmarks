@@ -89,3 +89,48 @@ qwen on       8 users: answers 18.4 t/s total (with thinking 578.2), typical wai
 qwen on      16 users: answers 33.2 t/s total (with thinking 682.9), typical wait 119.2 s, done 147.5 s, all done 264.5 s, failed 0
 23:04:44 peak GPU 78 C
 23:04:44 DONE (Nano running again)
+23:04:51 start qwen-new
+qwen vram 29858 MiB 29858 MiB 29858 MiB 29858 MiB
+check qwen off thinking chars 0 answer '391'
+check qwen cap500 thinking chars 156 answer '391'
+check qwen on thinking chars 207 answer '391'
+| qwen-off | 4/4 | 6/6 | 5/5 | 4/4 | 10/14 | 10/10 | 253k | – | – | – |
+qwen-off SCORE python: 30 / 30
+qwen-off SCORE java: 28 / 30
+23:24:04 quality qwen off done
+| qwen-cap500 | 4/4 | 6/6 | 5/5 | 4/4 | 12/14 | 10/10 | 253k | – | – | – |
+qwen-cap500 SCORE python: 30 / 30
+qwen-cap500 SCORE java: 28 / 30
+23:24:18 quality qwen cap500 done
+| qwen-on | 4/4 | 6/6 | 5/5 | 4/4 | 11/14 | 10/10 | 253k | – | – | – |
+qwen-on SCORE python: 30 / 30
+qwen-on SCORE java: 30 / 30
+23:30:07 quality qwen on done
+23:30:07 speed qwen
+qwen long 140000 chars: 40322 tokens, answer starts after 8.69 s = 4640 t/s read
+qwen long 560000 chars: 161162 tokens, answer starts after 50.69 s = 3179 t/s read
+qwen long 901000 chars: 259322 tokens, answer starts after 103.07 s = 2516 t/s read
+qwen off     1 user nl  : waits 0.1 s, answer 131.9 t/s, done after 4.8 s, tokens answer/total 633/634, cut 0
+qwen off     1 user nl2 : waits 0.1 s, answer 127.5 t/s, done after 6.1 s, tokens answer/total 777/778, cut 0
+qwen off     1 user code: waits 0.1 s, answer 443.6 t/s, done after 9.3 s, tokens answer/total 3994/3995, cut 0
+qwen off      4 users: answers 576.2 t/s total (with thinking 576.5), typical wait 0.1 s, done 11.6 s, all done 16.7 s, failed 0
+qwen off      8 users: answers 808.7 t/s total (with thinking 809.1), typical wait 0.2 s, done 18.3 s, all done 24.1 s, failed 0
+qwen off     16 users: answers 968.3 t/s total (with thinking 968.7), typical wait 0.3 s, done 22.3 s, all done 42.0 s, failed 0
+qwen cap500  1 user nl  : waits 0.7 s, answer 137.4 t/s, done after 5.6 s, tokens answer/total 664/808, cut 0
+qwen cap500  1 user nl2 : waits 0.5 s, answer 123.5 t/s, done after 5.9 s, tokens answer/total 688/795, cut 0
+qwen cap500  1 user code: waits 1.7 s, answer 421.4 t/s, done after 13.7 s, tokens answer/total 4686/5187, cut 0
+qwen cap500   4 users: answers 504.5 t/s total (with thinking 560.8), typical wait 2.7 s, done 16.5 s, all done 23.9 s, failed 0
+qwen cap500   8 users: answers 711.0 t/s total (with thinking 777.9), typical wait 2.8 s, done 23.8 s, all done 34.7 s, failed 0
+qwen cap500  16 users: answers 885.3 t/s total (with thinking 980.4), typical wait 5.3 s, done 33.8 s, all done 54.9 s, failed 0
+qwen on      1 user nl  : waits 24.5 s, answer 284.8 t/s, done after 26.5 s, tokens answer/total 648/8049, cut 0
+qwen on      1 user nl2 : waits 18.1 s, answer 259.3 t/s, done after 20.6 s, tokens answer/total 686/5886, cut 0
+qwen on      1 user code: waits 59.5 s, answer 169.2 t/s, done after 59.9 s, tokens answer/total 0/16000, cut 3
+qwen on       4 users: answers 14.6 t/s total (with thinking 594.5), typical wait 60.8 s, done 79.9 s, all done 90.5 s, failed 0
+qwen on       8 users: answers 54.7 t/s total (with thinking 676.6), typical wait 72.4 s, done 106.7 s, all done 134.3 s, failed 0
+qwen on      16 users: answers 29.8 t/s total (with thinking 932.2), typical wait 67.8 s, done 172.3 s, all done 198.3 s, failed 0
+qwen-new own budget 500: stop tokens 739 answer chars 906 96 t/s
+qwen-new own budget 500: stop tokens 710 answer chars 812 97 t/s
+qwen-new own budget 500: stop tokens 715 answer chars 809 97 t/s
+23:51:53 PART2-DONE (Nano running again)
+23:51:53 remove test pack 96af143f3d84b0a283a3826b8d590e86 22G
+23:51:54 download nvidia/Qwen3.8-27B-NVFP4
