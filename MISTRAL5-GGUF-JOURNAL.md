@@ -131,3 +131,5 @@ vergelijkbaar met Qwen3.8-Flash-Next (41/43 op twee nodes).
     dezelfde indeling als RadixArk, die volgens issue #649 wel goed denkt. QUASAR-gewichten op de Hub: geen nieuwere gewichten gezien in de laatste
     zes commits (alleen README). Schijf c4140: 63 GB vrij; gewichten plus 1Cat-pack kosten ~43 GB, dus eerst het QUASAR-pack van de test opruimen.
 28. Let op bij 1CatRT 2.0: twee open meldingen van 18 dec (#1937, #1938) over kwaliteitsverlies bij Qwen4-35B met DFlash2. Ander model, wel op letten.
+29. Akkoord Sayf: NVIDIA-versie testen na de wachtrij. `fair-run-nvidia.sh` klaargezet: wacht op deel 2, ruimt het QUASAR-testpack op, downloadt
+    met sha256-controle, test op de nieuwe 1Cat en valt terug op 1.5.4 als die de indeling niet laadt. Daarna draait Nano weer.
