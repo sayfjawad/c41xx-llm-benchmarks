@@ -145,3 +145,6 @@ vergelijkbaar met Qwen3.8-Flash-Next (41/43 op twee nodes).
     in 16 van 17 verzoeken geen antwoord: alle 16.000 tokens gaan op aan denken. Nederlands: 20 van 20 wel een antwoord. Past bij issue #649;
     of het een lus is weten we niet, want de denktekst was niet bewaard. `fairspeed.py` bewaart nu het einde ervan. Les: scores van 30/30
     zeggen niets over lange schrijftaken. 23:04 UTC: run 3 (zelfde gewichten, nieuwe 1Cat) is gestart.
+35. 23:27 UTC, voorstel Sayf: c4140-2 meegebruiken. FP8 en Qwen4 draaien daar nu tegelijk met run 3 en 4 op c4140. `dsv41-rpc` gestopt (niet
+    verwijderd; `sudo docker start dsv41-rpc`). Image en scripts gekopieerd, gewichten QUASAR en DFlash2 met sha256 gelijk bevonden. Verschillen:
+    ECC aan (c4140) / uit (c4140-2), driver 580.196 / 580.178, Xeon 6138 / 6152. Daarom eerst een ijkmeting op c4140-2 (`fair-run-node2.sh`).

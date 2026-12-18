@@ -13,7 +13,7 @@ Our production model is Qwen3.8-27B (4-bit, DFlash2) on a Dell C4130 with 4× V1
 
 | Choice | Reason |
 |---|---|
-| Both models on the same machine and the same 4 GPUs, one after the other | No hardware difference |
+| Runs 1 to 4 on the same machine and the same 4 GPUs, one after the other; runs 5 and 6 on a twin machine with a calibration run | No hidden hardware difference |
 | Same 262,144-token window | The production setting |
 | Same thinking modes: none, capped at 500 tokens, unlimited | Compare like with like |
 | Same prompts and 16,000 tokens of room (4,000 if a prompt would not fit otherwise) | No model loses points because its answer was cut off |
@@ -67,7 +67,9 @@ Everything else was at or near the maximum in all modes.
 - **The quality tests missed this completely.** Qwen scored 30/30 on Java questions and 4/4 on hard tasks with unlimited thinking. Only a longer coding task showed the problem.
 - The 453 t/s for Dutch is only the answer. A person waits 22 s first, so the answer is finished later (23 s) than without thinking (6 s).
 
-## Runs 3 to 6 (queued)
+## Runs 3 to 6
+
+Runs 3 and 4 run on the first node, runs 5 and 6 at the same time on a second one (C4140-2), to save time. The nodes have the same four GPUs, clock speed and NVLink layout, but differ in ECC (on / off), driver (580.196 / 580.178) and CPU (Xeon 6138 / 6152). So the second node starts with a **calibration**: the speed test of run 3 without thinking, with the same files. If that differs, we report how much.
 
 | Run | Model | Question it should answer |
 |---|---|---|
