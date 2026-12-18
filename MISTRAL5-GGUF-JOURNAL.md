@@ -1,0 +1,62 @@
+# Mistral 5 Nano en Flash (GGUF) op c4140 + c4140-2: journaal
+
+Live journaal (gestart 2026-12-18). Cijfers zijn **gemeten** tenzij er **schatting** staat.
+
+## Doel
+
+Mistral 5 (NemoChonk Preview, uitgebracht 17-12-2026) draaien op de C4140's; snelheid en de 43-puntenbatterij meten,
+vergelijkbaar met Qwen3.8-Flash-Next (41/43 op twee nodes).
+
+| Model | Bestand | Plaats |
+|---|---|---|
+| Nano 95B-A7B | ggml-org MXFP4, 60 GB (originele 4-bit experts) | c4140, één node |
+| Flash 422B-A24B | ggml-org MXFP4, 255 GB (eerst IQ2_M gekozen, zie stap 2) | c4140-2 (server) + c4140 (RPC-worker, RDMA) |
+
+## Keuzes
+
+- **llama.cpp**, niet de vLLM-fork van Mistral: die ondersteunt alleen Hopper en Blackwell. Build: master `5079a972`
+  (na #35028 modelondersteuning en #35052 MTP), in het CUDA 12.4-image, sm_70, RPC + RDMA.
+- **Flash wordt vanaf c4140-2 geserveerd**: daar is 363 GB vrij, op c4140 178 GB. Niets verwijderd.
+- **Flash IQ2_M van ggml-org** in plaats van Q3_K_M van mrfakename: die laatste is geüpload vóór de merge van #35028.
+- **Redeneren kan niet uit** (template kent alleen low/high/max). `m5-proxy.py` zet voor de batterij "thinking uit" om in
+  `low` en "aan" in `high`, en verhoogt max_tokens naar 8000. Batterij zelf ongewijzigd. Kanttekening bij de vergelijking:
+  andere modellen deden de formaattaken zonder redeneren.
+
+## Tijdlijn
+
+1. 2026-12-18 20:41 UTC: downloads (beide nodes) en build (c4140-2) gestart, los van de laptop. Beide nodes waren al
+   gecordoned; mnserve en brain-gpu-workers stonden al uit (DeepSeek-V4.1-test).
+2. **Flash-quant gewisseld vóór de test: IQ2_M → MXFP4.** Aanleiding: melding op de ggml-org-repo dat Flash IQ2_M blijft
+   herhalen, en een A100-test waarin Nano IQ2_M 21% haalde op MMLU-Pro tegen 82% voor MXFP4 (bronnen van anderen, niet zelf
+   gemeten). Gedeeltelijke IQ2_M-download (~10 GB) verwijderd. MXFP4 is 237,5 GiB op 256 GiB VRAM: waarschijnlijk moeten
+   enkele MoE-lagen naar het RAM (`--n-cpu-moe`).
+3. **Contextvenster, berekend uit params.json (schatting, F16-KV):** alleen de Sparse-MQA-lagen bewaren KV per token
+   (256 K + 256 V + 128 indexer). Nano 8 lagen + MTP = 11,25 KiB/token: 2,9 GiB bij 262k, 11,3 GiB bij 1M. Flash 12 lagen + MTP
+   = 16,25 KiB/token: 4,1 GiB bij 262k, 16,3 GiB bij 1M.
+4. **Andermans V100-meting** (llama.cpp #35028, thegliffy): Nano Q4_K_M op 2x V100, `-c 262144 -fa on`; prompt van 185k:
+   prefill ~680 t/s, decode 42 t/s, naald gevonden. MTP: op een A100 trager (46,8 -> 28,0 t/s), dus met en zonder meten.
+5. **Runtime voor Nano gewisseld: llama.cpp → 1Cat** (na teruglezen van de oude journaals en recepten, op verzoek van Sayf).
+   1Cat `main` ondersteunt sinds 18-12-2026 Mistral 5 Nano op 4x V100-32GB (#1934, #1942, #1943). Release v2.0.0 bevat dit
+   **niet**; daarom eigen image uit commit `c961b11` (`docker/Dockerfile.v2`, CUDA 12.8). Nodig: de officiële MXFP4-safetensors
+   (64 GB) plus ~66 GB schijf voor de eenmalige `.1cw`-pack. Gedeeltelijke Nano-GGUF verwijderd, Flash-download gepauzeerd.
+   Cijfers van 1Cat zelf (**niet door ons gemeten**), 4x V100-32GB: één gebruiker 227–266 t/s op code, 402 t/s in de synthetische
+   test; 8 gebruikers ~925–983 t/s; prefill ~10.200 t/s bij 128k; KV-pool 5,8M tokens (FP8).
+
+## Wat wel en niet kan (uit eerdere runs en de broncode)
+
+| Keuze | Besluit | Waarom |
+|---|---|---|
+| Nano, 1 node, 1Cat TP4 | **ja, hoofdtest** | TP4 binnen één node is het enige pad met alle sm_70-kernels |
+| Nano over 2 nodes | nee | 1Cat weigert `--pp > 1` voor dit model; een model dat op één node past is daar sneller |
+| DFlash2 bij Mistral 5 | nee | 1Cat weigert `--dflash2-dir`; ingebouwde MTP3 is het alternatief |
+| Flash op 1Cat | nee | geen pipeline over nodes; alleen Nano is door 1Cat getest |
+| Flash op llama.cpp RPC/RDMA | later, laag verwacht | eerdere 2-node-runs haalden 8–27 t/s; alleen voor kwaliteit |
+| 2-bit-quants | nee | meldingen van herhaling en kwaliteitsverlies |
+
+## Testplan (Nano, 1Cat, tegenover Qwen3.8-27B + DFlash2)
+
+1. `onecat doctor` en `onecat plan`: past het, welk venster? Controleren dat MTP echt aan staat (les 26-11: DSpark stond stil uit).
+2. Rooktest: Nederlands, code, tool-call; geen `[THINK]` in het antwoord.
+3. Snelheid: 1 gebruiker (Nederlands en code apart), 1/4/8/16 gebruikers, unieke prompts (prefix-cache-les 27-11).
+4. Context: naalden bij 32k, 128k, 253k, ~500k, ~990k.
+5. 43-puntenbatterij met `BENCH_MAX_TOKENS=8000`, plus de Python/Java-praktijktest (batterij is verzadigd op 39–41).
