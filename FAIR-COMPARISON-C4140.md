@@ -1,0 +1,95 @@
+# Mistral 5 Nano vs Qwen3.8-27B on four Tesla V100s: a like-for-like test
+
+*Started 18 December 2026. Status: runs 1 and 2 measured (unlimited-thinking speed of run 2 still running), runs 3 to 6 queued.*
+*All numbers are our own measurements unless marked as a claim or an estimate. Live log (Dutch): [MISTRAL5-GGUF-JOURNAL.md](MISTRAL5-GGUF-JOURNAL.md). Tables: [TABLES.md](results/2026-12-18-fair-c4140/TABLES.md). Raw data: [results/2026-12-18-fair-c4140](results/2026-12-18-fair-c4140).*
+
+## Why we did this
+
+Our production model is Qwen3.8-27B (4-bit, DFlash2) on a Dell C4130 with 4× V100 32 GB from 2017. When Mistral released Mistral 5 with open weights, we wanted to know if the Nano version (95B parameters, 6.7B active) is a better use of the same hardware.
+
+**Our first comparison was wrong.** It set Qwen *without* thinking against Nano *with* thinking, with different scripts and different answer limits. This document is the corrected version.
+
+## How we kept it fair
+
+| Choice | Reason |
+|---|---|
+| Both models on the same machine and the same 4 GPUs, one after the other | No hardware difference |
+| Same 262,144-token window | The production setting |
+| Same thinking modes: none, capped at 500 tokens, unlimited | Compare like with like |
+| Same prompts and 16,000 tokens of room (4,000 if a prompt would not fit otherwise) | No model loses points because its answer was cut off |
+| Speed counts answer tokens only, plus the wait before the answer | That is what a user notices; thinking tokens are not an answer |
+| Quality tests first, speed tests alone on the machine | Quality runs side by side to save time, which would spoil speed numbers |
+| Same text for long prompts, not the same token count | Qwen needs about 35% more tokens than Nano for our Dutch text |
+
+Unlimited thinking is each model at its own best, not a strict match: the models have different levels.
+
+**What the tests are:** a 43-point battery in Dutch (hard tasks, long context, reliability, tools, knowledge, maths), 30 questions each about a real Python and a real Java code base of about 175,000 tokens, five facts hidden in about 1 million characters, and speed with 1, 4, 8 and 16 users.
+
+**Not published:** answers to the Python/Java questions, because they are about private code. Only the scores are in the results.
+
+## Run 1: Mistral 5 Nano, new 1Cat
+
+**Setup:** official MXFP4 weights (about 64 GB), 1CatRT `main` at `c961b11`, MTP with 3 steps, FP8 context memory, text only (1Cat skips the image part).
+
+**Why this engine:** support for Nano on V100 was merged on the day we tested. Version 2.0.0 does not have it yet.
+
+| Thinking | Java (30) | Dutch, 1 user | Code, 1 user | 16 users, total |
+|---|---|---|---|---|
+| none | 24 | 168 t/s, no wait | 320 t/s, no wait | 971 t/s |
+| **capped at 500** | **30** | 177 t/s after 2.7 s | 334 t/s after 2.3 s | 815 t/s |
+| low | 30 | 195 t/s after 5.3 s | 352 t/s after 15 s | 295 t/s |
+| high | 30 | 232 t/s after 9.5 s | 369 t/s after 36 s | 187 t/s |
+
+Everything else was at or near the maximum in all modes.
+
+**What we learned**
+- `enable_thinking: false` does **not** stop Nano from thinking. In our earlier test, 5 of 10 answers came back incomplete, mostly empty, because thinking used up the 3,000-token limit.
+- Ending the prompt with an empty `[THINK][/THINK]` does stop it.
+- 1Cat's own `thinking_token_budget` works, but speculative decoding then stays off: about 147 t/s. Asking for the thinking first (with a limit) and the answer in a second call keeps it on: 331–347 t/s for code.
+- More thinking than 500 tokens gained no points on these tests, but made people wait much longer.
+
+## Run 2: Qwen3.8-27B, current 1Cat (our production setup)
+
+**Setup:** `QUASAR-QAT/Qwen3.8-27B-QUASAR-NVFP4` (19 GB, nearly all 4-bit), DFlash2 with 7 draft tokens, 1Cat-vLLM 1.5.4, FP8 context memory, 4 requests at once. Same as production, without the image settings.
+
+| Thinking | Java (30) | Dutch, 1 user | Code, 1 user | 16 users, total |
+|---|---|---|---|---|
+| none | 28 | 109 t/s, no wait | 417 t/s, no wait | 696 t/s |
+| capped at 500 | 28 | 121 t/s after 0.9 s | 370 t/s after 2.1 s | 631 t/s |
+| unlimited | 30 | running | running | running |
+
+**What we learned**
+- For one person writing code without thinking, Qwen is the fastest: 417 against 320 t/s.
+- With 4 users it also leads (613 against 511 t/s). Beyond its 4 slots, people queue: with 16 users the typical wait is 21 s, against 0.1 s for Nano.
+- Reading is its weak side: about 259,000 tokens took 116 s. Nano read 236,000 tokens in 26 s.
+- We expected unlimited thinking to get stuck, because of [1Cat issue #649](https://github.com/1CatAI/1CatRT/issues/649) about exactly these weights. It did not happen in our tests. Council minutes did cost 4,600 to 6,800 tokens, so a tight limit would cut them off.
+
+## Runs 3 to 6 (queued)
+
+| Run | Model | Question it should answer |
+|---|---|---|
+| 3 | Same Qwen weights, new 1Cat | How much is the software, and how much the model? It allows up to 64 requests at once instead of 4. |
+| 4 | `nvidia/Qwen3.8-27B-NVFP4` | Do 8-bit attention layers help? Issue #649 points at the 4-bit ones. |
+| 5 | `Qwen/Qwen3.8-27B-FP8` | Is full 8-bit better, and what does it cost in speed? We expect slower: a dense model reads all its weights for every token. |
+| 6 | `RadixArk/Qwen4-35B-A3B-NVFP4` | Does a Qwen that, like Nano, uses only a small part of itself per token combine the best of both? Two open reports ([#1937](https://github.com/1CatAI/1CatRT/issues/1937), [#1938](https://github.com/1CatAI/1CatRT/issues/1938)) describe lower quality for this model on 1Cat 2.0, so we watch the scores. |
+
+## Mistakes we made, so you don't have to
+
+1. **Comparing thinking with non-thinking.** It made one model look slow and the other careless.
+2. **Answer limits that were too tight.** Nano dropped to 19/30 on Java only because it was cut off at 1,500 tokens. With room it scored 29 or 30.
+3. **Counting thinking tokens as speed.** A model that thinks for 10,000 tokens looks very fast while the user waits 36 seconds.
+4. **The same token room for both models at the edge of the window.** The long text is 188,000 tokens for Nano and 253,000 for Qwen, so prompt plus room did not fit for Qwen and the request failed.
+5. **A scorer that was too strict.** It rejected "5.267" (Dutch notation), "4." and "Vier". All models are now scored by one written rule.
+6. **An ambiguous question.** One Java question asks for a constant that is defined twice with different values. Nano without thinking lost a point on it, so its 24 could fairly be 25.
+
+## Limits of this test
+
+- One run per mode. A difference of one or two points says nothing.
+- Both models are close to the maximum on most tests, so these tests separate them mainly on speed.
+- Speed prompts are short Dutch texts and one coding task. With speculative decoding, speed depends strongly on the kind of text.
+- The code answers differ in length per model, so compare tokens per second there, not the time to finish.
+- The models run on different engine versions until run 3 is done.
+
+## Repeat it yourself
+
+Scripts are in [scripts/fair](scripts/fair): `fairgen.py` (the thinking modes), `fairproxy.py` (forces one mode on existing tests), `fairspeed.py` (speed), `fair-run*.sh` (the runs) and `report.py` (the tables).

@@ -1,0 +1,7 @@
+{"run": "nano-cap500", "python": {"score": 30, "n": 30, "missed": []}, "java": {"score": 30, "n": 30, "missed": []}}
+{"run": "nano-high", "python": {"score": 30, "n": 30, "missed": []}, "java": {"score": 30, "n": 30, "missed": []}}
+{"run": "nano-low", "python": {"score": 30, "n": 30, "missed": []}, "java": {"score": 30, "n": 30, "missed": []}}
+{"run": "nano-off", "python": {"score": 30, "n": 30, "missed": []}, "java": {"score": 24, "n": 30, "missed": [1, 2, 5, 6, 8, 30]}}
+{"run": "qwen-cap500", "python": {"score": 30, "n": 30, "missed": []}, "java": {"score": 28, "n": 30, "missed": [8, 30]}}
+{"run": "qwen-off", "python": {"score": 30, "n": 30, "missed": []}, "java": {"score": 28, "n": 30, "missed": [8, 30]}}
+{"run": "qwen-on", "python": {"score": 30, "n": 30, "missed": []}, "java": {"score": 30, "n": 30, "missed": []}}

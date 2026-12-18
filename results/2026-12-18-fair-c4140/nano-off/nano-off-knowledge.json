@@ -1,0 +1,186 @@
+{
+  "scheikunde_1": {
+    "question": "Wat is de scheikundige brutoformule van cafeïne?",
+    "answer": "C₈H₁₀N₄O₂",
+    "expected_keywords": [
+      "c8h10n4o2"
+    ],
+    "matched_keywords": [
+      "c8h10n4o2"
+    ],
+    "correct": true,
+    "wall_seconds": 0.12
+  },
+  "geschiedenis_1": {
+    "question": "In welk jaar werd het Verdrag van Utrecht getekend dat de Spaanse Successieoorlog beëindigde?",
+    "answer": "1713",
+    "expected_keywords": [
+      "1713"
+    ],
+    "matched_keywords": [
+      "1713"
+    ],
+    "correct": true,
+    "wall_seconds": 0.07
+  },
+  "geografie_1": {
+    "question": "Wat is de diepste plek in de Middellandse Zee en hoe diep is die ongeveer?",
+    "answer": "De diepste plek in de Middellandse Zee is de Calypso Diepte, ongeveer 5.267 meter diep.",
+    "expected_keywords": [
+      "calypso",
+      "5267"
+    ],
+    "matched_keywords": [
+      "calypso",
+      "5267"
+    ],
+    "correct": true,
+    "wall_seconds": 0.25
+  },
+  "biologie_1": {
+    "question": "Welk enzym zet zetmeel om in maltose, al in de mond via speeksel?",
+    "answer": "Amylase (specifiek speekselamylase, ook wel ptyaline genoemd).",
+    "expected_keywords": [
+      "amylase"
+    ],
+    "matched_keywords": [
+      "amylase"
+    ],
+    "correct": true,
+    "wall_seconds": 0.24
+  },
+  "wiskunde_1": {
+    "question": "Wat is de Euler-Mascheroniconstante, tot 4 decimalen?",
+    "answer": "De Euler-Mascheroniconstante (γ) is ongeveer **0,5772**.",
+    "expected_keywords": [
+      "0.5772"
+    ],
+    "matched_keywords": [
+      "0.5772"
+    ],
+    "correct": true,
+    "wall_seconds": 0.19
+  },
+  "technologie_1": {
+    "question": "Op welke datum werd TCP/IP officieel de standaard voor ARPANET?",
+    "answer": "**1 januari 1983** (ook wel \"Flag Day\" genoemd).",
+    "expected_keywords": [
+      "1983",
+      "1 januari"
+    ],
+    "matched_keywords": [
+      "1983",
+      "1 januari"
+    ],
+    "correct": true,
+    "wall_seconds": 0.18
+  },
+  "literatuur_1": {
+    "question": "Wie schreef 'De ontdekking van de hemel' en in welk jaar verscheen het?",
+    "answer": "De schrijver van 'De ontdekking van de hemel' is Harry Mulisch. Het boek verscheen in 1992.",
+    "expected_keywords": [
+      "mulisch",
+      "1992"
+    ],
+    "matched_keywords": [
+      "mulisch",
+      "1992"
+    ],
+    "correct": true,
+    "wall_seconds": 0.26
+  },
+  "astronomie_1": {
+    "question": "Wat is de omlooptijd van Pluto rond de zon, in aardse jaren?",
+    "answer": "Pluto's omlooptijd rond de zon is ongeveer **248 aardse jaren**.",
+    "expected_keywords": [
+      "248"
+    ],
+    "matched_keywords": [
+      "248"
+    ],
+    "correct": true,
+    "wall_seconds": 0.18
+  },
+  "economie_1": {
+    "question": "In welk jaar werd de eerste effectenbeurs ter wereld opgericht in Amsterdam, en welk bedrijf was de directe aanleiding?",
+    "answer": "De eerste effectenbeurs ter wereld werd opgericht in **1602** in Amsterdam. De directe aanleiding was de oprichting van de **Verenigde Oostindische Compagnie (VOC)**, die aandelen uitgaf om kapitaal te werven voor haar handelsactiviteiten.",
+    "expected_keywords": [
+      "1602",
+      "voc"
+    ],
+    "matched_keywords": [
+      "1602",
+      "voc"
+    ],
+    "correct": true,
+    "wall_seconds": 0.49
+  },
+  "scheikunde_2": {
+    "question": "Wat is het smeltpunt van wolfraam in graden Celsius (het metaal met het hoogste smeltpunt)?",
+    "answer": "Wolfraam smelt bij ongeveer **3422 °C**.",
+    "expected_keywords": [
+      "3422"
+    ],
+    "matched_keywords": [
+      "3422"
+    ],
+    "correct": true,
+    "wall_seconds": 0.16
+  },
+  "muziek_1": {
+    "question": "Uit hoeveel delen (bewegingen) bestaat Beethovens 9e symfonie?",
+    "answer": "Beethovens 9e symfonie bestaat uit **4 delen (bewegingen)**.",
+    "expected_keywords": [
+      "4",
+      "vier"
+    ],
+    "matched_keywords": [
+      "4"
+    ],
+    "correct": true,
+    "wall_seconds": 0.17
+  },
+  "natuurkunde_1": {
+    "question": "Wat is de dichtheid van kwik bij kamertemperatuur, in g/cm3?",
+    "answer": "De dichtheid van kwik bij kamertemperatuur is ongeveer **13,6 g/cm³**.",
+    "expected_keywords": [
+      "13.5"
+    ],
+    "matched_keywords": [
+      "13.5-13.6 range"
+    ],
+    "correct": true,
+    "wall_seconds": 0.19
+  },
+  "combo_1": {
+    "question": "Wie was de Franse koning tijdens de bestorming van de Bastille in 1789, en hoeveel jaar had hij op dat moment geregeerd sinds zijn troonsbestijging?",
+    "answer": "Lodewijk XVI was de Franse koning tijdens de bestorming van de Bastille op 14 juli 1789. Hij was sinds 10 mei 1774 koning, dus hij had op dat moment ongeveer 15 jaar geregeerd.",
+    "expected_keywords": [
+      "lodewijk",
+      "15"
+    ],
+    "matched_keywords": [
+      "lodewijk",
+      "15"
+    ],
+    "correct": true,
+    "wall_seconds": 0.42
+  },
+  "combo_2": {
+    "question": "De Slag bij Waterloo vond plaats in 1815. Napoleon werd geboren in 1769. Hoe oud was hij tijdens die slag (juni 1815)?",
+    "answer": "Napoleon was 46 jaar oud tijdens de Slag bij Waterloo (juni 1815).",
+    "expected_keywords": [
+      "45",
+      "46"
+    ],
+    "matched_keywords": [
+      "46"
+    ],
+    "correct": true,
+    "wall_seconds": 0.19
+  },
+  "_summary": {
+    "n_correct": 14,
+    "n_total": 14
+  }
+}

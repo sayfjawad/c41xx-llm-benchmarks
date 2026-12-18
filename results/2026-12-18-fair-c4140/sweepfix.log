@@ -1,0 +1,4 @@
+22:24:42 qwen off sweep   status=ok score=5/5 prompt_tokens=253121 prefill=0.0 t/s decode=0.0 t/s peak_vram_mb=[27914, 27914, 27914, 27914]
+22:27:36 qwen cap500 sweep   status=ok score=5/5 prompt_tokens=253119 prefill=0.0 t/s decode=0.0 t/s peak_vram_mb=[27914, 27914, 27914, 27914]
+22:28:05 qwen on sweep   status=ok score=5/5 prompt_tokens=253161 prefill=0.0 t/s decode=0.0 t/s peak_vram_mb=[27914, 27914, 27914, 27914]
+SWEEP-KLAAR

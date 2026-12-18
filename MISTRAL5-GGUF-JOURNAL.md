@@ -137,3 +137,7 @@ vergelijkbaar met Qwen3.8-Flash-Next (41/43 op twee nodes).
     tokens 5/5 in alle drie standen. Denken liep niet vast (notulen 4.637-6.823 tokens), dus bug #649 hier niet gezien.
 31. Akkoord Sayf: ook `Qwen/Qwen3.8-27B-FP8` (29 GB) en daarna `RadixArk/Qwen4-35B-A3B-NVFP4` (44 GB) met DFlash2. `fair-run-fp8-qwen4.sh` wacht
     op deel 3 en draait vanuit /dev/shm, omdat /data 97% vol is; wordt daarna opgeruimd. Let op: #1937/#1938 gaan over juist dit Qwen4-model.
+32. Op verzoek van Sayf: verslag per run met redenering en resultaten, in het Engels om te delen: `FAIR-COMPARISON-C4140.md`. Tabellen komen
+    automatisch uit de ruwe resultaten (`scripts/fair/collect.sh`). De repo is openbaar, dus de antwoorden op de praktijktest (privécode) blijven weg.
+33. Qwen-snelheid (QUASAR, 1.5.4) zonder denken: code 417 t/s tegen 320 voor Nano, NL 109 tegen 168; 4 gebruikers 613 tegen 511 t/s; 16
+    gebruikers 696 tegen 971 t/s met 21 s wachten door de 4 slots. Lezen: 259k tokens in 116 s; Nano 236k in 26 s.

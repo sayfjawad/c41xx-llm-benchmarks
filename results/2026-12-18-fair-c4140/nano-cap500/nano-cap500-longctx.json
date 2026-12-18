@@ -1,0 +1,12 @@
+{
+  "content": "ANTWOORD 1: Het budget voor PRJ-2247 is **487.300 euro**. Het dekt licenties, implementatie en training van circa 180 medewerkers, maar **geen maatwerk-koppelingen met externe klantsystemen**; daarvoor is een apart budget nodig.\n\nANTWOORD 2: **Fatima El Ouazzani** wordt per 1 september hoofd Inkoop. Haar vertrekkende voorganger is **Robert Dijkhuis**, die met pensioen gaat.\n\nANTWOORD 3: De CRM-migratie moet uiterlijk **15 november** zijn afgerond. Daarna vervalt de **12% korting op de licentiekosten** volledig.\n\nANTWOORD 4: Het ziekteverzuim is gedaald met **2,5 procentpunt**, van **6,8% naar 4,3%**.\n\nANTWOORD 5: Het voorstel is aangenomen met **9 stemmen voor en 3 tegen**. Voorwaarde was dat de huurovereenkomst niet langer dan **5 jaar** mag lopen.\n\nANTWOORD 6: **Bas Kremer**, juridisch adviseur, is actiehouder voor de juridische toets van het huurcontract. De deadline is **20 december**.\n\nTOTAALSAMENVATTING\n- ERP-budget: 487.300 euro; maatwerk-koppelingen vallen er uitdrukkelijk niet onder.\n- CRM-migratie moet vóór 15 november klaar zijn om de 12% korting te behouden.\n- Fatima El Ouazzani volgt Robert Dijkhuis per 1 september op als hoofd Inkoop.\n- Hybride werken ging gepaard met een daling van het ziekteverzuim van 6,8% naar 4,3%.\n- Utrecht is aangenomen met 9:3 stemmen, onder voorwaarde van maximaal vijf jaar huur; Bas Kremer toetst het contract vóór 20 december.",
+  "usage": {
+    "prompt_tokens": 8100,
+    "completion_tokens": 620,
+    "total_tokens": 8720
+  },
+  "timings": {},
+  "wall_seconds": 6.02,
+  "score": 5,
+  "n_needles": 6
+}

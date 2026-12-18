@@ -1,0 +1,12 @@
+{
+  "content": "ANTWOORD 1: Het budget voor ERP-project PRJ-2247 is **487.300 euro**. Het dekt licenties, implementatie en training, maar uitdrukkelijk **geen maatwerk-koppelingen met externe klantsystemen**.\n\nANTWOORD 2: **Fatima El Ouazzani** wordt per 1 september hoofd Inkoop; haar vertrekkende voorganger is **Robert Dijkhuis**, die met pensioen gaat.\n\nANTWOORD 3: De CRM-migratie moet uiterlijk **15 november** zijn afgerond; daarna vervalt de **korting van 12 procent op de licentiekosten**.\n\nANTWOORD 4: Het ziekteverzuim daalde met **2,5 procentpunt**, van **6,8 procent naar 4,3 procent**.\n\nANTWOORD 5: Het voorstel werd aangenomen met **9 stemmen voor en 3 tegen**, onder de voorwaarde dat de huurovereenkomst **maximaal 5 jaar** mag lopen.\n\nANTWOORD 6: **Bas Kremer**, juridisch adviseur, is actiehouder voor de juridische toets van het huurcontract, met deadline **20 december**.\n\nTOTAALSAMENVATTING\n- ERP-project PRJ-2247 heeft een budget van 487.300 euro; de CRM-migratie moet vóór 15 november zijn afgerond om 12 procent korting te behouden.\n- Fatima El Ouazzani neemt per 1 september de rol van hoofd Inkoop over van Robert Dijkhuis.\n- De eerste fase van elektrificatie op twee distributiecentra is goedgekeurd; fase twee volgt na het RVO-subsidiebesluit en een geactualiseerde business case.\n- Het hybride werkbeleid heeft het ziekteverzuim met 2,5 procentpunt verlaagd en wordt uitgebreid naar planners.\n- De locatie Overste den Oudenlaan in Utrecht is met 9 tegen 3 stemmen goedgekeurd bij een huurcontract van maximaal vijf jaar.",
+  "usage": {
+    "prompt_tokens": 8099,
+    "completion_tokens": 697,
+    "total_tokens": 8796
+  },
+  "timings": {},
+  "wall_seconds": 6.46,
+  "score": 6,
+  "n_needles": 6
+}

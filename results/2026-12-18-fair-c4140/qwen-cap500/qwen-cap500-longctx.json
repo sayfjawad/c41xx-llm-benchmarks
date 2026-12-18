@@ -1,0 +1,12 @@
+{
+  "content": "ANTWOORD 1: Het budget voor het ERP-project (PRJ-2247) bedraagt 487.300 euro, te besteden over drie kwartalen. Het dekt uitdrukkelijk géén maatwerk-koppelingen met externe klantsystemen; daarvoor moet een apart budget bij de directie worden aangevraagd.\n\nANTWOORD 2: Fatima El Ouazzani (momenteel senior inkoper bij vestiging Rotterdam) wordt per 1 september de nieuwe hoofd Inkoop; de vertrekkende voorganger is Robert Dijkhuis, die na 28 jaar dienstverband met pensioen gaat.\n\nANTWOORD 3: De deadline voor de CRM-migratie is 15 november; als die datum niet wordt gehaald, vervalt de korting van 12 procent op de licentiekosten volledig.\n\nANTWOORD 4: Het ziekteverzuim is gedaald met 2,5 procentpunt, van 6,8 procent naar 4,3 procent, sinds de invoering van het hybride werkbeleid voor kantoorpersoneel.\n\nANTWOORD 5: Het voorstel voor de locatie aan de Overste den Oudenlaan in Utrecht is aangenomen met 9 stemmen voor en 3 tegen, onder de voorwaarde dat de huurovereenkomst niet langer dan 5 jaar mag lopen.\n\nANTWOORD 6: Bas Kremer (juridisch adviseur) is actiehouder voor de juridische toets van het huurcontract, met een deadline van 20 december.\n\nTOTAALSAMENVATTING\n- Het ERP-project (PRJ-2247) heeft een budget van 487.300 euro; maatwerk-koppelingen met externe klantsystemen zijn uitdrukkelijk uitgesloten.\n- Fatima El Ouazzani neemt per 1 september het hoofd Inkoop over van Robert Dijkhuis (pensioen na 28 jaar), met een zesweken overdrachtsperiode.\n- De CRM-migratie moet uiterlijk 15 november afgerond zijn om een korting van 12 procent op licentiekosten te behouden.\n- De nieuwe kantoorlocatie Utrecht (Overste den Oudenlaan, max. 5 jaar huur) is met 9-3 aangenomen; Bas Kremer toetst het contract juridisch vóór 20 december.\n- Het ziekteverzuim daalde met 2,5 procentpunt (6,8 → 4,3%) dankzij het hybride werkbeleid, dat naar planners wordt uitgebreid.",
+  "usage": {
+    "prompt_tokens": 10000,
+    "completion_tokens": 1074,
+    "total_tokens": 11074
+  },
+  "timings": {},
+  "wall_seconds": 7.56,
+  "score": 6,
+  "n_needles": 6
+}

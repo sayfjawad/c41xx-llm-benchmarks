@@ -1,0 +1,68 @@
+21:49:45 start nano
+nano vram 32364 MiB 32364 MiB 32364 MiB 32364 MiB
+check nano off thinking chars 0 answer '391'
+check nano cap500 thinking chars 72 answer '391'
+check nano low thinking chars 72 answer '391'
+check nano high thinking chars 159 answer '391'
+| nano-off | 4/4 | 6/6 | 5/5 | 4/4 | 14/14 | 10/10 | 187k | – | – | – |
+nano-off SCORE python: 30 / 30
+nano-off SCORE java: 24 / 30
+21:55:48 quality nano off done
+| nano-cap500 | 4/4 | 5/6 | 5/5 | 4/4 | 14/14 | 10/10 | 187k | – | – | – |
+nano-cap500 SCORE python: 30 / 30
+nano-cap500 SCORE java: 30 / 30
+21:58:00 quality nano cap500 done
+| nano-low | 4/4 | 6/6 | 5/5 | 4/4 | 14/14 | 10/10 | 187k | – | – | – |
+nano-low SCORE python: 30 / 30
+nano-low SCORE java: 30 / 30
+21:59:00 quality nano low done
+| nano-high | 4/4 | 6/6 | 5/5 | 4/4 | 14/14 | 10/10 | 187k | – | – | – |
+nano-high SCORE python: 30 / 30
+nano-high SCORE java: 30 / 30
+22:01:38 quality nano high done
+22:01:38 speed nano
+nano long 140000 chars: 31240 tokens, answer starts after 2.86 s = 10923 t/s read
+nano long 560000 chars: 124891 tokens, answer starts after 12.47 s = 10015 t/s read
+nano long 1060000 chars: 236398 tokens, answer starts after 26.35 s = 8971 t/s read
+nano off     1 user nl  : waits 0.0 s, answer 169.7 t/s, done after 2.3 s, tokens answer/total 393/392, cut 0
+nano off     1 user nl2 : waits 0.0 s, answer 162.3 t/s, done after 2.6 s, tokens answer/total 426/426, cut 0
+nano off     1 user code: waits 0.0 s, answer 320.0 t/s, done after 11.0 s, tokens answer/total 3521/3521, cut 0
+nano off      4 users: answers 511.4 t/s total (with thinking 511.4), typical wait 0.1 s, done 8.6 s, all done 16.2 s, failed 0
+nano off      8 users: answers 689.6 t/s total (with thinking 689.6), typical wait 0.1 s, done 9.4 s, all done 23.5 s, failed 0
+nano off     16 users: answers 970.9 t/s total (with thinking 970.9), typical wait 0.1 s, done 14.0 s, all done 32.0 s, failed 0
+nano cap500  1 user nl  : waits 2.9 s, answer 195.5 t/s, done after 5.0 s, tokens answer/total 445/933, cut 0
+nano cap500  1 user nl2 : waits 2.6 s, answer 169.5 t/s, done after 5.2 s, tokens answer/total 422/922, cut 0
+nano cap500  1 user code: waits 2.3 s, answer 333.9 t/s, done after 8.6 s, tokens answer/total 2252/2752, cut 0
+nano cap500   4 users: answers 416.5 t/s total (with thinking 569.3), typical wait 3.8 s, done 10.6 s, all done 13.1 s, failed 0
+nano cap500   8 users: answers 595.1 t/s total (with thinking 814.7), typical wait 4.8 s, done 12.5 s, all done 18.2 s, failed 0
+nano cap500  16 users: answers 814.8 t/s total (with thinking 1108.5), typical wait 7.3 s, done 20.6 s, all done 26.9 s, failed 0
+nano low     1 user nl  : waits 10.8 s, answer 219.6 t/s, done after 13.0 s, tokens answer/total 522/2591, cut 0
+nano low     1 user nl2 : waits 2.1 s, answer 168.8 t/s, done after 4.8 s, tokens answer/total 454/855, cut 0
+nano low     1 user code: waits 15.4 s, answer 351.5 t/s, done after 21.1 s, tokens answer/total 2366/5807, cut 0
+nano low      4 users: answers 146.7 t/s total (with thinking 461.9), typical wait 12.6 s, done 17.5 s, all done 33.4 s, failed 0
+nano low      8 users: answers 262.0 t/s total (with thinking 734.6), typical wait 21.8 s, done 29.4 s, all done 38.9 s, failed 0
+nano low     16 users: answers 295.3 t/s total (with thinking 943.9), typical wait 35.9 s, done 47.8 s, all done 72.4 s, failed 0
+nano high    1 user nl  : waits 10.2 s, answer 229.2 t/s, done after 12.5 s, tokens answer/total 508/2527, cut 0
+nano high    1 user nl2 : waits 8.7 s, answer 235.0 t/s, done after 10.9 s, tokens answer/total 515/2204, cut 0
+nano high    1 user code: waits 36.0 s, answer 369.3 t/s, done after 41.6 s, tokens answer/total 1979/11611, cut 0
+nano high     4 users: answers 115.1 t/s total (with thinking 529.3), typical wait 26.2 s, done 31.5 s, all done 45.5 s, failed 0
+nano high     8 users: answers 125.0 t/s total (with thinking 671.0), typical wait 32.8 s, done 39.3 s, all done 80.5 s, failed 0
+nano high    16 users: answers 187.1 t/s total (with thinking 987.7), typical wait 51.1 s, done 60.8 s, all done 109.2 s, failed 0
+22:18:26 start qwen
+qwen vram 26760 MiB 26760 MiB 26760 MiB 26760 MiB
+check qwen off thinking chars 0 answer '391'
+check qwen cap500 thinking chars 156 answer '391'
+check qwen on thinking chars 207 answer '391'
+| qwen-off | 4/4 | 6/6 | 5/5 | 4/4 | 11/14 | 10/10 | 0k (1✗) | – | – | – |
+qwen-off SCORE python: 30 / 30
+qwen-off SCORE java: 28 / 30
+22:32:28 quality qwen off done
+| qwen-cap500 | 4/4 | 6/6 | 5/5 | 4/4 | 11/14 | 10/10 | 0k (1✗) | – | – | – |
+qwen-cap500 SCORE python: 30 / 30
+qwen-cap500 SCORE java: 28 / 30
+22:33:37 quality qwen cap500 done
+| qwen-on | 4/4 | 6/6 | 5/5 | 4/4 | 11/14 | 10/10 | 0k (1✗) | – | – | – |
+qwen-on SCORE python: 30 / 30
+qwen-on SCORE java: 30 / 30
+22:41:11 quality qwen on done
+22:41:11 speed qwen
