@@ -67,3 +67,16 @@ vergelijkbaar met Qwen3.8-Flash-Next (41/43 op twee nodes).
 7. 20:56 UTC: `m5-nano-run.sh` los gestart op c4140: wacht op image en gewichten, daarna doctor, plan, server, rooktest, snelheid,
    controle dat MTP echt tokens voorstelt, batterij, praktijktest, contextsweep. Stopt zelf bij een fout. Resultaten:
    `c4140:/data/bench-run/m5-results/nano/`. Docker Hub is traag (~1,7 MB/s); de gewichten komen met ~120 MB/s binnen.
+8. 21:07-21:09 UTC: 1Cat-image gebouwd, doctor en plan goed, server klaar met venster 1.048.576. 1Cat slaat het beeldgedeelte van Nano
+   over: alleen tekst. llama.cpp op c4140-2 is ook gebouwd (reserve voor Flash).
+9. 21:10 UTC, snelheid (gemeten, `m5-nlcode.py`): 1 gebruiker 190-210 t/s (NL-vraag) en 234-260 t/s (code-vraag); 16 gebruikers samen
+   1.078 / 1.282 t/s, 0 mislukt. MTP staat aan (46% van de voorgestelde tokens geaccepteerd). **Let op:** ook met `enable_thinking=false`
+   redeneert Nano eerst in het Engels, dus deze cijfers meten vooral denktekst.
+10. 21:13 UTC, batterij: 39/43 (zwaar 4/4, long-ctx 6/6, tools 4/4, kennis 13/14, rekenen 10/10, betrouwbaarheid 2/5). De 3 missers bij
+    betrouwbaarheid liepen tegen max_tokens 3000 aan tijdens het denken (leeg antwoord). Prefill 10.905 t/s @31k, 10.154 t/s @128k-klasse.
+11. 21:14 UTC, praktijktest: Python 30/30, Java 19/30. Java nog niet geldig: 10 missers komen uit één batch die op 1.500 tokens is afgekapt;
+    1 echte fout (verkeerd bestand). Beide architectuurvragen leeg door de limiet van 3.000.
+12. 21:18 UTC, contextsweep: 5/5 op 28.655, 112.147, 187.821, 375.070 en 732.566 tokens (3,5 / 12 / 20 / 45 / 109 s), geen OOM.
+13. Alleen het antwoord geteld (`m5-answerspeed.py`, effort low): NL 179-250 t/s, code T=0 375 t/s; antwoord begint pas na 5-15 s denken.
+14. Gestart: herhaling met max_tokens 8000 (`m5-rerun-budget.sh`), daarna `m5-reliability.py`: denkgrens (`thinking_token_budget`) tegen
+    denken uit/low/high, 10 keer per instelling. Uitkomst volgt.

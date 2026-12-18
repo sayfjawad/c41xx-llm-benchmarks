@@ -18,8 +18,9 @@ class H(BaseHTTPRequestHandler):
     def do_GET(self): self.fwd()
     def do_POST(self):
         b = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
-        kw = b.setdefault("chat_template_kwargs", {})
-        kw["reasoning_effort"] = "high" if kw.pop("enable_thinking", False) else "low"
+        if not os.environ.get("KEEP_THINKING"):   # KEEP_THINKING=1: only raise max_tokens (1Cat accepts enable_thinking)
+            kw = b.setdefault("chat_template_kwargs", {})
+            kw["reasoning_effort"] = "high" if kw.pop("enable_thinking", False) else "low"
         b["max_tokens"] = max(b.get("max_tokens", 0), MIN_TOK)
         self.fwd(json.dumps(b).encode())
 ThreadingHTTPServer(("127.0.0.1", LISTEN), H).serve_forever()
