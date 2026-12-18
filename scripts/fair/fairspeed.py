@@ -17,7 +17,13 @@ res = {}
 for mode in MODES:
     if mode == "long":
         for chars in (140000, 560000, 1060000):
-            t = F * (chars // len(F)); r = one("off", t + "\n\nVat dit in één zin samen.", 60); res[f"long-{chars}"] = r
+            while True:
+                try: r = one("off", F * (chars // len(F)) + "\n\nVat dit in één zin samen.", 60); break
+                except Exception as e:   # does not fit the window (Qwen needs more tokens for the same text): shorter text
+                    if chars < 300000: r = {"error": str(e)[:200]}; break
+                    chars = int(chars * 0.85)
+            res[f"long-{chars}"] = r
+            if "error" in r: print("long failed", r, flush=True); continue
             print(f"long {chars} chars: {r['prompt_tokens']} tokens, answer starts after {r['wait_s']} s = {r['prompt_tokens']/(r['wait_s'] or 1e9):.0f} t/s read", flush=True)
         continue
     one(mode, P["nl"]); row = {}
