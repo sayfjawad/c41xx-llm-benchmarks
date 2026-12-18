@@ -116,3 +116,10 @@ vergelijkbaar met Qwen3.8-Flash-Next (41/43 op twee nodes).
 21. Opzet (`scripts/fair/`): beide modellen na elkaar op dezelfde 4 GPU's van c4140, venster 262.144, Qwen met de productie-instellingen van c4130
     (zelfde image, gewichten, DFlash2, 4 slots, zonder beeld-instellingen), zelfde prompts, 16.000 tokens ruimte. Standen: Nano uit / grens 500 /
     low / high; Qwen uit / grens 500 / aan. Scorer herkent nu ook "5.267" en "3.422". c4130 zelf wordt niet belast. Resultaten volgen.
+22. 22:18 UTC: Nano-helft klaar, 0 mislukte verzoeken. Zonder denken Java 24/30 (vooral verkeerde bestanden), met grens 500 / low / high 30/30.
+    Grens in twee aanroepen houdt MTP aan: code 331-347 t/s, wachttijd 2-3 s. Daarna is Qwen gestart op 1Cat 1.5.4 (productie-instellingen).
+23. Idee van Sayf: nieuwe 1Cat ook met Qwen3.8-27B testen. 1Cat-issue #649 gaat over precies onze gewichten (QUASAR-NVFP4): met denken aan sluit
+    het model `<think>` nooit. Het issue is op 4 dec gesloten, maar de melder wees de 4-bit aandachtslagen in de gewichten aan als oorzaak;
+    een expliciete bevestiging van de fix is niet gevonden. Dus zelf meten. `thinking_token_budget` (#1862) is wel toegevoegd.
+24. `fair-run-qwen2.sh` klaargezet: zelfde Qwen-gewichten + DFlash2 op 1CatRT main (c961b11), zelfde tests, plus de eigen denkgrens van 1Cat.
+    `onecat plan` accepteert dit (262.144, dflash2 k=7, tot 64 tegelijk).
