@@ -18,6 +18,7 @@ class H(BaseHTTPRequestHandler):
         b["max_tokens"] = ROOM
         if b.get("tools") or any(m["role"] == "tool" or m.get("tool_calls") for m in b["messages"]):
             if FAM == "nano": b.update({"reasoning_effort": "low", "thinking_token_budget": 1 if MODE == "off" else int(MODE[3:])} if MODE == "off" or MODE.startswith("cap") else {"reasoning_effort": MODE})
+            elif FAM == "qwen4" and MODE != "off": b.update({"reasoning_effort": "low", "thinking_token_budget": int(MODE[3:])} if MODE.startswith("cap") else {"reasoning_effort": MODE})
             else: b["chat_template_kwargs"] = {"enable_thinking": MODE != "off"}
             return self.raw(json.dumps(b).encode())
         try:

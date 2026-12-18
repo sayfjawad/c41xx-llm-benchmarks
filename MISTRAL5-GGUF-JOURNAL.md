@@ -133,3 +133,7 @@ vergelijkbaar met Qwen3.8-Flash-Next (41/43 op twee nodes).
 28. Let op bij 1CatRT 2.0: twee open meldingen van 18 dec (#1937, #1938) over kwaliteitsverlies bij Qwen4-35B met DFlash2. Ander model, wel op letten.
 29. Akkoord Sayf: NVIDIA-versie testen na de wachtrij. `fair-run-nvidia.sh` klaargezet: wacht op deel 2, ruimt het QUASAR-testpack op, downloadt
     met sha256-controle, test op de nieuwe 1Cat en valt terug op 1.5.4 als die de indeling niet laadt. Daarna draait Nano weer.
+30. Qwen (QUASAR, 1.5.4) kwaliteit klaar: uit en grens 500 Java 28/30, denken aan 30/30; Python overal 30/30; kennis 11/14 vóór herscoren; 253k
+    tokens 5/5 in alle drie standen. Denken liep niet vast (notulen 4.637-6.823 tokens), dus bug #649 hier niet gezien.
+31. Akkoord Sayf: ook `Qwen/Qwen3.8-27B-FP8` (29 GB) en daarna `RadixArk/Qwen4-35B-A3B-NVFP4` (44 GB) met DFlash2. `fair-run-fp8-qwen4.sh` wacht
+    op deel 3 en draait vanuit /dev/shm, omdat /data 97% vol is; wordt daarna opgeruimd. Let op: #1937/#1938 gaan over juist dit Qwen4-model.
