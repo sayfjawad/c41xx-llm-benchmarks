@@ -123,3 +123,11 @@ vergelijkbaar met Qwen3.8-Flash-Next (41/43 op twee nodes).
     een expliciete bevestiging van de fix is niet gevonden. Dus zelf meten. `thinking_token_budget` (#1862) is wel toegevoegd.
 24. `fair-run-qwen2.sh` klaargezet: zelfde Qwen-gewichten + DFlash2 op 1CatRT main (c961b11), zelfde tests, plus de eigen denkgrens van 1Cat.
     `onecat plan` accepteert dit (262.144, dflash2 k=7, tot 64 tegelijk).
+25. 22:24 UTC: lange-contexttest voor Qwen gaf HTTP 400 door onze opzet: dezelfde tekst is voor Qwen ~253k tokens (Nano 188k) en met 16.000
+    tokens ruimte past dat niet in 262.144. Proxy probeert het nu opnieuw met 4.000; losse herhaling gestart (`sweepfix.log`).
+26. Scorer kennis keurt goede antwoorden af ("4." en "Vier" bij Beethoven, "Louis XVI ... 15 jaar"). Alle runs aan het eind met dezelfde
+    soepelere regel opnieuw scoren uit de bewaarde antwoorden. Echte fout van Qwen (uit en grens 500): schrijver van De ontdekking van de hemel.
+27. Andere Qwen-gewichten gezocht (idee Sayf). `nvidia/Qwen3.8-27B-NVFP4` (20,4 GB, Apache 2.0): aandacht/GDN in FP8, MLP en lm_head in NVFP4,
+    dezelfde indeling als RadixArk, die volgens issue #649 wel goed denkt. QUASAR-gewichten op de Hub: geen nieuwere gewichten gezien in de laatste
+    zes commits (alleen README). Schijf c4140: 63 GB vrij; gewichten plus 1Cat-pack kosten ~43 GB, dus eerst het QUASAR-pack van de test opruimen.
+28. Let op bij 1CatRT 2.0: twee open meldingen van 18 dec (#1937, #1938) over kwaliteitsverlies bij Qwen4-35B met DFlash2. Ander model, wel op letten.
