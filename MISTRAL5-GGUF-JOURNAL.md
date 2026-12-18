@@ -106,3 +106,13 @@ vergelijkbaar met Qwen3.8-Flash-Next (41/43 op twee nodes).
 - Don't: op `enable_thinking: false` vertrouwen; Nano denkt dan toch, soms tot de limiet, en geeft een leeg antwoord.
 - Don't: snelheid mét denkgrens vergelijken met snelheid zónder; MTP staat dan uit.
 - Let op: lange prompts brengen de GPU's tot 80 °C (grens 85).
+
+## Eerlijke vergelijking Nano en Qwen3.8-27B (2026-12-18, op verzoek van Sayf)
+
+19. De eerdere vergelijking was niet eerlijk: Qwen zonder denken tegenover Nano mét denken, andere scripts, andere limieten.
+    Qwen draait in productie (c4130) met `enable_thinking: false`.
+20. Gevonden: Nano kan echt zonder denken als het prompt eindigt op een leeg `[THINK][/THINK]` (via `/v1/completions`). MTP blijft dan aan:
+    ~174 t/s NL, 331-347 t/s code (proef, 1 run). Een denkgrens in twee aanroepen houdt MTP ook aan.
+21. Opzet (`scripts/fair/`): beide modellen na elkaar op dezelfde 4 GPU's van c4140, venster 262.144, Qwen met de productie-instellingen van c4130
+    (zelfde image, gewichten, DFlash2, 4 slots, zonder beeld-instellingen), zelfde prompts, 16.000 tokens ruimte. Standen: Nano uit / grens 500 /
+    low / high; Qwen uit / grens 500 / aan. Scorer herkent nu ook "5.267" en "3.422". c4130 zelf wordt niet belast. Resultaten volgen.

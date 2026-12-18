@@ -101,6 +101,8 @@ for key, q, keywords in QUESTIONS:
 
     # Auto-scoring via keyword matching
     answer_lower = _normalize(content)
+    # Dutch thousands separator: also match 5.267 / 3.422 as 5267 / 3422
+    answer_lower += " " + re.sub(r"(?<![\d.])([1-9]\d{0,2})\.(\d{3})(?![\d.]\d|\d)", r"\1\2", answer_lower)
     matched = [kw for kw in keywords if kw in answer_lower]
     # Question with multiple expected answers (combo_2: 45 or 46, muziek: "4" or "vier")
     if key == "combo_2":
