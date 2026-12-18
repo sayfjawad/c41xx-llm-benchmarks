@@ -1,6 +1,6 @@
 # Mistral 5 Nano vs Qwen3.8-27B on four Tesla V100s: a like-for-like test
 
-*Started 18 December 2026. Status: runs 1 and 2 measured (unlimited-thinking speed of run 2 still running), runs 3 to 6 queued.*
+*Started 18 December 2026. Status: runs 1 and 2 done, run 3 running, runs 4 to 6 queued.*
 *All numbers are our own measurements unless marked as a claim or an estimate. Live log (Dutch): [MISTRAL5-GGUF-JOURNAL.md](MISTRAL5-GGUF-JOURNAL.md). Tables: [TABLES.md](results/2026-12-18-fair-c4140/TABLES.md). Raw data: [results/2026-12-18-fair-c4140](results/2026-12-18-fair-c4140).*
 
 ## Why we did this
@@ -56,13 +56,16 @@ Everything else was at or near the maximum in all modes.
 |---|---|---|---|---|
 | none | 28 | 109 t/s, no wait | 417 t/s, no wait | 696 t/s |
 | capped at 500 | 28 | 121 t/s after 0.9 s | 370 t/s after 2.1 s | 631 t/s |
-| unlimited | 30 | running | running | running |
+| unlimited | 30 | 453 t/s after 22 s | **no answer** | 33 t/s |
 
 **What we learned**
 - For one person writing code without thinking, Qwen is the fastest: 417 against 320 t/s.
 - With 4 users it also leads (613 against 511 t/s). Beyond its 4 slots, people queue: with 16 users the typical wait is 21 s, against 0.1 s for Nano.
 - Reading is its weak side: about 259,000 tokens took 116 s. Nano read 236,000 tokens in 26 s.
-- We expected unlimited thinking to get stuck, because of [1Cat issue #649](https://github.com/1CatAI/1CatRT/issues/649) about exactly these weights. It did not happen in our tests. Council minutes did cost 4,600 to 6,800 tokens, so a tight limit would cut them off.
+- **Unlimited thinking is not usable for writing code in this setup.** In 16 of 17 coding requests Qwen used all 16,000 tokens for thinking and gave no answer. All 20 Dutch requests in the same test did get an answer.
+- This fits [1Cat issue #649](https://github.com/1CatAI/1CatRT/issues/649), which reports that exactly these weights do not stop thinking. We did not save the thinking text in this run, so we cannot say if it went round in circles or was just very long. Later runs do save the end of it.
+- **The quality tests missed this completely.** Qwen scored 30/30 on Java questions and 4/4 on hard tasks with unlimited thinking. Only a longer coding task showed the problem.
+- The 453 t/s for Dutch is only the answer. A person waits 22 s first, so the answer is finished later (23 s) than without thinking (6 s).
 
 ## Runs 3 to 6 (queued)
 
@@ -84,7 +87,7 @@ Everything else was at or near the maximum in all modes.
 
 ## Limits of this test
 
-- One run per mode. A difference of one or two points says nothing.
+- One quality run per mode. A difference of one or two points says nothing.
 - Both models are close to the maximum on most tests, so these tests separate them mainly on speed.
 - Speed prompts are short Dutch texts and one coding task. With speculative decoding, speed depends strongly on the kind of text.
 - The code answers differ in length per model, so compare tokens per second there, not the time to finish.

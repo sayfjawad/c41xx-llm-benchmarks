@@ -832,5 +832,407 @@
    "answer_tps_total": 630.6,
    "all_tps_total": 693.1
   }
+ },
+ "on": {
+  "nl": [
+   {
+    "answer_tokens": 634,
+    "total_tokens": 6997,
+    "prompt_tokens": 98,
+    "wait_s": 19.29,
+    "done_s": 21.18,
+    "answer_tps": 334.9,
+    "finish": "stop",
+    "answer": "Een warmtepomp is als een koelkast, maar dan andersom. Een koelkast haalt warmte uit de binnenkant en stoot die naar buiten. Een warmtepomp haalt warmte uit de buitenlucht, de grond of het grondwater en pompt die naar binnen, zodat je huis warm wordt.\n\nHet belangrijkste om te begrijpen is dat er altijd warmte in de omgeving zit, ook als het buiten koud is. Zelfs bij -5 graden is er nog warmte in de lucht, de aarde of het water. De warmtepomp gebruikt die warmte niet door iets te verbranden, maar door een koudemiddel te laten verdampen en weer vloeibaar worden. Dit koudemiddel is een speciale vloeistof dat bij lage temperaturen al verdampt.\n\nIn de buitenunit of in de bron, bijvoorbeeld grond, lucht of water, neemt het koudemiddel warmte op en verdampt. Die damp komt in een compressor terecht. De compressor verdicht de damp, waardoor de temperatuur flink stijgt. Daarna komt het koudemiddel in een warmtewisselaar terecht. Daar geeft het de warmte af aan het water of de lucht die door je verwarming of vloerverwarming gaat. Nadat het warmte heeft afgegeven, koelt het af en wordt het weer vloeibaar. Vervolgens begint het proces opnieuw.\n\nVoor jou als huiseigenaar betekent dit dat je geen gas, olie of hout meer verbrandt om je huis te verwarmen. Je gebruikt vooral stroom voor de compressor en pompen. Omdat de pomp warmte uit de omgeving haalt, kan ze met één deel stroom vaak twee tot vier delen warmte opleveren. Dat maakt ze energiezuiniger en kan de verwarmingskosten verlagen, zeker als je huis goed geïsoleerd is.\n\nEen warmtepomp kan ook water verwarmen voor je douche of wasbak. Sommige systemen koelen in de zomer, maar niet alle. Het is belangrijk dat de woning geschikt is: lage verwarmtemperaturen werken het best, bijvoorbeeld met vloerverwarming of radiatoren die op lage temperatuur werken. Als je huis slecht geïsoleerd is, kan de warmtepomp minder goed presteren en meer stroom gebruiken. De aanschaf hangt af van het type, de grootte van je huis en de isolatie. Een installateur kan kijken of lucht-water, grond-water of water-water het beste past.\n\nKort gezegd: een warmtepomp verbrandt niets. Hij pakt warmte uit de buitenlucht, grond of water, verhoogt die met behulp van een compressor en geeft die af aan je verwarming. Het is als een slimme warmteoverbrenger, geen klassieke kachel. Met een goed geïsoleerd huis en de juiste installatie kan het een comfortabel, zuinig en schoner verwarmingssysteem zijn."
+   },
+   {
+    "answer_tokens": 660,
+    "total_tokens": 10209,
+    "prompt_tokens": 98,
+    "wait_s": 31.75,
+    "done_s": 33.02,
+    "answer_tps": 519.5,
+    "finish": "stop",
+    "answer": "Een warmtepomp is een slim systeem dat warmte uit de omgeving haalt en in je huis levert. Het werkt als een koelkast die achteruit draait. Een koelkast haalt warmte uit de binnenkant en pompt die naar buiten. Een warmtepomp haalt warmte uit de buitenlucht, de grond of het grondwater en pompt die naar binnen.\n\nIn de winter is de buitenlucht misschien 5 graden, maar zelfs dan zit er nog bruikbare warmte in de lucht of in de aarde. De warmtepomp verzamelt die warmte via een buitenunit of een grondwarmtebron. Daarin circuleert een vloeistof die bij lage temperaturen verdampt. Deze damp wordt door een compressor samengedrukt, waardoor de temperatuur stijgt. Vervolgens geeft de vloeistof de warmte af aan het verwarmingssysteem van je huis. Daarna koelt de vloeistof af, verdampt weer en begint de cyclus opnieuw.\n\nHet belangrijkste verschil met een traditionele cv-ketel is dat een warmtepomp de warmte niet zelf maakt door gas of olie te verbranden. Hij verplaatst warmte van buiten naar binnen. Daarom heeft hij minder energie nodig dan de warmte die hij levert. Dat wordt vaak uitgedrukt in een COP: bij 1 kWh stroom kan een goed werkende warmtepomp 3 tot 5 kWh warmte opleveren.\n\nVoor een huiseigen betekent dit dat de stroomkosten lager kunnen zijn, mits de woning goed geïsoleerd is. Een warmtepomp werkt het best met een laag temperatuurverwarmingssysteem, zoals vloerverwarming of radiatoren die op een lagere temperatuur draaien. Hoe beter de isolatie, hoe minder warmte er verloren gaat en hoe efficiënter de pomp werkt.\n\nEr zijn verschillende soorten: lucht/water, grond/water en water/water. Een lucht/waterpomp is relatief eenvoudig te plaatsen, maar werkt minder goed bij zeer koud weer. Een grond/watersysteem is duurder, maar stabiel en efficiënt omdat de grond op constante temperatuur is.\n\nVoor warm water kan een warmtepomp een buffer of warmwaterboiler aansturen. Soms is een kleine bijverwarmer nodig voor de koudste dagen of voor piekverbruik. Dat is geen probleem, maar het is goed om te weten. Bij de installatie spelen plaatsing, geluid en aansluiting op het elektriciteitsnet een rol. Een adviesbureau kijkt naar je isolatie, vloeroppervlak, aantal badkamers en of je warm water wilt. Zo voorkom je dat het systeem te groot of te klein wordt.\n\nOnderhoud is beperkt: de buitenunit schoonhouden, filters checken en jaarlijks een professional laten kijken. Als je een warmtepomp overweegt, laat dan een warmtebenodigheidsberekening en isolatiecheck doen. Dan weet je of het systeem past en welke grootte geschikt is."
+   },
+   {
+    "answer_tokens": 662,
+    "total_tokens": 3805,
+    "prompt_tokens": 98,
+    "wait_s": 11.17,
+    "done_s": 12.89,
+    "answer_tps": 385.1,
+    "finish": "stop",
+    "answer": "Een warmtepomp is een slimme manier om je huis te verwarmen en warm water te maken, zonder dat je gas of olie verbrandt. In plaats van energie te maken, haalt de warmtepomp warmte uit de omgeving: uit de lucht, de grond of het water. Die warmte is ook in de winter aanwezig, al is de lucht dan koud. De pomp verplaatst die warmte naar binnen, net zoals een koelkast omgekeerd werkt: een koelkast haalt warmte uit de inhoud en stoort hem naar de keuken; een warmtepomp haalt warmte uit buitenlucht of de grond en stoort hem in je huis.\n\nHet werkt met een gesloten systeem waarin een vloeistof circuleert, vaak een koelmiddel. Die vloeistof verdampt bij een lage temperatuur. In de buitenunit of in de grond absorbeert hij de beschikbare warmte. Hierdoor verandert hij van vloeistof naar gas. Vervolgens wordt dit gas gecomprimeerd door een compressor. Door die compressie stijgt de temperatuur flink, net zoals bij een fietspomp die heet wordt als je hem snel pompt. Het warme gas stroomt daarna door een verwarmingssysteem, bijvoorbeeld radiatoren, vloerverwarming of een warmtewisselaar in een boiler. Daar geeft het zijn warmte af aan het huis. Vervolgens koelt het af, wordt het weer vloeistof, en het proces begint opnieuw.\n\nHet belangrijkste is dat de warmtepomp zelf geen warmte produceert uit brandstof. Hij gebruikt vooral elektriciteit om de warmte te verplaatsen. Daarom kan hij meer warmte afgeven dan de elektriciteit die hij verbruikt. Een goed dimensioneerde warmtepomp levert bijvoorbeeld drie tot vier eenheden warmte voor elke eenheid elektriciteit. Dat maakt hem zuiniger dan een elektrische kachel en, afhankelijk van het elektriciteitsmix, vaak ook schoner dan een gaskachel.\n\nVoor een huiseigenaar betekent dit: je hebt een buitenunit, of grondwarmte-pannen, en binnen een warmtepompunit met een buffer of boiler. De pomp draait op basis van de thermostaat. In de winter is de buitenlucht kouder, dus de pomp moet iets harder werken, maar hij blijft doorgaans betrouwbaar functioneren. Hoe beter je huis geïsoleerd is en hoe lagere de verwarmingswatertemperatuur, hoe efficiënter de warmtepomp presteert. Vloerverwarming of lage-temperatuur radiatoren zijn ideaal.\n\nKort gezegd: een warmtepomp is geen kachel, maar een warmtevervoerder. Hij haalt gratis warmte uit de omgeving en stuurt die met behulp van elektriciteit naar je verwarming en warm water. Het resultaat is een comfortabel huis, lagere stookkosten en minder afhankelijkheid van fossiele brandstoffen. Het is dus een praktische, moderne oplossing voor een warm en duurzaam thuis."
+   }
+  ],
+  "nl2": [
+   {
+    "answer_tokens": 688,
+    "total_tokens": 7019,
+    "prompt_tokens": 96,
+    "wait_s": 20.12,
+    "done_s": 21.43,
+    "answer_tps": 527.7,
+    "finish": "stop",
+    "answer": "RIVIERSTAD – De gemeente Rivierstad heeft maandagochtend de nieuwe fietsbrug over het Kanaal de Werf in gebruik genomen. De 210 meter lange constructie verbindt de wijk Oostpoort met het industrieterrein aan de westkant en moet volgens de wethouder van mobiliteit een flinke impuls geven.\n\nDe brug is specifiek ontworpen voor fietsers en voetgangers, met een brede as van 4,5 meter, een afgebakende wandelstrook en extra verlichting. Bij de opening was burgemeester Anneke Vermeulen aanwezig, die de brug noemde een “belangrijk statement voor duurzaam vervoer”.\n\n“Dit is meer dan een infrastructuurproject,” zei Vermeulen. “Het is een investering in veiligheid, gezondheid en de leefbaarheid van onze stad. Fietsers hoeven niet langer via de drukke N319 te rijden en krijgen een directe, veilige verbinding.”\n\nDe aanleg van de brug is ruim twee jaar geleden gestart. In die tijd zijn er ook fietspaden aangelegd, bomen geplant en de oeverlijnen aangepast. Het project kostte 18,5 miljoen euro, mede gefinancierd uit provinciale en landelijke middelen. De gemeente benadrukt dat de brug bijdraagt aan de doelen van het Klimaatplan 2030, waaronder het verminderen van autoverkeer en het stimuleren van fietsgebruik.\n\nVoor bewoners van Oostpoort is de brug een verademing. “Ik fiets dagelijks naar mijn werk in het westen,” vertelt inwoner Mark de Jong. “Vroeger was het oncomfortabel en soms riskant. Nu heb ik een rustige route met een mooi uitzicht over het kanaal.”\n\nOok ondernemers op het industrieterrein verwachten baat. “De nieuwe verbinding maakt het terrein beter bereikbaar voor fietsende werknemers en klanten,” zegt directeur Ingrid Bakker. “Dat past bij onze ambitie om groener en toegankelijker te werken.”\n\nVolgens verkeerskundigen daalde het aantal ongevallen op de oude route al tijdens de bouwperiode, en de bereikbaarheid nam toe. De gemeente verwacht dat de brug in de eerste maand al duizenden fietsers per dag zal trekken. Er zijn camera’s geplaatst om het verkeer te monitoren, en de brug is 24 uur per dag verlicht. Bij slecht weer is de wandelstrook overdekt door een licht afdak, dat ook bescherming biedt tegen wind.\n\nDe wethouder noemt de fietsbrug een voorbeeld voor andere gemeenten in de regio. “We laten zien dat investeren in fietsinfrastructuur snel zichtbare resultaten oplevert,” zegt hij. “Minder auto’s, minder ongevallen en een levendiger openbare ruimte.”\n\nDe opening werd afgesloten met een korte rit over de brug voor inwoners, ondernemers en scholieren. De gemeente nodigt iedereen uit om de brug te ontdekken en bij te dragen aan een veiliger en groener Rivierstad."
+   },
+   {
+    "answer_tokens": 667,
+    "total_tokens": 9746,
+    "prompt_tokens": 96,
+    "wait_s": 29.57,
+    "done_s": 31.29,
+    "answer_tps": 386.6,
+    "finish": "stop",
+    "answer": "De gemeente Rivierenstad heeft dinsdagmiddag de nieuwe fietsbrug over de Vaart in gebruik genomen. De 120 meter lange constructie verbindt de wijken Oost en West en moet de druk op de bestaande auto- en fietspaden verminderen. Burgemeester Anke Visser knoopte het lint door.\n\n“Met deze brug maken we fietsen veiliger en aantrekkelijker,” zei Visser. “Voor veel bewoners was de oversteek over de Vaart een omweg. Nu kunnen ze rechtstreeks naar school, werk en winkels. Dat is goed voor de leefbaarheid en de gezondheid.”\n\nDe fietsbrug is 3,5 meter breed en heeft een verlichte, afgeboorde fietsbaan in beide richtingen. Er is een smal wandelpad bij de ingang geplaatst. De brug is toegankelijk voor rolstoelen en kinderfietsen. De gemeente wil met de aanleg het aantal fietsers in het centrum met 20 procent laten stijgen.\n\nBouwfirma Van Dijk & Partners begon in maart 2024 met de voorbereidingen. De brug is op een tijdelijke fundering gebouwd om de scheepvaart niet te hinderen. “We hebben nauw samengewerkt met het havenbedrijf en de bewoners,” zei projectleider Daan Vermeer. “Sommige inwoners vreesden overlast, maar de aanpak verliep grotendeels vlot.”\n\nDe kosten van het project bedragen 8,4 miljoen euro. Een deel is gefinancierd door provinciale en Europese subsidies voor duurzame mobiliteit. De gemeente verwacht dat de brug binnen tien jaar is terugverdiend door minder verkeersongevallen en lagere onderhoudskosten van andere fietsroutes.\n\nInwoners reageerden enthousiast. “Ik woon in West en werk in Oost,” zei fietsster Marloes de Boer. “Vroeger moest ik twee bruggen over en een extra kilometer rijden. Nu heb ik een kortere en veiligere route. Het is een enorme verbetering.”\n\nDe opening werd gevolgd door een open dag met proefrit en kinderfietsen. De gemeente nodigt bewoners uit om de brug te gebruiken en suggesties in te dienen voor verdere verbeteringen.\n\nVolgens de gemeente is de fietsbrug het begin van een groter fietsnetwerk. In 2026 moet een nieuwe fietspadenverbinding naar de westelijke industrieterrein klaar zijn. “We zien fietsen niet alleen als vervoer, maar als een manier om de stad prettiger te maken,” aldus wethouder Mobiliteit Tom Bakker.\n\nDe brug is 24 uur per dag geopend en heeft een maximale belasting van 500 kilo per vierkante meter. De verlichting wordt automatisch gedimd in de avond. De gemeente heeft een app ontwikkeld waarmee fietsers de drukte op de brug kunnen zien.\n\nMet de opening van de fietsbrug zet Rivierenstad een teken in de richting van een toekomstbestendige, groene stad."
+   },
+   {
+    "answer_tokens": 642,
+    "total_tokens": 8059,
+    "prompt_tokens": 96,
+    "wait_s": 23.99,
+    "done_s": 25.19,
+    "answer_tps": 533.6,
+    "finish": "stop",
+    "answer": "Rivierenstad opent nieuwe fietsbrug over de Kanaalrivier\n\nRIVIERENSTAD – De gemeente Rivierenstad heeft woensdag de nieuwe fietsbrug over de Kanaalrivier geopend. De 320 meter lange, autovrije verbinding moet de fietsbereikbaarheid in de wijk Oostpoort verbeteren en de druk op de autoweg verlichten.\n\nBurgemeester Anna van Dijk knipte om 11.00 uur het lint door. “Dit is een concreet voorbeeld van hoe we de stad veiliger en leefbaarder maken,” zei ze. “De brug verbindt niet alleen twee wijken, maar ook mensen.”\n\nDe fietsbrug is ruim 4,5 meter breed en biedt ruimte voor twee rijstroken in beide richtingen. Aan de noordkant ligt een afrit naar het nieuwe fietspad langs de rivier, aan de zuidkant naar de bestaande fietsroute naar het station. De brug is verlicht, heeft een rood fietspad en is ontworpen zonder drempels, zodat ook rolstoelgebruikers en wandelaars de verbinding kunnen gebruiken.\n\nVolgens wethouder Mobiliteit Mark de Vries is de brug het resultaat van jarenlang overleg met bewoners, ondernemers en de provincie. “De Kanaalrivier was al langere tijd een knelpunt,” aldus de wethouder. “Met deze verbinding sluiten we een gat in het fietsnetwerk. We verwachten dat de brug dagelijks door duizend tot tweeduizend fietsers wordt gebruikt.”\n\nDe opening werd gemarkeerd met een fietstocht, een kleine markt en een optreden van een lokale band. Het feest trok honderden inwoners en toeristen. Ondernemer Sanne Visser, die een fietswinkel runt aan de zuidkant, is enthousiast. “Ik verwacht meer klanten en een levendiger straat. Veilig fietsen is belangrijk, zeker voor kinderen en ouderen.”\n\nDe gemeente benadrukt dat de brug ook bijdraagt aan de klimaatdoelen van de regio. Door meer fietsers op de weg te krijgen, neemt de uitstoot van schadelijke stoffen af en wordt de luchtkwaliteit beter. Daarnaast wordt het verkeer op de nabijgelegen autoweg minder druk, wat zorgt voor minder geluidsoverlast en een veiligere omgeving voor voetgangers.\n\nDe fietsbrug is opengesteld voor het publiek. De gemeente zal de komende maanden het aantal fietsers meten en kijken of de verbinding de verwachte effecten heeft. Eventuele aanpassingen, zoals extra bomen langs de oever of betere bewegwijzering, kunnen in het najaar volgen.\n\nMet de opening zet Rivierenstad een stap in de richting van een stad waar de fiets een centrale rol speelt. Voor inwoners betekent het vooral een veiligere, kortere en groenere route over de rivier."
+   }
+  ],
+  "code": [
+   {
+    "answer_tokens": 0,
+    "total_tokens": 16000,
+    "prompt_tokens": 96,
+    "wait_s": null,
+    "done_s": 53.24,
+    "answer_tps": null,
+    "finish": "length",
+    "answer": ""
+   },
+   {
+    "answer_tokens": 0,
+    "total_tokens": 16000,
+    "prompt_tokens": 96,
+    "wait_s": null,
+    "done_s": 57.15,
+    "answer_tps": null,
+    "finish": "length",
+    "answer": ""
+   },
+   {
+    "answer_tokens": 0,
+    "total_tokens": 16000,
+    "prompt_tokens": 96,
+    "wait_s": null,
+    "done_s": 50.0,
+    "answer_tps": null,
+    "finish": "length",
+    "answer": ""
+   }
+  ],
+  "u4": {
+   "wall_s": 80.4,
+   "failed": 0,
+   "runs": [
+    {
+     "answer_tokens": 661,
+     "total_tokens": 6380,
+     "prompt_tokens": 98,
+     "wait_s": 25.52,
+     "done_s": 27.66,
+     "answer_tps": 308.9,
+     "finish": "stop",
+     "answer": "Een warmtepomp is als een koelkast die in tegengestelde richting werkt. Een koelkast haalt warmte uit de binnenkant en blaast die naar buiten. Een warmtepomp haalt warmte uit de buitenlucht, de grond of het water en brengt die naar binnen in je huis. Die warmte zit altijd in de omgeving, ook als het koud is. De pomp 'verplaatst' die warmte en verhoogt de temperatuur zodat je huis warm wordt.\n\nHet werkt met een gesloten systeem met een vloeistof die makkelijk van vloeibaar naar gas verandert. In een deel van het systeem, buiten of in de grond, neemt de vloeistof warmte op en verdampt. Vervolgens pompt een compressor het gas naar een hoger drukniveau. Door die druk wordt het gas warmer. In het binnenste deel geeft het gas die warmte af aan het verwarmingswater, de vloerverwarming of de lucht in je huis. De vloeistof wordt weer vloeibaar en begint opnieuw.\n\nHet belangrijkste is dat de warmtepomp zelf niet veel warmte maakt, zoals een gasketel of elektrische kachel. Hij gebruikt vooral de warmte die al in de omgeving zit. De stroom die hij verbruikt, is vooral voor het verplaatsen van die warmte. Daarom levert hij vaak meer warmte dan de energie die hij verbruikt. Bijvoorbeeld: voor 1 kWh stroom kan hij 3 of 4 kWh warmte leveren. Dat maakt hem zuiniger en vaak goedkoper in gebruik, zeker in combinatie met zonnepanelen.\n\nEr zijn verschillende soorten. Een lucht/water-warmtepomp haalt warmte uit de buitenlucht en verwarmt water voor radiatoren of vloerverwarming. Een grond/water-warmtepomp gebruikt de constante temperatuur in de grond. Een lucht/lucht-warmtepomp verwarmt of koelt de lucht direct in de kamer, vergelijkbaar met een airco, maar dan ook voor verwarming.\n\nVoor een huiseigenaar betekent dit: je huis wordt warm zonder gas. De warmtepomp heeft meestal een buitenunit, een binnenunit en een aansluiting op het verwarmingscircuit. Hij kan ook koelen in de zomer, afhankelijk van het type. Hij vraagt weinig onderhoud, maar wel een jaarlijkse check en voldoende ruimte voor ventilatie.\n\nWanneer je overweegt, kijk naar isolatie, verwarmingsoppervlak, waterdruk en plaatsing. Een goed dimensioneerde pomp werkt stil en betrouwbaar. In koud weer presteert hij minder, maar blijft vaak efficiënter dan elektrische verwarming. Met zonnepanelen wordt de stroomvoorziening groener.\n\nKortom: een warmtepomp 'pumpt' warmte van buiten naar binnen. Hij gebruikt een klein beetje stroom om veel omgevingswarmte te verplaatsen, waardoor je comfortabel kunt verwarmen en koelen, met een lager energieverbruik dan veel traditionele systemen."
+    },
+    {
+     "answer_tokens": 0,
+     "total_tokens": 16000,
+     "prompt_tokens": 96,
+     "wait_s": null,
+     "done_s": 75.0,
+     "answer_tps": null,
+     "finish": "length",
+     "answer": ""
+    },
+    {
+     "answer_tokens": 674,
+     "total_tokens": 3449,
+     "prompt_tokens": 96,
+     "wait_s": 19.01,
+     "done_s": 21.06,
+     "answer_tps": 327.9,
+     "finish": "stop",
+     "answer": "Rivierstad opent nieuwe fietsbrug over de Maas\n\nVandaag heeft gemeente Rivierstad de nieuwe fietsbrug over de Maas officieel geopend. De brug verbindt de wijk Oostpoort met het centrum en is speciaal ontworpen voor fietsers, voetgangers en rolstoelgebruikers. Burgemeester Anneke van Dijk knipte het lint door in aanwezigheid van inwoners, fietsers en gemeenteraadsleden.\n\nDe brug is 180 meter lang en heeft een breedte van 4,5 meter. Er zijn aparte stroken voor fietsers in beide richtingen, een brede wandelstrook en voldoende verlichting. De constructie is gemaakt van staal en hout, met een lichte boog die het riviergezicht niet in de weg staat. “De brug is meer dan een verkeersverbinding”, zei wethouder Mark Jansen. “Hij maakt de stad veiliger, groener en toegankelijker voor iedereen.”\n\nDe aanleg duurde drie jaar en kostte 12,4 miljoen euro. Het project werd mede gefinancierd met subsidie van het ministerie van Infrastructuur en Waterstaat. Eerder was er veel kritiek op de planning, omdat de bouw vertraagd raakte door slecht weer en materialen. Toch is de brug nu op tijd klaar voor het fietsseizoen.\n\nInwoners reageerden enthousiast. “Ik hoef nu niet meer via de drukke dijkweg te fietsen”, vertelde fietsster Sanne de Vries. “De route is korter en veel prettiger.” Ook ondernemers in het centrum verwachten meer bezoekers. De brug ligt dicht bij de markt, het station en de nieuwe fietsstalling.\n\nVolgens de gemeente zijn de fietsstroken extra breed en is de verlichting op ooghoogte geplaatst. Er staan ook fietspompjes, een reparatiebankje en een camera die de verkeersveiligheid bewaakt. In de winter wordt de brug dagelijks gecontroleerd op ijs en gladheid. De gemeente verwacht dat de brug duizenden auto’s per dag zal vervangen.\n\nDe gemeente kondigde aan dat de brug onderdeel wordt van een groter fietsnetwerk. In 2027 volgt een nieuwe fietsroute langs de rivier en extra parkeerplekken. Ook wordt er een app ontwikkeld die fietsers veilige routes toont en live meldt wanneer er werkzaamheden zijn.\n\nBij de opening was er een open dag met proefritjes, fietsenmaker, muziek en een fotowedstrijd. Kinderen konden op een speciale kinderfietsbrug een mini-versie van de nieuwe brug over een plas. De gemeente nodigt inwoners uit om hun foto’s te delen met #FietsbrugRivierstad.\n\nDe opening is volgens de gemeente een mijlpaal in het klimaatbeleid. “We willen dat fietsen de meest normale manier van reizen wordt”, aldus Van Dijk. “Met deze brug nemen we een stap in de richting van een veiliger, schoner en leefbaarder Rivierstad.”"
+    },
+    {
+     "answer_tokens": 0,
+     "total_tokens": 16000,
+     "prompt_tokens": 96,
+     "wait_s": null,
+     "done_s": 80.43,
+     "answer_tps": null,
+     "finish": "length",
+     "answer": ""
+    }
+   ],
+   "answer_tps_total": 16.6,
+   "all_tps_total": 520.1
+  },
+  "u8": {
+   "wall_s": 143.3,
+   "failed": 0,
+   "runs": [
+    {
+     "answer_tokens": 636,
+     "total_tokens": 5396,
+     "prompt_tokens": 98,
+     "wait_s": 23.27,
+     "done_s": 25.31,
+     "answer_tps": 311.2,
+     "finish": "stop",
+     "answer": "Een warmtepomp is een slimme manier om je huis te verwarmen, warm water te maken en te koelen. In plaats van gas of olie te verbranden, haalt de warmtepomp warmte uit de omgeving: uit de buitenlucht, de grond of het grondwater. Die warmte is er altijd, ook in de winter, al is het minder.\n\nStel je voor dat je een glas water hebt. Een kookplaat verwarmt het door vuur of elektriciteit toe te voegen. Een warmtepomp werkt meer als een omgekeerde koelkast. Een koelkast haalt warmte uit de inhoud en stoot die naar buiten. Een warmtepomp haalt warmte uit de buitenlucht of de grond en pompt die naar binnen. Dat klinkt misschien tegenstrijdig in de kou, maar zelfs bij -5 graden zitten er nog warmte-deeltjes in de lucht. De warmtepomp verzamelt die warmte en verhoogt de temperatuur met behulp van een compressor.\n\nDaarvoor gebruikt de warmtepomp een vloeistof die bij lage temperaturen verdampt. In een buitenunit of in de grond komt die vloeistof in contact met de koude lucht of grond. Ze neemt warmte op en verdampt. Vervolgens wordt het gas samengeperst, waardoor het warmer wordt. Daarna geeft het de warmte af aan het water in je verwarming of aan je tapwater. Uiteindelijk koelt het weer af en begint het proces opnieuw.\n\nVoor jou als huiseigenaar betekent dit dat je minder afhankelijk bent van gas. De warmtepomp gebruikt stroom, maar vooral voor het ‘verplaatsen’ van warmte, niet voor het volledig zelf maken. Daarom kan hij vaak 3 tot 5 keer zoveel warmte leveren als de stroom die hij verbruikt. Dat is vergelijkbaar met een koelkast die met weinig stroom veel koude kan leveren.\n\nEr zijn verschillende types. Een lucht/water-warmtepomp haalt warmte uit de buitenlucht en verwarmt je vloer of radiatoren. Een grond/water-warmtepomp gebruikt de relatief constante temperatuur in de grond, wat vaak nog efficiënter is, maar wel meer plaats en installatie vraagt.\n\nBelangrijk is dat je huis goed geïsoleerd moet zijn. Een warmtepomp werkt het best met een laag verwarmingswater, bijvoorbeeld in een vloerverwarming. Als je huis veel warmte verliest, moet de pomp harder werken en wordt hij minder zuinig.\n\nDe voordelen zijn lagere energiekosten, minder uitstoot en een comfortabel huis. Je hebt geen gasaansluiting meer nodig voor verwarming, maar je hebt wel een goede installatie en onderhoud nodig. Kort gezegd: een warmtepomp is geen magische warmtebron, maar een slimme pomp die warmte uit de omgeving naar je huis verplaatst."
+    },
+    {
+     "answer_tokens": 0,
+     "total_tokens": 16000,
+     "prompt_tokens": 96,
+     "wait_s": null,
+     "done_s": 99.09,
+     "answer_tps": null,
+     "finish": "length",
+     "answer": ""
+    },
+    {
+     "answer_tokens": 662,
+     "total_tokens": 3314,
+     "prompt_tokens": 96,
+     "wait_s": 17.15,
+     "done_s": 19.25,
+     "answer_tps": 315.2,
+     "finish": "stop",
+     "answer": "**Gemeente opent nieuwe fietsbrug over kanaal**\n\nDe gemeente Nieuwveen heeft vandaag de nieuwe fietsbrug over het Kanaal van de Vrede officieel geopend. De 180 meter lange constructie verbindt het oude centrum met het nieuwe woon- en bedrijventerrein aan de overkant. Burgemeester Annelies de Vries knipte het lint door in aanwezigheid van inwoners, ondernemers en vertegenwoordigers van de provincie.\n\nDe brug is een van de grootste fietsinfrastructuurprojecten in de regio. Het werk duurde negen maanden en kostte 12,4 miljoen euro, mede gefinancierd door provinciale en Europese gelden. Volgens de gemeente is de brug ontworpen voor duizend fietsers per uur, met aparte rijstroken voor snelle en langzamere fietsers. Ook zijn er brede wandelstroken, een verlichting met bewegingsmelders en een dichte leuning voor extra veiligheid.\n\n“Deze brug is meer dan een verbinding over water,” zei wethouder Mark van der Meer. “Hij maakt het voor inwoners makkelijker om zonder auto naar werk, school en winkels te gaan. We investeren in een leefbare, veilige en klimaatvriendelijke gemeente.”\n\nInwoners mochten vanochtend als eerste de brug over. Veel fietsers maakten een rondrit door het nieuwe groene park aan de oever. De gemeente verwacht dat de brug de druk op de oude autosbrug verlicht en het aantal fietsers in het centrum met 25 procent kan laten stijgen.\n\nVoor de opening werd er een klein festival georganiseerd. Kinderen konden op een klimmuur, er stonden informatiebureaus over duurzaam vervoer en lokale horeca ondernemers boden koffie en gebak aan. De brug is nu 24 uur per dag geopend.\n\nDe gemeente benadrukt dat de fietsbrug onderdeel is van een groter plan om de auto uit het centrum te weren en het openbaar vervoer te versterken. Volgend jaar volgen nieuwe fietspaden, een ov-busbaan en extra laadpalen voor elektrische fietsen en scooters.\n\nVolgens de aanlegger was het technisch een uitdaging om de brug te bouwen zonder de scheepvaart en de natuur in het kanaal te storen. De constructie is van staal en hout en is zo ontworpen dat hij zich goed in het landschap voegt.\n\nDe opening wordt gezien als een teken van vertrouwen in de toekomst van de gemeente. “Fietsen is hier niet alleen vervoer, het is een manier om de stad te ervaren,” zei een inwoner. “Met deze brug voelt het alsof het centrum echt groter is geworden.”\n\nDe gemeente roept inwoners op de brug te gebruiken en meldt dat er in de eerste weken extra verkeersbewaking komt. De opening wordt beschouwd als een succesvolle afsluiting van een langdurig debat over de beste verbinding over het kanaal."
+    },
+    {
+     "answer_tokens": 0,
+     "total_tokens": 16000,
+     "prompt_tokens": 96,
+     "wait_s": null,
+     "done_s": 90.45,
+     "answer_tps": null,
+     "finish": "length",
+     "answer": ""
+    },
+    {
+     "answer_tokens": 654,
+     "total_tokens": 4116,
+     "prompt_tokens": 98,
+     "wait_s": 38.87,
+     "done_s": 40.92,
+     "answer_tps": 319.2,
+     "finish": "stop",
+     "answer": "Een warmtepomp is als een koelkast die achteruit draait. In plaats van warmte uit je huis te halen, haalt hij warmte uit de buitenlucht, de grond of het grondwater en gebruikt die om je huis te verwarmen en warm water te maken.\n\nHet belangrijkste om te begrijpen is dat warmte overal in de natuur zit. Zelfs als het buiten koud is, bevat de lucht of de grond nog steeds warmte. Een warmtepomp pompt die warmte naar binnen. Hij maakt het niet van niets, maar verplaatst warmte van buiten naar binnen.\n\nIn een huis zit een warmtepomp meestal in een kast in de kelder, de berging of op het dak. Buiten zit een deel dat warmte uit de lucht of de grond opneemt. In huis zit een deel dat die warmte doorgeeft aan de verwarming, bijvoorbeeld aan vloerverwarming, radiatoren of warmtapwater.\n\nHet werkt met een koudemiddel, een vloeistof die makkelijk van vloeibaar naar gas verandert. Het koudemiddel wordt eerst gekoeld en verdampert. Daarbij neemt het warmte op uit de buitenlucht of de grond. Vervolgens wordt het gas samengeperst. Door die compressie wordt het warmer. Daarna geeft het de warmte af aan het water in je verwarmingscircuit. Na het afgeven van warmte wordt het koudemiddel weer afgekoeld en het proces begint opnieuw.\n\nVoor jou als huiseigenaar betekent dit dat je minder gas gebruikt voor verwarming. Een warmtepomp gebruikt stroom, maar omdat hij warmte verplaatst in plaats van zelf warmte te maken, levert hij vaak meer warmte op dan de stroom die hij verbruikt. Dat noemen we het rendement. Een goede warmtepomp kan bijvoorbeeld met 1 kilowattuur stroom 3 tot 5 kilowattuur warmte opleveren.\n\nEen warmtepomp werkt het best in een goed geïsoleerd huis. Hoe minder warmte er ontsnapt, hoe minder de pomp hoeft te werken. Vloerverwarming is ideaal, omdat die met een lagere temperatuur werkt. Ook is het slim om de pomp te combineren met zonnepanelen, want dan gebruik je zelf opgewekte stroom.\n\nDe pomp maakt wel wat geluid, maar moderne systemen zijn meestal rustig. Onderhoud is beperkt: filter controleren, vloeistofstand checken en een jaarlijkse keuring. Als de pomp niet goed werkt, is het verstandig een installateur te laten kijken.\n\nKort gezegd: een warmtepomp is geen verwarmingsketel die gas verbrandt. Het is een slim systeem dat warmte uit de omgeving haalt en omzet naar verwarming en warm water. Voor veel huiseigenaren is het een stap richting comfortabeler wonen, lagere energiekosten en een lagere CO2-uitstoot."
+    },
+    {
+     "answer_tokens": 0,
+     "total_tokens": 16000,
+     "prompt_tokens": 96,
+     "wait_s": null,
+     "done_s": 112.23,
+     "answer_tps": null,
+     "finish": "length",
+     "answer": ""
+    },
+    {
+     "answer_tokens": 681,
+     "total_tokens": 6016,
+     "prompt_tokens": 96,
+     "wait_s": 71.86,
+     "done_s": 73.99,
+     "answer_tps": 318.2,
+     "finish": "stop",
+     "answer": "Nieuwe fietsbrug verbindt wijk en centrum\n\nRIVIERSTAD – De gemeente Rivierstad heeft donderdagochtend in aanwezigheid van inwoners, ondernemers en het college van burgemeester en wethouders de nieuwe fietsbrug over de Rivier opengesteld. De 240 meter lange, brede en licht gebogen constructie verbindt de woonwijk Oost met het centrum en de stationstrook. Met de brug wordt de drukke verkeersader aan de westkant van de rivier omzeild, waardoor fietsers korter, veiliger en comfortabeler kunnen reizen.\n\nBurgemeester Anke Visser noemde de opening een “belangrijk moment voor de mobiliteit in onze stad”. “Veel inwoners hebben al jaren om een directe, veilige fietsverbinding gevraagd. Deze brug is niet alleen een infrastructuurproject, maar ook een investering in gezondheid, leefbaarheid en het klimaat. We willen dat meer mensen de fiets pakken voor dagelijkse afstanden.”\n\nDe brug is ontworpen met een brede, gladde fietsstrook van 4,5 meter per rijrichting, een afgezet wandpad en een verlichting die zorgt voor een veilig gevoel overdag en 's nachts. Bij de brug zijn er twee fietsstallingen met in totaal 120 parkeerplekken, een laadpunt voor e-bikes en een klein groenplein met bomen en bankjes. De architectuur combineert hout, staal en glas en sluit aan bij de historische pandenrij aan de westkant.\n\nVolgens het gemeentebestuur is de brug het resultaat van een meerjarig project waarin inwoners, ondernemers en sportverenigingen zijn betrokken. Tijdens het ontwerp werd onder andere gekeken naar de veiligheid voor jongere fietsers, de bereikbaarheid van de basisschool aan de overkant en de doorstroming van het autoverkeer. De kosten bedragen 18,5 miljoen euro, deels gefinancierd door provinciale en landelijke subsidie.\n\nDe opening werd gemarkeerd met een open dag. Fietsers konden de brug proefrijden, er waren workshops voor kinderen en een optreden van een lokale band. Ondernemers in het centrum verwachten meer bezoekers, omdat de brug de overkant makkelijker bereikbaar maakt. “Het is een plus voor onze winkels en horeca”, zei eigenaar Mark van der Meer. “Mensen fietsen makkelijker naar ons toe, en dat merk je al direct.”\n\nDe gemeente roept inwoners op om de brug te gebruiken voor korte afstanden, zoals naar school, werk of het station. Er zijn tijdelijk extra verkeersregels en borden geplaatst om de eerste weken veilig te begeleiden. De brug is 24 uur per dag geopend en wordt dagelijks gecontroleerd.\n\nMet de nieuwe fietsbrug zet Rivierstad een volgende stap in de aanleg van een doorlopend netwerk van groene routes. De gemeente wil binnen vijf jaar nog drie extra fietsverbindingen realiseren, onder andere over de oude spoorlijn en langs de kade."
+    },
+    {
+     "answer_tokens": 0,
+     "total_tokens": 16000,
+     "prompt_tokens": 96,
+     "wait_s": null,
+     "done_s": 143.27,
+     "answer_tps": null,
+     "finish": "length",
+     "answer": ""
+    }
+   ],
+   "answer_tps_total": 18.4,
+   "all_tps_total": 578.2
+  },
+  "u16": {
+   "wall_s": 264.5,
+   "failed": 0,
+   "runs": [
+    {
+     "answer_tokens": 646,
+     "total_tokens": 10267,
+     "prompt_tokens": 98,
+     "wait_s": 44.53,
+     "done_s": 48.71,
+     "answer_tps": 154.4,
+     "finish": "stop",
+     "answer": "Een warmtepomp is als een koelkast die achteruit draait. In plaats van warmte uit je huis te halen, pakt hij warmte uit de omgeving: de grond, de lucht. Die warmte is er altijd, maar in de winter is hij minder sterk. De pomp verplaatst die warmte naar binnen en zet hem om in warm water voor verwarming en tapwater.\n\nHet begint met een warmtewisselaar. Een vloeistof met een laag kookpunt stroomt daar doorheen. De warmte uit de bodem of de lucht is net iets warmer dan het koelmiddel, dus het koelmiddel wordt warm en verdampt. In de volgende stap, de compressor, wordt dat gas samengeperst. Door het samendrukken wordt het gas nog warmer, net zoals de achterkant van een fietspomp warm wordt als je pump.\n\nHet warme gas gaat daarna door een andere warmtewisselaar, die in je huis zit. Daar geeft het zijn warmte af aan het water dat door je vloerverwarming of radiatoren stroomt. Omdat het gas warmte afgeeft, koelt het af en wordt het weer vloeistof. Vervolgens gaat het door een uitlaatklep. Die klep laat de druk zakken, waardoor de vloeistof weer koeler wordt. Nu kan het opnieuw warmte uit de omgeving ophalen. De cirkel begint opnieuw.\n\nVoor jou als huiseigenaar betekent dit: je verbrandt geen gas of olie, maar verplaatst warmte. De pomp zelf gebruikt wel stroom, vooral voor de compressor. Omdat hij meerdere eenheden warmte uit de buitenlucht of grond kan halen per eenheid stroom, is hij vaak zuiniger dan een elektrische boiler of cv-ketel. In de winter is de buitenlucht koud, maar een lucht/waterwarmtepomp kan warmte uit de lucht halen. Een grond/waterwarmtepomp pakt warmte uit de grond, waar de temperatuur stabiel is.\n\nHet belangrijkste verschil met een cv-ketel is dat een warmtepomp niet zelf warmte maakt door te verbranden, maar warmte van buiten naar binnen verplaatst. Daarom werkt hij het beste in een goed geïsoleerd huis met een lage aanvoertemperatuur, bijvoorbeeld vloerverwarming. Als je radiatoren hebt, kan een warmtepomp ook werken, maar dan moet hij vaak op een hogere temperatuur draaien, wat minder efficiënt is.\n\nKort gezegd: een warmtepomp haalt warmte uit de grond, lucht of het water, versterkt die met een beetje stroom, en geeft hem af aan je verwarming en warm water. Het is geen magische warmtebron, maar een slimme manier om bestaande warmte te benutten. Als goed geïnstalleerd en geïsoleerd, kan hij comfortabel verwarmen en daardoor ook je energieverbruik en uitstoot verlagen."
+    },
+    {
+     "answer_tokens": 0,
+     "total_tokens": 16000,
+     "prompt_tokens": 96,
+     "wait_s": null,
+     "done_s": 94.65,
+     "answer_tps": null,
+     "finish": "length",
+     "answer": ""
+    },
+    {
+     "answer_tokens": 703,
+     "total_tokens": 4474,
+     "prompt_tokens": 96,
+     "wait_s": 22.87,
+     "done_s": 27.78,
+     "answer_tps": 143.0,
+     "finish": "stop",
+     "answer": "**Nieuwe fietsbrug in Rivierstad geopend: veilige verbinding tussen Noord en Zuid**\n\nNa maanden van voorbereiding heeft gemeente Rivierstad vandaag de nieuwe fietsbrug over de Kanaalrivier geopend. De brug verbindt de wijken Noord en Zuid en is speciaal ontworpen voor fietsers en voetgangers. Burgemeester Anna Vermeer noemde de opening “een belangrijke stap voor veilig en duurzaam vervoer”. Ze benadrukte dat de gemeente meer inwoners wil laten kiezen voor de fiets.\n\nDe opening werd bijgewoond door inwoners, wethouders, vertegenwoordigers van het Fietsplatform Rivierstad en de aannemer. Vooraf was er een korte rondleiding over de brug, gevolgd door een symbolisch doorknippen van het lint. Veel inwoners maakten al meteen gebruik van de nieuwe verbinding.\n\nDe fietsbrug is 240 meter lang en 6 meter breed. Hij beschikt over twee losse rijstroken, een centrale afscheiding, heldere verlichting en een aantal rustpunten met bankjes en beplanting. De brug is volledig afgeschermd voor motorverkeer, waardoor fietsers en voetgangers zich veiliger moeten voelen. Ook zijn er duidelijke verkeersborden en een goede aansluiting op het bestaande fietsnetwerk.\n\nDe bouw van de brug duurde veertien maanden en kostte in totaal 18 miljoen euro. Het project werd gefinancierd met geld uit de gemeentebegroting en een subsidie van de provincie. Wethouder Jan de Vries, verantwoordelijk voor mobiliteit, zei dat de investering “terugbetaalt zal worden door minder file, minder ongelukken en een schonere lucht”.\n\nVolgens de gemeente worden er na de opening gemiddeld 4.500 fietsers per dag verwacht. In de wijken Noord en Zuid wonen samen ruim 30.000 inwoners. Vóór de brug moesten zij vaak een omweg van meer dan drie kilometer maken of gebruikmaken van een drukke autoweg.\n\nInwoner Marianne Jansen, die dagelijks naar het werk fietst, was enthousiast. “Eindelijk heb ik een veilige en directe route. Ik hoop dat er nu minder auto’s op de Kanaalweg rijden.” Projectleider Tom Bakker benadrukte dat de brug ook is ontworpen voor de toekomst. “We hebben ruimte gelaten voor extra verlichting en een eventuele uitbreiding als het aantal fietsers blijft groeien.”\n\nDe gemeente wil na zes maanden evalueren hoe de brug in gebruik is. Daarbij kijkt ze naar het aantal fietsers, de veiligheid en de bereikbaarheid. Als dat nodig is, worden er aanpassingen gedaan, zoals extra borden of een betere verlichting. Daarnaast gaat de gemeente de komende maanden extra fietsstallingen plaatsen bij de oeverkanten, zodat inwoners hun fiets veilig kunnen parkeren.\n\nMet de opening van de fietsbrug zet Rivierstad een duidelijke stap voor een veiliger en duurzamere fietsstad. De gemeente hoopt dat de nieuwe verbinding bijdraagt aan een gezonder, veiliger en duurzamere stad."
+    },
+    {
+     "answer_tokens": 0,
+     "total_tokens": 16000,
+     "prompt_tokens": 96,
+     "wait_s": null,
+     "done_s": 89.3,
+     "answer_tps": null,
+     "finish": "length",
+     "answer": ""
+    },
+    {
+     "answer_tokens": 620,
+     "total_tokens": 5507,
+     "prompt_tokens": 98,
+     "wait_s": 52.08,
+     "done_s": 54.18,
+     "answer_tps": 295.2,
+     "finish": "stop",
+     "answer": "Een warmtepomp is een slimme manier om je huis te verwarmen, zonder dat er brandstof wordt verbrand. In plaats van gas of olie te verbranden, haalt de warmtepomp warmte uit de omgeving: uit de lucht, het grondwater of de grond. Die warmte wordt vervolgens naar je verwarmingssysteem of tapwater geleid.\n\nStel je voor dat je buiten in de kou staat. Je handen zijn koud, maar je voelt toch dat er nog warmte in de lucht zit. Een lucht/water-warmtepomp werkt als een soort omgekeerde koelkast. Het zuigt koude lucht op, trekt daaruit wat warmte en verhoogt die warmte met behulp van een compressor. Het is alsof je een klein beetje warmte uit de buitenlucht pakt en het vermenigvuldigt, zodat het warm genoeg wordt voor radiatoren of vloerverwarming.\n\nBij een grond/water-warmtepomp wordt de warmte uit de grond gehaald. De grond onder je huis is op diepte altijd relatief warm, ook in de winter. Daarvoor legt men vaak leidingen in de grond of in een put. Het water of een vloeistof in die leidingen neemt warmte op en geeft die door aan de warmtepomp. De warmtepomp verhoogt daarna de temperatuur en stuurt het naar je verwarming.\n\nHet mooie is dat de warmtepomp zelf niet veel energie verbruikt om warmte te maken. Ze gebruikt vooral stroom om het systeem te laten draaien, maar de grootste bron van warmte komt uit de omgeving. Daarom kun je met een klein beetje stroom veel meer warmte in je huis krijgen. In de praktijk betekent dat lagere energiekosten en een lagere CO2-uitstoot, vooral als de stroom groen is.\n\nIn de winter wordt de warmtepomp iets harder gewerkt, vooral als het buiten koud is. Moderne systemen blijven dan vaak goed presteren, maar het verbruik kan iets stijgen. Daarom is het verstandig om te kijken naar je isolatie, je verwarmingssysteem en eventueel een buffer of zonne-energie. Zo blijft de pomp het hele jaar door zuinig draaien.\n\nVoor een huiseigenaar is het belangrijk om te weten dat een warmtepomp het best werkt bij een goed geïsoleerd huis en bij lagere verwarmingstemperaturen, zoals vloerverwarming of radiatoren met een groter oppervlak. Hoe minder warmte je huis verliest, hoe efficiënter de pomp.\n\nKort gezegd: een warmtepomp maakt geen warmte uit niets, maar verplaatst warmte van buiten naar binnen en verhoogt die. Het is een zuinige, schone manier om te verwarmen, mits het huis en het systeem goed zijn afgestemd."
+    },
+    {
+     "answer_tokens": 0,
+     "total_tokens": 16000,
+     "prompt_tokens": 96,
+     "wait_s": null,
+     "done_s": 148.3,
+     "answer_tps": null,
+     "finish": "length",
+     "answer": ""
+    },
+    {
+     "answer_tokens": 682,
+     "total_tokens": 3549,
+     "prompt_tokens": 96,
+     "wait_s": 108.87,
+     "done_s": 111.08,
+     "answer_tps": 308.6,
+     "finish": "stop",
+     "answer": "**Gemeente opent nieuwe fietsbrug over de rivier**\n\nDe gemeente Rivierenstad heeft donderdagochtend in aanwezigheid van inwoners, ondernemers en provinciebestuurders de nieuwe fietsbrug over de rivier officieel geopend. De 120 meter lange constructie verbindt de wijken Zuidoost en Noord en moet de dagelijkse fietsstroom van duizenden bewoners veiliger en comfortabeler maken.\n\nWethouder Mobiliteit Annelies van Dijk noemde de opening een “belangrijk moment voor de mobiliteitsplannen van de gemeente”. “We wilden een brug die niet alleen functioneel is, maar ook uitnodigt om te fietsen. Met een brede, gelijkvloerse overgang en goede verlichting maken we het aantrekkelijker om de auto thuis te laten.”\n\nDe brug is speciaal ontworpen voor fietsers, maar biedt ook ruimte voor wandelaars en rolstoelgebruikers. Er zijn twee brede fietspaden met een centrale scheidingsband, zodat tegenstroomverkeer elkaar niet in de weg zit. Aan beide zijden zijn bankjes geplaatst, en de verlichting is dimbaar in de avonduren. De gemeente heeft bewust gekozen voor een helder, licht ontwerp dat past bij de historische omgeving.\n\nVolgens de gemeente was de locatie al jaren omstreden. Fietsers moesten voorheen een omweg van meer dan twee kilometer maken of gebruikmaken van een smal fietspad langs de drukke autoweg. Inwoners vroegen al sinds 2019 via een petitie en lokale omroepen om een veilige verbinding. De gemeente startte in 2021 met de ontwerpfase en legde vorig jaar de eerste funderingspalen.\n\nDe kosten van het project bedragen 18,5 miljoen euro. Daarvan wordt 60 procent gefinancierd door de provincie en het Rijk, en 40 procent door de gemeente. De gemeente benadrukt dat de investering ook bijdraagt aan de klimaatdoelen: minder autoverkeer, minder uitstoot en een leefbare stad. Ook zijn er parkeervoorzieningen voor fietsen en een reparatiepost gepland, zodat fietsers hun fiets snel kunnen instellen.\n\nNa de opening was de brug direct druk bezocht. Veel fietsers maakten gebruik van de nieuwe verbinding, en er waren initiatieven van lokale ondernemers die fietsers met informatie en een gratis koffie begroetten. De gemeente verwacht dat de brug de druk op de nabijgelegen autobrug verlaagt en de bereikbaarheid van de noordelijke wijken verbetert.\n\nIn de komende weken worden nog de borden en verkeersregels definitief aangebracht. De gemeente roept fietsers op om de brug zorgvuldig te gebruiken en meldt dat er tijdelijk nog werkzaamheden zijn aan de aansluitende fietspaden.\n\n“De brug is er voor iedereen,” zei wethouder van Dijk. “We hopen dat hij niet alleen een snelere verbinding is, maar ook een pleisterplek waar mensen elkaar ontmoeten.”"
+    },
+    {
+     "answer_tokens": 0,
+     "total_tokens": 16000,
+     "prompt_tokens": 96,
+     "wait_s": null,
+     "done_s": 146.77,
+     "answer_tps": null,
+     "finish": "length",
+     "answer": ""
+    },
+    {
+     "answer_tokens": 654,
+     "total_tokens": 4687,
+     "prompt_tokens": 98,
+     "wait_s": 119.16,
+     "done_s": 121.3,
+     "answer_tps": 305.2,
+     "finish": "stop",
+     "answer": "Een warmtepomp is als een koelkast die omgekeerd werkt. In plaats van warmte uit je koelkast te halen en naar buiten te blazen, haalt ze warmte uit de omgeving – de lucht, de grond of het grondwater – en pompt ze die naar binnen in je huis. Die warmte is er altijd, ook als het buiten koud is, want zelfs in de winter bevat de lucht of de grond nog warmte.\n\nDe warmtepomp gebruikt een koudemiddel, een vloeistof die bij een lage temperatuur verdampt. In de buitenunit of in de bodem absorbeert dit koudemiddel de beschikbare warmte. Hierdoor verdampt het. Vervolgens pompt een compressor dit gas onder hoge druk. Door die druk stijgt de temperatuur, net zoals een fietspomp warm wordt als je er hard in pompt. Het hete gas komt nu in een warmtewisselaar. Daar geeft het zijn warmte af aan het water of de lucht die door je verwarming of warmtesysteem loopt. Na het afgeven van warmte wordt het koudemiddel weer vloeistof en begint het proces opnieuw.\n\nVoor jou als huiseigenaar betekent dit dat je niet eerst gas of olie hoeft te verbranden om warmte te maken. Je gebruikt vooral elektriciteit, maar die elektriciteit wordt vooral gebruikt om warmte te verplaatsen, niet om warmte te produceren. Daarom levert een warmtepomp vaak drie tot vier keer meer warmte dan de elektriciteit die ze verbruikt. Dat noemen we het rendement of de COP.\n\nEr zijn verschillende types. Een lucht/water-warmtepomp haalt warmte uit de buitenlucht en verwarmt water voor radiatoren of vloerverwarming. Een bron/water-warmtepomp haalt warmte uit de grond, wat stabiel is, maar wel boren of grondcollectoren vereist. Een lucht/lucht-systeem werkt meer als een warmtepomp-klimatisatie en verwarmt of koelt lucht direct.\n\nBelangrijk is dat je huis goed geïsoleerd is en dat de verwarming niet op te hoge temperaturen hoeft te draaien. Vloerverwarming of lage-temperatuur radiatoren werken het best. Zo blijft de pomp efficiënt en draait ze rustig. Als je warmtepomp goed is afgestemd en afgeregeld, voel je een aangename, gelijkmatige warmte en kun je je energieverbruik en CO₂-uitstoot verlagen, zeker als je groene stroom gebruikt.\n\nOnderhoud is beperkt: de buitenunit kan zich in de winter bedekken met ijs, maar een goede pomp ontdooit dit zelf. Controleer of de unit niet verstopt raakt met bladeren en laat de installatie jaarlijks door een monteur nakijken. Zo blijft de pomp stil, betrouwbaar en zuinig. Met een goede installatie heb je jarenlang comfort en lagere energiekosten."
+    },
+    {
+     "answer_tokens": 0,
+     "total_tokens": 16000,
+     "prompt_tokens": 96,
+     "wait_s": null,
+     "done_s": 198.94,
+     "answer_tps": null,
+     "finish": "length",
+     "answer": ""
+    },
+    {
+     "answer_tokens": 705,
+     "total_tokens": 6743,
+     "prompt_tokens": 96,
+     "wait_s": 153.86,
+     "done_s": 157.15,
+     "answer_tps": 213.7,
+     "finish": "stop",
+     "answer": "**NAAMLOZE GEMEENTE OPENT NIEUWE FIETSBRUG OVER KANAAL**\n\nDe gemeente Rivierdal heeft woensdag officieel de nieuwe fietsbrug over het Oude Kanaal geopend. De brug verbindt de wijken Zuidoost en Noordwest en moet de bereikbaarheid voor fietsers, voetgangers en inwoners aanzienlijk verbeteren. Burgemeester Annelies Bakker knipte het lint door.\n\nDe fietsbrug is 180 meter lang en 4,5 meter breed. Hij is volledig toegankelijk, verlicht en heeft een afgebakende fietsbaan en een breed wandelpad. De gemeente heeft 12,4 miljoen euro uitgegeven. Een deel van het geld komt uit een landelijk fonds voor duurzame mobiliteit.\n\nVolgens wethouder Mark van der Meer is de brug een belangrijk onderdeel van het fietsplan 2030. “Fietsen is de snelste en gezondste manier om kortere afstanden af te leggen,” zei hij. “Met deze brug ontstaat een veilige verbinding die de druk op de auto’s vermindert en de leefbaarheid in de wijken vergroot.”\n\nDe opening werd gevierd met een open dag. Fietsers konden de brug gratis afleggen, er was een kinderfietsworkshop en lokale horeca ondernemers stonden met standjes langs de oever. Veel inwoners kwamen al in de ochtend vroeg. “Eindelijk een directe route zonder gevaarlijke oversteek over de drukke N210,” zei inwoner Jeroen van den Berg, 34. “Ik ga nu vaker naar mijn werk fietsen.”\n\nDe brug moet ook bijdragen aan de verkeersveiligheid. Eerder was het aantal fietsongevallen in het gebied gestegen. De gemeente heeft daarom extra verkeerslichten, reflectoren en een lagere maximumsnelheid voor auto’s aan het oever aangebracht. Fietsers krijgen voorrang op de in- en uitritten.\n\nOm de brug te onderhouden heeft de gemeente een contract gesloten met een lokale aannemer. Er wordt jaarlijks gekeken naar slijtage, verlichting en de toegankelijkheid. De gemeente verwacht dat de brug binnen vijf jaar 15.000 fietsers per dag zal bedienen.\n\nDe opening markeert het einde van twee jaar aan bouw. Inwoners hadden tijdens de bouw te maken met overlast, maar de gemeente benadrukt dat de brug een blijvend cadeau is voor de regio. “We hebben gekozen voor een veilige, duurzame en mooie verbinding,” zei projectleider Sanne de Vries. “Nu is het aan de inwoners om de brug te gebruiken.”\n\nDe gemeente roept inwoners op om veilig te fietsen en de brug niet te gebruiken voor motorvoertuigen of zware ladingen. Aan de brug zijn fietsstallingen en een oplaadpunt voor e-bikes geplaatst.\n\nMet de nieuwe fietsbrug zet Rivierdal een sterk signaal voor meer fietsvriendelijke infrastructuur. De gemeente hoopt dat de brug bijdraagt aan minder files, minder uitstoot en een gezondere leefomgeving."
+    },
+    {
+     "answer_tokens": 3442,
+     "total_tokens": 15266,
+     "prompt_tokens": 96,
+     "wait_s": 216.36,
+     "done_s": 229.4,
+     "answer_tps": 263.9,
+     "finish": "stop",
+     "answer": "Below is a complete, self-contained Python file containing:\n\n- A generic `LRUCacheTTL` class with type hints and docstrings.\n- Per-entry TTL support.\n- LRU eviction.\n- Lazy expiration.\n- Injectable clock for deterministic testing.\n- Pytest unit tests.\n\nSave it as `test_lru_cache_ttl.py` and run:\n\n```bash\npytest -q\n```\n\n```python\n\"\"\"LRU cache with TTL support and pytest unit tests.\"\"\"\n\nfrom collections import OrderedDict\nfrom time import monotonic\nfrom typing import Callable, Generic, Optional, Tuple, TypeVar\n\nimport pytest\n\nK = TypeVar(\"K\")\nV = TypeVar(\"V\")\n\n\nclass LRUCacheTTL(Generic[K, V]):\n    \"\"\"A least-recently-used cache with per-entry time-to-live.\n\n    This cache is not thread-safe.\n\n    Each entry may have an optional TTL in seconds. Expired entries are\n    removed lazily when accessed, and proactively when space is needed for\n    a new key.\n\n    A TTL of ``None`` means the entry never expires. A TTL of ``0.0`` means\n    the entry expires immediately.\n    \"\"\"\n\n    def __init__(\n        self,\n        capacity: int,\n        *,\n        clock: Callable[[], float] = monotonic,\n    ) -> None:\n        \"\"\"Initialize the cache.\n\n        Args:\n            capacity: Maximum number of entries the cache can hold. Must be positive.\n            clock: Monotonic clock returning seconds. Injectable for deterministic tests.\n\n        Raises:\n            ValueError: If ``capacity`` is not positive.\n        \"\"\"\n        if capacity <= 0:\n            raise ValueError(\"capacity must be a positive integer\")\n\n        self._capacity = capacity\n        self._clock = clock\n        self._cache: OrderedDict[K, Tuple[Optional[float], V]] = OrderedDict()\n\n        self._hits = 0\n        self._misses = 0\n        self._evictions = 0\n        self._expirations = 0\n\n    @property\n    def capacity(self) -> int:\n        \"\"\"Return the maximum number of entries the cache can hold.\"\"\"\n        return self._capacity\n\n    @property\n    def hits(self) -> int:\n        \"\"\"Return the number of successful ``get`` calls.\"\"\"\n        return self._hits\n\n    @property\n    def misses(self) -> int:\n        \"\"\"Return the number of unsuccessful ``get`` calls.\"\"\"\n        return self._misses\n\n    @property\n    def evictions(self) -> int:\n        \"\"\"Return the number of live entries removed to make room.\"\"\"\n        return self._evictions\n\n    @property\n    def expirations(self) -> int:\n        \"\"\"Return the number of entries removed because their TTL elapsed.\"\"\"\n        return self._expirations\n\n    def _now(self) -> float:\n        \"\"\"Return the current time from the injected clock.\"\"\"\n        return self._clock()\n\n    def _purge_expired(self, now: float) -> int:\n        \"\"\"Remove all expired entries.\n\n        Args:\n            now: Current time in seconds.\n\n        Returns:\n            Number of expired entries removed.\n        \"\"\"\n        expired_keys = [\n            key\n            for key, (expiry, _) in self._cache.items()\n            if expiry is not None and now >= expiry\n        ]\n\n        for key in expired_keys:\n            del self._cache[key]\n\n        if expired_keys:\n            self._expirations += len(expired_keys)\n\n        return len(expired_keys)\n\n    def set(self, key: K, value: V, ttl: Optional[float] = None) -> None:\n        \"\"\"Insert or update a cache entry.\n\n        If the key already exists, its value, TTL, and LRU position are updated.\n\n        Args:\n            key: Cache key.\n            value: Value to store.\n            ttl: Optional TTL in seconds. ``None`` means no expiration.\n\n        Raises:\n            ValueError: If ``ttl`` is negative.\n        \"\"\"\n        if ttl is not None and ttl < 0:\n            raise ValueError(\"ttl must be non-negative\")\n\n        now = self._now()\n        expiry = None if ttl is None else now + ttl\n\n        if key in self._cache:\n            self._cache[key] = (expiry, value)\n            self._cache.move_to_end(key)\n        else:\n            if len(self._cache) >= self._capacity:\n                self._purge_expired(now)\n\n                if len(self._cache) >= self._capacity:\n                    self._cache.popitem(last=False)\n                    self._evictions += 1\n\n            self._cache[key] = (expiry, value)\n\n    def get(self, key: K, default: Optional[V] = None) -> Optional[V]:\n        \"\"\"Return the value for ``key`` if present and not expired.\n\n        A successful lookup marks the entry as most recently used.\n\n        Args:\n            key: Cache key.\n            default: Value to return if the key is missing or expired.\n\n        Returns:\n            The cached value, or ``default`` if the key is missing or expired.\n        \"\"\"\n        entry = self._cache.get(key)\n\n        if entry is None:\n            self._misses += 1\n            return default\n\n        expiry, value = entry\n\n        if expiry is not None and self._now() >= expiry:\n            del self._cache[key]\n            self._expirations += 1\n            self._misses += 1\n            return default\n\n        self._cache.move_to_end(key)\n        self._hits += 1\n        return value\n\n    def delete(self, key: K) -> bool:\n        \"\"\"Delete a key from the cache.\n\n        Args:\n            key: Cache key.\n\n        Returns:\n            ``True`` if the key was present, otherwise ``False``.\n        \"\"\"\n        entry = self._cache.pop(key, None)\n\n        if entry is None:\n            return False\n\n        expiry, _ = entry\n\n        if expiry is not None and self._now() >= expiry:\n            self._expirations += 1\n\n        return True\n\n    def clear(self) -> None:\n        \"\"\"Remove all entries from the cache.\"\"\"\n        self._cache.clear()\n\n    def __len__(self) -> int:\n        \"\"\"Return the number of stored entries.\n\n        Note:\n            This may include expired entries that have not yet been purged.\n        \"\"\"\n        return len(self._cache)\n\n    def __contains__(self, key: K) -> bool:\n        \"\"\"Return ``True`` if ``key`` exists and is not expired.\n\n        If the key is expired, it is removed from the cache.\n        \"\"\"\n        entry = self._cache.get(key)\n\n        if entry is None:\n            return False\n\n        expiry, _ = entry\n\n        if expiry is not None and self._now() >= expiry:\n            del self._cache[key]\n            self._expirations += 1\n            return False\n\n        return True\n\n    def __getitem__(self, key: K) -> V:\n        \"\"\"Return the value for ``key`` or raise ``KeyError``.\"\"\"\n        if key not in self:\n            raise KeyError(key)\n\n        return self._cache[key][1]\n\n    def __setitem__(self, key: K, value: V) -> None:\n        \"\"\"Insert or update a value without setting a TTL.\"\"\"\n        self.set(key, value)\n\n\nclass FakeClock:\n    \"\"\"A controllable monotonic clock for deterministic tests.\"\"\"\n\n    def __init__(self, now: float = 0.0) -> None:\n        \"\"\"Initialize the fake clock.\n\n        Args:\n            now: Initial clock value in seconds.\n        \"\"\"\n        self.now = now\n\n    def __call__(self) -> float:\n        \"\"\"Return the current fake clock value.\"\"\"\n        return self.now\n\n    def advance(self, seconds: float) -> None:\n        \"\"\"Advance the fake clock.\n\n        Args:\n            seconds: Non-negative number of seconds to advance.\n\n        Raises:\n            ValueError: If ``seconds`` is negative.\n        \"\"\"\n        if seconds < 0:\n            raise ValueError(\"seconds must be non-negative\")\n\n        self.now += seconds\n\n\ndef test_invalid_capacity_raises() -> None:\n    \"\"\"Capacity must be a positive integer.\"\"\"\n    with pytest.raises(ValueError):\n        LRUCacheTTL[str, int](0)\n\n    with pytest.raises(ValueError):\n        LRUCacheTTL[str, int](-1)\n\n\ndef test_set_and_get_basic() -> None:\n    \"\"\"Basic set/get behavior works.\"\"\"\n    cache = LRUCacheTTL[str, int](capacity=3)\n\n    cache.set(\"a\", 1)\n\n    assert cache.get(\"a\") == 1\n    assert cache.get(\"missing\", 0) == 0\n    assert len(cache) == 1\n\n\ndef test_lru_eviction_respects_recency() -> None:\n    \"\"\"Accessing a key updates its LRU position.\"\"\"\n    cache = LRUCacheTTL[str, int](capacity=2)\n\n    cache.set(\"a\", 1)\n    cache.set(\"b\", 2)\n\n    # Make \"a\" most recently used.\n    assert cache.get(\"a\") == 1\n\n    # Adding \"c\" should evict \"b\", not \"a\".\n    cache.set(\"c\", 3)\n\n    assert \"a\" in cache\n    assert \"c\" in cache\n    assert \"b\" not in cache\n    assert cache.evictions == 1\n\n\ndef test_set_existing_key_updates_lru_position() -> None:\n    \"\"\"Updating an existing key makes it most recently used.\"\"\"\n    cache = LRUCacheTTL[str, int](capacity=2)\n\n    cache.set(\"a\", 1)\n    cache.set(\"b\", 2)\n\n    # Update \"a\", making it most recently used.\n    cache.set(\"a\", 10)\n\n    # Adding \"c\" should evict \"b\".\n    cache.set(\"c\", 3)\n\n    assert \"a\" in cache\n    assert \"c\" in cache\n    assert \"b\" not in cache\n\n\ndef test_ttl_expires_entry() -> None:\n    \"\"\"Entries expire after their TTL elapses.\"\"\"\n    clock = FakeClock()\n    cache = LRUCacheTTL[str, int](capacity=10, clock=clock)\n\n    cache.set(\"a\", 1, ttl=1.0)\n\n    assert cache.get(\"a\") == 1\n\n    clock.advance(1.0)\n\n    assert cache.get(\"a\") is None\n    assert len(cache) == 0\n    assert cache.expirations == 1\n    assert cache.misses == 1\n\n\ndef test_ttl_none_never_expires() -> None:\n    \"\"\"Entries with no TTL never expire.\"\"\"\n    clock = FakeClock()\n    cache = LRUCacheTTL[str, int](capacity=10, clock=clock)\n\n    cache.set(\"a\", 1)\n\n    clock.advance(10_000.0)\n\n    assert cache.get(\"a\") == 1\n\n\ndef test_ttl_zero_expires_immediately() -> None:\n    \"\"\"A TTL of zero expires immediately.\"\"\"\n    clock = FakeClock()\n    cache = LRUCacheTTL[str, int](capacity=10, clock=clock)\n\n    cache.set(\"a\", 1, ttl=0.0)\n\n    assert cache.get(\"a\") is None\n    assert len(cache) == 0\n\n\ndef test_negative_ttl_raises() -> None:\n    \"\"\"Negative TTL values are invalid.\"\"\"\n    cache = LRUCacheTTL[str, int](capacity=10)\n\n    with pytest.raises(ValueError):\n        cache.set(\"a\", 1, ttl=-1.0)\n\n\ndef test_update_existing_key_refreshes_ttl() -> None:\n    \"\"\"Updating an existing key replaces its TTL.\"\"\"\n    clock = FakeClock()\n    cache = LRUCacheTTL[str, int](capacity=10, clock=clock)\n\n    cache.set(\"a\", 1, ttl=1.0)\n    cache.set(\"a\", 2, ttl=10.0)\n\n    clock.advance(5.0)\n\n    assert cache.get(\"a\") == 2\n\n\ndef test_expired_entries_are_purged_before_eviction() -> None:\n    \"\"\"Expired entries are removed before evicting live LRU entries.\"\"\"\n    clock = FakeClock()\n    cache = LRUCacheTTL[str, int](capacity=2, clock=clock)\n\n    cache.set(\"a\", 1, ttl=1.0)\n    cache.set(\"b\", 2, ttl=1.0)\n\n    clock.advance(1.0)\n\n    # Both existing entries are expired, so no live entry should be evicted.\n    cache.set(\"c\", 3)\n\n    assert len(cache) == 1\n    assert \"c\" in cache\n    assert \"a\" not in cache\n    assert \"b\" not in cache\n    assert cache.evictions == 0\n    assert cache.expirations == 2\n\n\ndef test_delete_existing_and_missing() -> None:\n    \"\"\"Delete returns True for existing keys and False for missing keys.\"\"\"\n    cache = LRUCacheTTL[str, int](capacity=2)\n\n    cache.set(\"a\", 1)\n\n    assert cache.delete(\"a\") is True\n    assert cache.delete(\"a\") is False\n    assert len(cache) == 0\n\n\ndef test_clear_removes_all_entries() -> None:\n    \"\"\"Clear removes all entries.\"\"\"\n    cache = LRUCacheTTL[str, int](capacity=3)\n\n    cache.set(\"a\", 1)\n    cache.set(\"b\", 2)\n\n    cache.clear()\n\n    assert len(cache) == 0\n    assert \"a\" not in cache\n    assert \"b\" not in cache\n\n\ndef test_contains_removes_expired_entry() -> None:\n    \"\"\"Membership checks remove expired entries.\"\"\"\n    clock = FakeClock()\n    cache = LRUCacheTTL[str, int](capacity=10, clock=clock)\n\n    cache.set(\"a\", 1, ttl=1.0)\n\n    assert \"a\" in cache\n\n    clock.advance(1.0)\n\n    assert \"a\" not in cache\n    assert len(cache) == 0\n    assert cache.expirations == 1\n\n\ndef test_getitem_and_setitem() -> None:\n    \"\"\"Mapping-style access works.\"\"\"\n    cache = LRUCacheTTL[str, int](capacity=2)\n\n    cache[\"a\"] = 1\n    assert cache[\"a\"] == 1\n\n    with pytest.raises(KeyError):\n        _ = cache[\"missing\"]\n\n\ndef test_stats_hits_and_misses() -> None:\n    \"\"\"Hit and miss counters are updated correctly.\"\"\"\n    cache = LRUCacheTTL[str, int](capacity=2)\n\n    cache.set(\"a\", 1)\n\n    cache.get(\"a\")\n    cache.get(\"a\")\n    cache.get(\"missing\")\n\n    assert cache.hits == 2\n    assert cache.misses == 1\n\n\ndef test_delete_expired_counts_expiration() -> None:\n    \"\"\"Deleting an expired entry counts as an expiration.\"\"\"\n    clock = FakeClock()\n    cache = LRUCacheTTL[str, int](capacity=10, clock=clock)\n\n    cache.set(\"a\", 1, ttl=1.0)\n\n    clock.advance(1.0)\n\n    assert cache.delete(\"a\") is True\n    assert cache.expirations == 1\n```"
+    },
+    {
+     "answer_tokens": 664,
+     "total_tokens": 7250,
+     "prompt_tokens": 98,
+     "wait_s": 179.94,
+     "done_s": 182.43,
+     "answer_tps": 265.8,
+     "finish": "stop",
+     "answer": "Een warmtepomp is als een koelkast die achteruit draait. In plaats van warmte uit je koelkast te halen en buiten af te blazen, haalt de warmtepomp warmte uit de buitenlucht, de grond of het grondwater en brengt die naar binnen. Je huis wordt zo verwarmd, en in veel systemen ook het tapwater verwarmd.\n\nHet belangrijkste om te snappen is: warmte zit overal, ook in koude dagen. Zelfs als het buiten 0 graden is, bevat de lucht nog warmte. Een warmtepomp pakt die warmte op en verplaatst hem naar een hogere temperatuur, net zoals een koelkast warmte van binnen naar buiten verplaatst. Het apparaat gebruikt daartoe een kleine hoeveelheid koelmiddel dat verdampt, geperst wordt en weer afkoelt. Dat klinkt technisch, maar je hoeft het niet te onthouden. Het resultaat is dat je met een stukje elektriciteit veel warmte kunt verplaatsen.\n\nDaarom is een warmtepomp vaak zuiniger dan een elektrische kachel of een boiler. Een kachel zet elektriciteit direct om in warmte: 1 kWh elektriciteit geeft ongeveer 1 kWh warmte. Een warmtepomp kan met 1 kWh elektriciteit vaak 3 tot 5 kWh warmte leveren, omdat hij vooral warmte uit de omgeving overneemt. Het verschil is dat de warmtepomp niet zelf warmte produceert, maar warmte verplaatst.\n\nIn de praktijk werkt het zo: een buitenunit of een systeem onder de grond haalt warmte uit de omgeving. Die warmte komt binnen in een binnenunit. Die verwarmt het water in je verwarmingssysteem of levert warm water. Als je vloerverwarming of radiatoren hebt, gaat het warme water door het huis. Op koude dagen werkt de warmtepomp harder, maar blijft hij doorgaans energiezuiniger dan een cv-ketel, vooral als je huis goed geïsoleerd is.\n\nVoor een huiseigenaar is het nuttig om te weten dat een warmtepomp het beste werkt bij lagere verwarmingstemperaturen. Vloerverwarming of grotere radiatoren zijn daarom vaak ideaal. Ook isolatie helpt: hoe minder warmte je huis verliest, hoe minder de warmtepomp hoeft te presteren. Een warmtepomp is dus geen toverapparaat, maar een slimme manier om gratis warmte uit de omgeving te gebruiken.\n\nKort gezegd: een warmtepomp haalt warmte uit buiten, verplaatst die naar binnen en gebruikt elektriciteit om het proces te laten draaien. Het is geen verwarming die brandstof verbrandt, maar een systeem dat warmte overneemt en verplaatst. Dat maakt het een duurzame keuze. Voor je huis betekent dat comfortabel verwarmen, vaak met lagere energiekosten en een lagere CO2-uitstoot, mits het goed is gekozen en geïnstalleerd."
+    },
+    {
+     "answer_tokens": 0,
+     "total_tokens": 16000,
+     "prompt_tokens": 96,
+     "wait_s": null,
+     "done_s": 249.01,
+     "answer_tps": null,
+     "finish": "length",
+     "answer": ""
+    },
+    {
+     "answer_tokens": 677,
+     "total_tokens": 10880,
+     "prompt_tokens": 96,
+     "wait_s": 250.4,
+     "done_s": 252.18,
+     "answer_tps": 380.3,
+     "finish": "stop",
+     "answer": "Nieuwe fietsbrug opent in Noordveen\n\nDe gemeente Noordveen heeft donderdagochtend de nieuwe fietsbrug over de rivier de Vliet ingewijd. Met de opening van het 420 meter lange viaduct wordt een lang gewenste verkeersverbinding werkelijkheid. De brug biedt fietsers een directe, veilige en snelere route tussen het centrum en de woonwijken aan de overkant.\n\nBurgemeester Anneke van Dijk benadrukte dat de brug meer is dan een infrastructuurproject. \"We investeren in een leefbare gemeente waarin mensen zich veilig kunnen verplaatsen\", zei ze. \"De fietsbrug verkleint de afstand, verlaagt de druk op de wegen en draagt bij aan een schonere lucht.\"\n\nDe brug is volledig toegankelijk voor rolstoelen, kinderwagens en fietsers. Er zijn brede paden, heldere verlichting, windwerende panelen en groene randen met bomen en struiken. De gemeente hoopt dat de inrichting de brug aantrekkelijk maakt voor doorgaand verkeer en buurtbewoners.\n\nInwoners reageren positief. 'Eindelijk een brug zonder auto's', zegt Anouk de Vries, die dagelijks naar het centrum fietst. 'Veel ouders durven nu met de fiets te gaan, omdat de oversteek niet meer langs een drukke weg hoeft.' De gemeente verwacht meer fietsverkeer.\n\nTijdens de opening reden honderden fietsers als eerste over de brug. Er was muziek, een rondleiding langs de constructie en een interview met de architect. De brug is vernoemd naar de lokale verpleegkundige Maria Janssen, die jarenlang pleitte voor een veilige oversteek.\n\nVolgens de gemeente verbetert de brug de bereikbaarheid van het centrum aanzienlijk. Fietsers kunnen nu de drukke N312 vermijden en reizen in gemiddeld zes minuten tussen de twee kanten van de rivier. Verkeersstudies tonen een groot potentieel voor meer fietsverkeer, vooral onder jongeren en werknemers.\n\nDe aanleg kostte 18 miljoen euro, gefinancierd door de gemeente, de provincie en Europese fondsen. De bouw duurde drie jaar en werd met minimale hinder uitgevoerd. Na de opening monitort de gemeente de brug enkele maanden om eventuele aanpassingen door te voeren, zoals extra bewegwijzering of groenonderhoud.\n\nWethouder Mobiliteit Daan Vermeer is optimistisch. \"De fietsbrug is een stap in de juiste richting\", zei hij. \"We willen dat inwoners kiezen voor de fiets, niet alleen omdat het het snelst is, maar omdat het veilig, prettig en betrouwbaar is.\"\n\nDe nieuwe fietsbrug sluit aan bij het bredere fietsnetwerk van Noordveen, dat in de komende jaren wordt uitgebreid met nieuwe paden, parkeergarages en laadpalen. De gemeente verwacht dat de brug bijdraagt aan een gezondere leefomgeving, minder autoverkeer en een sterker gevoel van verbinding tussen de wijken."
+    },
+    {
+     "answer_tokens": 0,
+     "total_tokens": 16000,
+     "prompt_tokens": 96,
+     "wait_s": null,
+     "done_s": 264.5,
+     "answer_tps": null,
+     "finish": "length",
+     "answer": ""
+    }
+   ],
+   "answer_tps_total": 33.2,
+   "all_tps_total": 682.9
+  }
  }
 }

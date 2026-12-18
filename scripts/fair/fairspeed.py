@@ -11,7 +11,7 @@ F = "De vergadering besprak de kwartaalcijfers, de planning van het wagenpark, h
 def one(mode, p, n=16000):
     o = gen(FAM, mode, [{"role": "user", "content": f"[{time.time_ns()}] {p}"}], n, 0.6); a = count(FAM, o["content"]); fa = o["first_answer"]
     return {"answer_tokens": a, "total_tokens": o["completion_tokens"], "prompt_tokens": o["prompt_tokens"], "wait_s": round(fa - o["t0"], 2) if fa else None, "done_s": round(o["end"] - o["t0"], 2),
-            "answer_tps": round((a - 1) / (o["end"] - fa), 1) if fa and a > 20 else None, "finish": o["finish"], "answer": o["content"]}
+            "answer_tps": round((a - 1) / (o["end"] - fa), 1) if fa and a > 20 else None, "finish": o["finish"], "answer": o["content"], "thinking_tail": o["reasoning"][-1500:]}
 med = lambda r, k: round(st.median([x[k] for x in r if x.get(k) is not None] or [0]), 1)
 res = {}
 for mode in MODES:

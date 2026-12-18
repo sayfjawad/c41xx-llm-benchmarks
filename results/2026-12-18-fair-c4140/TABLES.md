@@ -26,19 +26,21 @@ Wait = time until the first word of the answer. Speed counts answer tokens only.
 | Mistral 5 Nano 95B-A7B, MXFP4, MTP-3, new 1Cat | high | 9.5 | 232 | 11.7 | 36.0 | 369 | 41.6 | 9632 |
 | Qwen3.8-27B QUASAR NVFP4, DFlash2, 1Cat 1.5.4 (production) | off | 0.1 | 109 | 6.4 | 0.1 | 417 | 8.0 | 2 |
 | Qwen3.8-27B QUASAR NVFP4, DFlash2, 1Cat 1.5.4 (production) | cap500 | 0.9 | 121 | 7.3 | 2.1 | 370 | 14.9 | 487 |
+| Qwen3.8-27B QUASAR NVFP4, DFlash2, 1Cat 1.5.4 (production) | on | 22.1 | 453 | 23.3 | – | **no answer in 3 of 3** | 53.2 | 16000 |
 
 ## Speed, several users (half Dutch, half code)
 
 Total = answer tokens per second for all users together, thinking not counted.
 
-| Model | Thinking | 4 users: total t/s | wait s | 8 users: total t/s | wait s | 16 users: total t/s | wait s | done s | failed |
-|---|---|---|---|---|---|---|---|---|---|
-| Mistral 5 Nano 95B-A7B, MXFP4, MTP-3, new 1Cat | off | 511 | 0.1 | 690 | 0.1 | 971 | 0.1 | 14.0 | 0 |
-| Mistral 5 Nano 95B-A7B, MXFP4, MTP-3, new 1Cat | cap500 | 416 | 3.8 | 595 | 4.8 | 815 | 7.3 | 20.6 | 0 |
-| Mistral 5 Nano 95B-A7B, MXFP4, MTP-3, new 1Cat | low | 147 | 12.6 | 262 | 21.8 | 295 | 35.9 | 47.8 | 0 |
-| Mistral 5 Nano 95B-A7B, MXFP4, MTP-3, new 1Cat | high | 115 | 26.2 | 125 | 32.8 | 187 | 51.1 | 60.8 | 0 |
-| Qwen3.8-27B QUASAR NVFP4, DFlash2, 1Cat 1.5.4 (production) | off | 613 | 0.2 | 663 | 4.7 | 696 | 20.7 | 35.9 | 0 |
-| Qwen3.8-27B QUASAR NVFP4, DFlash2, 1Cat 1.5.4 (production) | cap500 | 531 | 2.1 | 537 | 10.1 | 631 | 24.8 | 44.4 | 0 |
+| Model | Thinking | 4 users: total t/s | wait s | 8 users: total t/s | wait s | 16 users: total t/s | wait s | done s | failed | no answer |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Mistral 5 Nano 95B-A7B, MXFP4, MTP-3, new 1Cat | off | 511 | 0.1 | 690 | 0.1 | 971 | 0.1 | 14.0 | 0 | 0 of 28 |
+| Mistral 5 Nano 95B-A7B, MXFP4, MTP-3, new 1Cat | cap500 | 416 | 3.8 | 595 | 4.8 | 815 | 7.3 | 20.6 | 0 | 0 of 28 |
+| Mistral 5 Nano 95B-A7B, MXFP4, MTP-3, new 1Cat | low | 147 | 12.6 | 262 | 21.8 | 295 | 35.9 | 47.8 | 0 | 0 of 28 |
+| Mistral 5 Nano 95B-A7B, MXFP4, MTP-3, new 1Cat | high | 115 | 26.2 | 125 | 32.8 | 187 | 51.1 | 60.8 | 0 | 0 of 28 |
+| Qwen3.8-27B QUASAR NVFP4, DFlash2, 1Cat 1.5.4 (production) | off | 613 | 0.2 | 663 | 4.7 | 696 | 20.7 | 35.9 | 0 | 0 of 28 |
+| Qwen3.8-27B QUASAR NVFP4, DFlash2, 1Cat 1.5.4 (production) | cap500 | 531 | 2.1 | 537 | 10.1 | 631 | 24.8 | 44.4 | 0 | 0 of 28 |
+| Qwen3.8-27B QUASAR NVFP4, DFlash2, 1Cat 1.5.4 (production) | on | 17 | 22.3 | 18 | 31.1 | 33 | 119.2 | 147.5 | 0 | 13 of 28 |
 
 ## Reading speed (unique text, no cache)
 

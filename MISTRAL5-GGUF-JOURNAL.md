@@ -141,3 +141,7 @@ vergelijkbaar met Qwen3.8-Flash-Next (41/43 op twee nodes).
     automatisch uit de ruwe resultaten (`scripts/fair/collect.sh`). De repo is openbaar, dus de antwoorden op de praktijktest (privécode) blijven weg.
 33. Qwen-snelheid (QUASAR, 1.5.4) zonder denken: code 417 t/s tegen 320 voor Nano, NL 109 tegen 168; 4 gebruikers 613 tegen 511 t/s; 16
     gebruikers 696 tegen 971 t/s met 21 s wachten door de 4 slots. Lezen: 259k tokens in 116 s; Nano 236k in 26 s.
+34. 23:04 UTC: Qwen (QUASAR, 1.5.4) klaar, hoogste GPU 78 °C. **Correctie op 30:** met onbeperkt denken geeft Qwen bij het schrijven van code
+    in 16 van 17 verzoeken geen antwoord: alle 16.000 tokens gaan op aan denken. Nederlands: 20 van 20 wel een antwoord. Past bij issue #649;
+    of het een lus is weten we niet, want de denktekst was niet bewaard. `fairspeed.py` bewaart nu het einde ervan. Les: scores van 30/30
+    zeggen niets over lange schrijftaken. 23:04 UTC: run 3 (zelfde gewichten, nieuwe 1Cat) is gestart.

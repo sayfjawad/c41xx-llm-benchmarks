@@ -66,3 +66,26 @@ qwen-on SCORE python: 30 / 30
 qwen-on SCORE java: 30 / 30
 22:41:11 quality qwen on done
 22:41:11 speed qwen
+qwen long 140000 chars: 40322 tokens, answer starts after 10.15 s = 3973 t/s read
+qwen long 560000 chars: 161162 tokens, answer starts after 57.65 s = 2796 t/s read
+qwen long 901000 chars: 259322 tokens, answer starts after 115.76 s = 2240 t/s read
+qwen off     1 user nl  : waits 0.1 s, answer 113.9 t/s, done after 5.6 s, tokens answer/total 632/633, cut 0
+qwen off     1 user nl2 : waits 0.1 s, answer 106.7 t/s, done after 6.9 s, tokens answer/total 714/715, cut 0
+qwen off     1 user code: waits 0.1 s, answer 416.7 t/s, done after 8.0 s, tokens answer/total 3275/3277, cut 0
+qwen off      4 users: answers 613.2 t/s total (with thinking 613.5), typical wait 0.2 s, done 11.6 s, all done 15.3 s, failed 0
+qwen off      8 users: answers 663.1 t/s total (with thinking 663.4), typical wait 4.7 s, done 16.8 s, all done 27.9 s, failed 0
+qwen off     16 users: answers 695.7 t/s total (with thinking 696.0), typical wait 20.7 s, done 35.9 s, all done 60.4 s, failed 0
+qwen cap500  1 user nl  : waits 0.9 s, answer 123.5 t/s, done after 7.2 s, tokens answer/total 726/956, cut 0
+qwen cap500  1 user nl2 : waits 0.8 s, answer 111.8 t/s, done after 7.5 s, tokens answer/total 699/851, cut 0
+qwen cap500  1 user code: waits 2.1 s, answer 370.5 t/s, done after 14.9 s, tokens answer/total 4949/5436, cut 0
+qwen cap500   4 users: answers 531.3 t/s total (with thinking 589.6), typical wait 2.1 s, done 15.5 s, all done 21.6 s, failed 0
+qwen cap500   8 users: answers 537.1 t/s total (with thinking 607.5), typical wait 10.1 s, done 28.1 s, all done 42.4 s, failed 0
+qwen cap500  16 users: answers 630.6 t/s total (with thinking 693.1), typical wait 24.8 s, done 44.4 s, all done 78.2 s, failed 0
+qwen on      1 user nl  : waits 19.3 s, answer 385.1 t/s, done after 21.2 s, tokens answer/total 660/6997, cut 0
+qwen on      1 user nl2 : waits 24.0 s, answer 527.7 t/s, done after 25.2 s, tokens answer/total 667/8059, cut 0
+qwen on      1 user code: waits 0 s, answer 0 t/s, done after 53.2 s, tokens answer/total 0/16000, cut 3
+qwen on       4 users: answers 16.6 t/s total (with thinking 520.1), typical wait 22.3 s, done 51.3 s, all done 80.4 s, failed 0
+qwen on       8 users: answers 18.4 t/s total (with thinking 578.2), typical wait 31.1 s, done 82.2 s, all done 143.3 s, failed 0
+qwen on      16 users: answers 33.2 t/s total (with thinking 682.9), typical wait 119.2 s, done 147.5 s, all done 264.5 s, failed 0
+23:04:44 peak GPU 78 C
+23:04:44 DONE (Nano running again)
