@@ -6,7 +6,7 @@ Het korte antwoord: **ja voor 128k, en alleen met hybride architecturen (weinig 
 
 Gemeten op twee identieke machines: de **c4130** en de **c4140** (beide 4× Tesla V100-SXM2-32GB) — vandaar de repo-naam `c41xx`.
 
-**Nieuwste (december 2026): [Mistral 5 Nano, Qwen3.8-27B en Qwen4-35B eerlijk vergeleken](FAIR-COMPARISON-C4140.md)** (Engels), met eindtabel, per run wat en waarom, en de fouten die we maakten. Kort: Nano leest lange teksten ongeveer vier keer zo snel als Qwen3.8-27B en schrijft schoon Nederlands; Qwen4-35B (4-bit) is het snelst, maar zet Chinese tekens in Nederlandse tekst. Logboek per stap: [MISTRAL5-GGUF-JOURNAL.md](MISTRAL5-GGUF-JOURNAL.md).
+**Nieuwste (december 2026): [Mistral 5 Nano, Qwen3.8-27B en Qwen4-35B eerlijk vergeleken](FAIR-COMPARISON-C4140.md)** (Engels), met eindtabel, per run wat en waarom, en de fouten die we maakten. Kort: Nano leest lange teksten ongeveer vier keer zo snel als Qwen3.8-27B en schrijft schoon Nederlands; Qwen4-35B is het snelst, maar zet Chinese tekens in Nederlandse tekst, zowel in 4-bit als in 8-bit. Logboek per stap: [MISTRAL5-GGUF-JOURNAL.md](MISTRAL5-GGUF-JOURNAL.md).
 
 **Nieuw (november 2026): [hoofdstuk 4](#️-hoofdstuk-4-8-v100-over-twee-machines).** Twee machines samen (8× V100, 256 GB) met DeepSeek-V4-Flash, en het productiemodel met een 1M-venster. Kort: Flash-Next over twee machines haalt 989k tokens in 6 minuten; DeepSeek-V4-Flash is daar te traag; een 1M-venster voor Qwen3.8-27B werkt op één machine, maar het inlezen boven 262k is 3–7× trager.
 

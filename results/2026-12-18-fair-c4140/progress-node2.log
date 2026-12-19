@@ -187,3 +187,48 @@ qwen4 high     8 users: answers 313.5 t/s total (with thinking 1163.7), typical 
 qwen4 high    16 users: answers 442.6 t/s total (with thinking 1615.7), typical wait 29.7 s, done 46.9 s, all done 85.3 s, failed 0
 running at the end: true
 01:09:40 NODE2B-DONE int8kv-dflash2
+01:10:51 download RadixArk/Qwen4-35B-A3B-NVFP4
+01:10:51 download incoai/Qwen4-35B-A3B-DFlash2
+01:10:51 download RadixArk/Qwen4-35B-A3B-Dflash2
+incoai/Qwen4-35B-A3B-DFlash2 sha256 ok: 1 / 1
+RadixArk/Qwen4-35B-A3B-Dflash2 sha256 ok: 1 / 1
+RadixArk/Qwen4-35B-A3B-NVFP4 sha256 ok: 11 / 11
+01:18:05 start garbage test dflash2-incoai
+dflash2-incoai: 48 answers, with Chinese characters 10, endless repeat 0, errors 0, total 1054 t/s
+01:19:24 start garbage test nospec
+01:19:27 nospec did not start
+01:19:31 start garbage test dflash2-radixark
+01:19:35 dflash2-radixark did not start
+01:19:39 start garbage test mtp4
+01:19:43 mtp4 did not start
+01:19:47 start garbage test nospec-fp16kv
+01:19:51 nospec-fp16kv did not start
+01:20:02 GARBAGE-DONE
+01:20:18 download RadixArk/Qwen4-35B-A3B-NVFP4
+01:20:18 download RadixArk/Qwen4-35B-A3B-Dflash2
+01:20:18 download incoai/Qwen4-35B-A3B-DFlash2
+incoai/Qwen4-35B-A3B-DFlash2 sha256 ok: 1 / 1
+RadixArk/Qwen4-35B-A3B-Dflash2 sha256 ok: 1 / 1
+RadixArk/Qwen4-35B-A3B-NVFP4 sha256 ok: 11 / 11
+01:27:33 start garbage test nospec
+nospec: 48 answers, with Chinese characters 10, endless repeat 1, errors 0, total 1046 t/s
+01:29:03 start garbage test dflash2-radixark
+dflash2-radixark: 48 answers, with Chinese characters 13, endless repeat 0, errors 0, total 1058 t/s
+01:30:29 start garbage test mtp4
+mtp4: 48 answers, with Chinese characters 6, endless repeat 1, errors 0, total 1262 t/s
+01:31:52 start garbage test nospec-fp16kv
+nospec-fp16kv: 48 answers, with Chinese characters 9, endless repeat 0, errors 0, total 1027 t/s
+01:33:25 GARBAGE2-DONE
+07:05:27 download Qwen/Qwen4-35B-A3B-FP8
+07:05:27 download incoai/Qwen4-35B-A3B-DFlash2
+incoai/Qwen4-35B-A3B-DFlash2 sha256 ok: 1 / 1
+Qwen/Qwen4-35B-A3B-FP8 sha256 ok: 33 / 33
+07:14:39 start garbage test fp8-nospec
+fp8-nospec: 48 answers, with Chinese characters 6, endless repeat 1, errors 0, total 1017 t/s
+07:16:07 start garbage test fp8-mtp4
+fp8-mtp4: 48 answers, with Chinese characters 11, endless repeat 0, errors 0, total 1144 t/s
+07:17:33 start garbage test fp8-dflash2-incoai
+fp8-dflash2-incoai: 48 answers, with Chinese characters 6, endless repeat 0, errors 0, total 959 t/s
+07:18:55 official 8-bit: broken 23 of 144
+07:18:55 no full test
+07:19:11 Q4FP8-DONE

@@ -1,6 +1,6 @@
 # Mistral 5 Nano, Qwen3.8-27B and Qwen4-35B on four Tesla V100s: a like-for-like test
 
-*18 and 19 December 2026. Runs 1 to 6 are done. Run 7 (Qwen4 in the official 8-bit version) is running, to see if it avoids the stray Chinese characters of run 6.*
+*18 and 19 December 2026. All runs are done.*
 *All numbers are our own measurements unless marked as a claim or an estimate. Live log (Dutch): [MISTRAL5-GGUF-JOURNAL.md](MISTRAL5-GGUF-JOURNAL.md). Tables: [TABLES.md](results/2026-12-18-fair-c4140/TABLES.md). Raw data: [results/2026-12-18-fair-c4140](results/2026-12-18-fair-c4140).*
 
 ## The result
@@ -186,9 +186,29 @@ It read 259,000 tokens in 16 seconds. On paper it is the fastest model with the 
 | No speculation, INT8 | 10 of 48 | 1 | 1,046 t/s |
 | No speculation, FP16 context memory | 9 of 48 | 0 | 1,027 t/s |
 
-It happens with every setting, so speculative decoding and the context memory format are **not** the cause. We first suspected the DFlash2 version because of issue #1938; that was wrong for this problem. What is left: these 4-bit weights, the 1Cat code for this model, or the model itself. To tell them apart you need other weights or another engine, which we have not done. With 48 requests per setting, the differences between the rows can be chance.
+It happens with every setting, so speculative decoding and the context memory format are **not** the cause. We first suspected the DFlash2 version because of issue #1938; that was wrong for this problem. What was left: these 4-bit weights, the 1Cat code for this model, or the model itself. Run 7 tests the first one. With 48 requests per setting, the differences between the rows can be chance.
 
 **Our quality tests did not see this.** They check facts and code, not whether the text is clean. We only found it because two answers were cut off for no clear reason. Read the output, not only the score.
+
+## Run 7: Qwen4 in the official 8-bit version
+
+**Setup:** `Qwen/Qwen4-35B-A3B-FP8` (56 GB), same engine, same machine, same 48 Dutch requests as above.
+
+**Why:** we had an older note that advises against the 4-bit version we used, because part of its data for speculation is missing. If the 8-bit version wrote clean Dutch, the 4-bit weights would be the likely cause.
+
+| Setting (INT8 context memory) | 4-bit: broken answers | 8-bit: broken answers |
+|---|---|---|
+| No speculation | 10 of 48 | 6 of 48 |
+| Built-in MTP-4 | 6 of 48 | 11 of 48 |
+| DFlash2 from `incoai` | 10 of 48 | 6 of 48 |
+| **Together** | **26 of 144** | **23 of 144** |
+
+**What we learned**
+- **The 4-bit weights are not the cause.** 18% against 16% is no real difference.
+- What is left is the 1Cat code for this model, or the model itself. We cannot tell them apart without another engine.
+- One hint towards the model: the Chinese words usually fit the sentence (`此前` means "before", `重要` means "important"). It looks like switching language, not like random damage. That is our reading, not proof.
+- We had decided beforehand to run the full comparison only with at most 2 broken answers of 144, so there are no speed or quality scores for the 8-bit version.
+- All of this is with temperature 0.6 and no thinking. We did not try a lower temperature or a system prompt that asks for Dutch only.
 
 ## About the second node
 
