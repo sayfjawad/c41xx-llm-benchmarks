@@ -3,7 +3,7 @@
 import glob, json, os, re, statistics as st, sys
 D = sys.argv[1]
 RUNS = [("", "nano", "Mistral 5 Nano 95B-A7B, MXFP4, MTP-3, new 1Cat"), ("", "qwen", "Qwen3.8-27B QUASAR NVFP4, DFlash2, 1Cat 1.5.4 (production)"), ("qwennew", "qwen", "Qwen3.8-27B QUASAR NVFP4, DFlash2, new 1Cat"),
-        ("qwennvidia", "qwen", "Qwen3.8-27B NVIDIA NVFP4/FP8, DFlash2, 1Cat 1.5.4"), ("qwenfp8", "qwen", "Qwen3.8-27B official FP8, DFlash2, new 1Cat"), ("qwen4", "qwen4", "Qwen4-35B-A3B NVFP4, DFlash2, new 1Cat"), ("calib", "qwen", "CALIBRATION on c4140-2: QUASAR NVFP4, new 1Cat")]
+        ("qwennvidia", "qwen", "Qwen3.8-27B NVIDIA NVFP4/FP8, DFlash2, 1Cat 1.5.4"), ("qwenfp8", "qwen", "Qwen3.8-27B official FP8, DFlash2, new 1Cat"), ("qwen4", "qwen4", "Qwen4-35B-A3B NVFP4, DFlash2, new 1Cat"), ("qwen4fp8", "qwen4", "Qwen4-35B-A3B official FP8, DFlash2, new 1Cat"), ("calib", "qwen", "CALIBRATION on c4140-2: QUASAR NVFP4, new 1Cat")]
 MODES = ["off", "cap500", "low", "high", "on"]
 def load(p):
     try: return json.load(open(p))

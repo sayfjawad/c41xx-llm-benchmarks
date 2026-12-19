@@ -175,3 +175,6 @@ vergelijkbaar met Qwen3.8-Flash-Next (41/43 op twee nodes).
     Nederlands, Qwen4 nog niet voor Nederlands. c4140-2 is leeg; Nano draait op c4140.
 48. 07:01 UTC, besluit Sayf: Nano is nu een vaste dienst op c4140 (`nano.service`, 127.0.0.1:8093) in plaats van de testcontainer `m5-server`.
     Getest: start in 15 s, terug na 59 s na een geforceerde crash, temperatuurstop werkt. `mnserve` start niet meer automatisch.
+49. 07:05 UTC, akkoord Sayf: run 7 gestart op c4140-2: Qwen4 in de officiële 8-bit versie (`Qwen/Qwen4-35B-A3B-FP8`, 56 GB). Vraag: komen de
+    Chinese tekens door de 4-bit gewichten? Reden: het runbook in infra-landscape raadt de 4-bit versie van RadixArk af (onvolledige
+    MTP-gegevens). Eerst 3 x 48 Nederlandse opdrachten; bij hooguit 2 van 144 fout volgt de volledige test (`fair-run-qwen4-fp8.sh`).

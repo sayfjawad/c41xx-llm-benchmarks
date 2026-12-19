@@ -1,6 +1,6 @@
 # Mistral 5 Nano, Qwen3.8-27B and Qwen4-35B on four Tesla V100s: a like-for-like test
 
-*18 and 19 December 2026. All six runs are done.*
+*18 and 19 December 2026. Runs 1 to 6 are done. Run 7 (Qwen4 in the official 8-bit version) is running, to see if it avoids the stray Chinese characters of run 6.*
 *All numbers are our own measurements unless marked as a claim or an estimate. Live log (Dutch): [MISTRAL5-GGUF-JOURNAL.md](MISTRAL5-GGUF-JOURNAL.md). Tables: [TABLES.md](results/2026-12-18-fair-c4140/TABLES.md). Raw data: [results/2026-12-18-fair-c4140](results/2026-12-18-fair-c4140).*
 
 ## The result
