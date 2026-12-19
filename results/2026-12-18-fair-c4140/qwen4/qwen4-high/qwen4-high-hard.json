@@ -1,0 +1,54 @@
+{
+  "hard_reasoning": {
+    "content": "## Stap 1: Ploeg 1\n\n- Eerste 3 uur (08:00–11:00): 3 × 120 = **360 pakketten**\n- Resterende tijd (11:00–16:00 = 5 uur): 5 × 90 = **450 pakketten**\n- Totaal ploeg 1: 360 + 450 = **810 pakketten**\n\n## Stap 2: Ploeg 2\n\n- Totale werktijd: 08:00–16:00 = 8 uur, minus 45 minuten pauze = 7,25 uur\n- 7,25 × 100 = **725 pakketten**\n\n## Stap 3: Ploeg 3\n\n- Werkt van 10:00 tot 16:00 = 6 uur\n- 6 × 110 = **660 pakketten**\n\n## Stap 4: Totaal\n\n810 + 725 + 660 = 2195\n\nEINDANTWOORD: 2195",
+    "wall_seconds": 1.29,
+    "usage": {
+      "prompt_tokens": 258,
+      "completion_tokens": 408,
+      "total_tokens": 666
+    },
+    "predicted_per_second": null,
+    "correct": true,
+    "score_note": "expected 2195, got 2195"
+  },
+  "hard_coding": {
+    "content": "```python\nclass _Node:\n    __slots__ = (\"key\", \"value\", \"prev\", \"next\")\n\n    def __init__(self, key: int = -1, value: int = -1):\n        self.key = key\n        self.value = value\n        self.prev = None\n        self.next = None\n\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        if capacity <= 0:\n            raise ValueError(\"capacity must be a positive integer\")\n        self.capacity = capacity\n        self._map = {}\n        # Sentinel nodes: head.next is MRU, tail.prev is LRU\n        self._head = _Node()\n        self._tail = _Node()\n        self._head.next = self._tail\n        self._tail.prev = self._head\n\n    def _remove(self, node: _Node) -> None:\n        node.prev.next = node.next\n        node.next.prev = node.prev\n        node.prev = None\n        node.next = None\n\n    def _add_front(self, node: _Node) -> None:\n        node.next = self._head.next\n        node.prev = self._head\n        self._head.next.prev = node\n        self._head.next = node\n\n    def _move_to_front(self, node: _Node) -> None:\n        self._remove(node)\n        self._add_front(node)\n\n    def get(self, key: int) -> int:\n        node = self._map.get(key)\n        if node is None:\n            return -1\n        self._move_to_front(node)\n        return node.value\n\n    def put(self, key: int, value: int) -> None:\n        node = self._map.get(key)\n        if node is not None:\n            node.value = value\n            self._move_to_front(node)\n            return\n\n        if len(self._map) >= self.capacity:\n            lru = self._tail.prev\n            self._remove(lru)\n            del self._map[lru.key]\n\n        new_node = _Node(key, value)\n        self._map[key] = new_node\n        self._add_front(new_node)\n\n    def __len__(self) -> int:\n        return len(self._map)\n\n    def __contains__(self, key: int) -> bool:\n        return key in self._map\n```",
+    "wall_seconds": 1.92,
+    "usage": {
+      "prompt_tokens": 188,
+      "completion_tokens": 603,
+      "total_tokens": 791
+    },
+    "predicted_per_second": null,
+    "correct": true,
+    "score_note": "has LRUCache=True, OrderedDict=False, get/put=True/True"
+  },
+  "scribr_notulen": {
+    "content": "## Besluiten\n\n- **Agenda vastgesteld** met drie punten: begrotingswijziging zwembad, bestemmingsplan Noorderpark, rondvraag. Vergadering geopend 19:30, gesloten 21:05.\n- **Zwembad – financiering aangenomen (6 voor, 1 tegen):**\n  - Renovatie valt 340.000 euro duurder uit dan begroot (gestegen materiaalkosten + niet voorziene asbestsanering).\n  - Nu 200.000 euro vrijmaken uit de algemene reserve.\n  - De resterende 140.000 euro wordt pas beslist na de subsidie-uitslag in juni.\n  - Harde voorwaarde (El Amrani, door wethouder Bakker geaccepteerd): bij afwijzing van de subsidie komt er een **nieuw raadsvoorstel**, geen automatisch bijstorten uit de reserve.\n  - Tegenstem: Dijkstra, die het volledige zwembadproject heroverwogen wil.\n- **Bestemmingsplan Noorderpark – uitgesteld, geen besluit genomen** over het plan zelf (120 woningen, 40% sociale huur; 1 parkeerplaats per woning tegen norm van 1,3). In plaats daarvan wordt een onafhankelijke verkeerstoets uitgevoerd, met terugkoppeling in de vergadering van mei.\n\n## Actiepunten (met wie verantwoordelijk is)\n\n- **Wethouder Bakker:** raadsvoorstel voor de resterende 140.000 euro uiterlijk agenderen voor de raadsvergadering van juli, ongeacht de uitkomst van de subsidieaanvraag.\n- **Wethouder Smit:** onafhankelijke verkeerstoets laten uitvoeren voor het bestemmingsplan Noorderpark en de resultaten terugkoppelen in mei.\n- **Burgemeester De Groot:** status van de fietsbrug bij het station navragen bij de projectleider en terugkoppelen in de volgende vergadering.\n- **Burgemeester De Groot (voorzitter):** klacht over geluidsoverlast van een lokaal bedrijf doorzetten naar de wethouder Handhaving (niet aanwezig bij deze vergadering).\n\n## Openstaande vragen\n\n- Hoe wordt de parkeerdruk opgevangen als het deelauto-concept ontoereikend blijkt (1 parkeerplaats per woning versus gemeentelijke norm van 1,3)?\n- Wat is de uitkomst van de provinciale subsidieaanvraag in juni, en wat betekent dat voor de resterende 140.000 euro?\n- Wat is de actuele status van de fietsbrug bij het station, die oorspronkelijk in september opgeleverd zou zijn?\n- Hoe wordt de klacht over geluidsoverlast behandeld en door wie (wethouder Handhaving was niet aanwezig)?\n- Blijft de minderheidsvisie van Dijkstra staan dat het volledige zwembadproject heroverwogen moet worden?\n- Wordt de asbestsanering en de kostenoploop een terugkerend aandachtspunt in andere renovatieprojecten?",
+    "wall_seconds": 5.14,
+    "usage": {
+      "prompt_tokens": 1144,
+      "completion_tokens": 1236,
+      "total_tokens": 2380
+    },
+    "predicted_per_second": null,
+    "correct": true,
+    "score_note": "headers present: ## Besluiten, ## Actiepunten, ## Openstaande vragen"
+  },
+  "strict_instructions": {
+    "content": "{\"samenvatting\": \"Lijn 3: temperatuurafwijking van 8 graden gedurende 45 minuten, 12 van 400 eenheden afgekeurd. Defecte sensor vervangen, niets verzonden naar klanten. Restrisico beperkt.\", \"kernwoorden\": [\"temperatuurafwijking\", \"lijn 3\", \"sensordefect\", \"kwaliteitscontrole\", \"productiedeviatie\"], \"risico_score\": 0.35, \"vereist_escalatie\": true}",
+    "wall_seconds": 1.63,
+    "usage": {
+      "prompt_tokens": 245,
+      "completion_tokens": 545,
+      "total_tokens": 790
+    },
+    "predicted_per_second": null,
+    "correct": true,
+    "score_note": "valid JSON, keys=True, word_limit=True"
+  },
+  "_summary": {
+    "n_correct": 4,
+    "n_total": 4
+  }
+}

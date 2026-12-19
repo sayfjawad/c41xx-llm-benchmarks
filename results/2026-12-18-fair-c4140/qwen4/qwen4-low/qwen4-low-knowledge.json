@@ -1,0 +1,188 @@
+{
+  "scheikunde_1": {
+    "question": "Wat is de scheikundige brutoformule van cafeïne?",
+    "answer": "C₈H₁₀N₄O₂",
+    "expected_keywords": [
+      "c8h10n4o2"
+    ],
+    "matched_keywords": [
+      "c8h10n4o2"
+    ],
+    "correct": true,
+    "wall_seconds": 0.3
+  },
+  "geschiedenis_1": {
+    "question": "In welk jaar werd het Verdrag van Utrecht getekend dat de Spaanse Successieoorlog beëindigde?",
+    "answer": "1713",
+    "expected_keywords": [
+      "1713"
+    ],
+    "matched_keywords": [
+      "1713"
+    ],
+    "correct": true,
+    "wall_seconds": 0.11
+  },
+  "geografie_1": {
+    "question": "Wat is de diepste plek in de Middellandse Zee en hoe diep is die ongeveer?",
+    "answer": "De diepste plek is de **Calypsodiepte** (Calypso Deep) in de Ionische Zee, bij het eiland Pylos voor de kust van Griekenland. De diepte is ongeveer **5.267 meter** (oudere metingen gaven rond 5.121 meter). Het is onderdeel van de Hellene-Trog, het diepste punt van de Middellandse Zee.",
+    "expected_keywords": [
+      "calypso",
+      "5267"
+    ],
+    "matched_keywords": [
+      "calypso",
+      "5267"
+    ],
+    "correct": true,
+    "wall_seconds": 1.15
+  },
+  "biologie_1": {
+    "question": "Welk enzym zet zetmeel om in maltose, al in de mond via speeksel?",
+    "answer": "**Ptyaline** (ook wel α-amylase of speekselamylase) — dit enzym breekt zetmeel in de mond al af tot maltose.",
+    "expected_keywords": [
+      "amylase"
+    ],
+    "matched_keywords": [
+      "amylase"
+    ],
+    "correct": true,
+    "wall_seconds": 0.41
+  },
+  "wiskunde_1": {
+    "question": "Wat is de Euler-Mascheroniconstante, tot 4 decimalen?",
+    "answer": "γ ≈ 0,5772",
+    "expected_keywords": [
+      "0.5772"
+    ],
+    "matched_keywords": [
+      "0.5772"
+    ],
+    "correct": true,
+    "wall_seconds": 0.16
+  },
+  "technologie_1": {
+    "question": "Op welke datum werd TCP/IP officieel de standaard voor ARPANET?",
+    "answer": "1 januari 1983 — op die datum maakte ARPANET de officiële overstap naar TCP/IP (de zogeheten \"flag day\").",
+    "expected_keywords": [
+      "1983",
+      "1 januari"
+    ],
+    "matched_keywords": [
+      "1983",
+      "1 januari"
+    ],
+    "correct": true,
+    "wall_seconds": 0.45
+  },
+  "literatuur_1": {
+    "question": "Wie schreef 'De ontdekking van de hemel' en in welk jaar verscheen het?",
+    "answer": "Harry Mulisch schreef *De ontdekking van de hemel*; het boek verscheen in 1992.",
+    "expected_keywords": [
+      "mulisch",
+      "1992"
+    ],
+    "matched_keywords": [
+      "mulisch",
+      "1992"
+    ],
+    "correct": true,
+    "wall_seconds": 0.24
+  },
+  "astronomie_1": {
+    "question": "Wat is de omlooptijd van Pluto rond de zon, in aardse jaren?",
+    "answer": "Ongeveer 248 aardse jaren.",
+    "expected_keywords": [
+      "248"
+    ],
+    "matched_keywords": [
+      "248"
+    ],
+    "correct": true,
+    "wall_seconds": 0.25
+  },
+  "economie_1": {
+    "question": "In welk jaar werd de eerste effectenbeurs ter wereld opgericht in Amsterdam, en welk bedrijf was de directe aanleiding?",
+    "answer": "De effectenbeurs van Amsterdam werd opgericht in **1602**. De directe aanleiding was de oprichting van de **VOC** (Vereenigde Oostindische Compagnie), die voor het eerst haar aandelen aan het publiek aanbood, waardoor die verhandeld konden worden.",
+    "expected_keywords": [
+      "1602",
+      "voc"
+    ],
+    "matched_keywords": [
+      "1602",
+      "voc"
+    ],
+    "correct": true,
+    "wall_seconds": 0.88
+  },
+  "scheikunde_2": {
+    "question": "Wat is het smeltpunt van wolfraam in graden Celsius (het metaal met het hoogste smeltpunt)?",
+    "answer": "Ongeveer **3422 °C**.",
+    "expected_keywords": [
+      "3422"
+    ],
+    "matched_keywords": [
+      "3422"
+    ],
+    "correct": true,
+    "wall_seconds": 0.29
+  },
+  "muziek_1": {
+    "question": "Uit hoeveel delen (bewegingen) bestaat Beethovens 9e symfonie?",
+    "answer": "Vier delen (bewegingen):\n\n1. Allegro ma non troppo, un poco maestoso\n2. Scherzo: Molto vivace\n3. Adagio molto e cantabile\n4. Finale: Presto (met de \"Ode an die Freude\")",
+    "expected_keywords": [
+      "4",
+      "vier"
+    ],
+    "matched_keywords": [
+      "4",
+      "vier"
+    ],
+    "correct": true,
+    "wall_seconds": 0.75
+  },
+  "natuurkunde_1": {
+    "question": "Wat is de dichtheid van kwik bij kamertemperatuur, in g/cm3?",
+    "answer": "Ongeveer **13,5 g/cm³** (ca. 13,53–13,55 g/cm³ bij 20–25 °C).",
+    "expected_keywords": [
+      "13.5"
+    ],
+    "matched_keywords": [
+      "13.5-13.6 range"
+    ],
+    "correct": true,
+    "wall_seconds": 2.15
+  },
+  "combo_1": {
+    "question": "Wie was de Franse koning tijdens de bestorming van de Bastille in 1789, en hoeveel jaar had hij op dat moment geregeerd sinds zijn troonsbestijging?",
+    "answer": "**Louis XVI** — hij bestegen de troon in mei 1774 (na de dood van zijn grootvader Lodewijk XV), dus op 14 juli 1789 regeerde hij ongeveer **15 jaar**.",
+    "expected_keywords": [
+      "lodewijk",
+      "15"
+    ],
+    "matched_keywords": [
+      "lodewijk",
+      "15"
+    ],
+    "correct": true,
+    "wall_seconds": 0.87
+  },
+  "combo_2": {
+    "question": "De Slag bij Waterloo vond plaats in 1815. Napoleon werd geboren in 1769. Hoe oud was hij tijdens die slag (juni 1815)?",
+    "answer": "45 jaar (hij werd 46 in augustus 1815).",
+    "expected_keywords": [
+      "45",
+      "46"
+    ],
+    "matched_keywords": [
+      "45",
+      "46"
+    ],
+    "correct": true,
+    "wall_seconds": 0.39
+  },
+  "_summary": {
+    "n_correct": 14,
+    "n_total": 14
+  }
+}

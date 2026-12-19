@@ -1,0 +1,12 @@
+{
+  "content": "ANTWOORD 1: Het budget voor project PRJ-2247 bedraagt 487.300 euro, te besteden over drie kwartalen. Dit dekt licenties, implementatiekosten en training van circa 180 medewerkers, maar uitdrukkelijk géén maatwerk-koppelingen met externe klantsystemen (daarvoor is apart budget bij de directie nodig).\n\nANTWOORD 2: Fatima El Ouazzani (nu senior inkoper bij vestiging Rotterdam) wordt per 1 september hoofd Inkoop; haar voorganger Robert Dijkhuis gaat per diezelfde datum met pensioen na 28 jaar.\n\nANTWOORD 3: De CRM-migratie moet uiterlijk 15 november zijn afgerond. Na die datum vervalt de korting van 12 procent op de licentiekosten bij de huidige CRM-leverancier volledig.\n\nANTWOORD 4: Het ziekteverzuim is gedaald met 2,5 procentpunt, van 6,8 procent naar 4,3 procent sinds de invoering van het hybride werkbeleid.\n\nANTWOORD 5: Het voorstel voor de locatie aan de Overste den Oudenlaan is aangenomen met 9 stemmen voor en 3 tegen, onder de voorwaarde dat de huurovereenkomst niet langer dan 5 jaar mag lopen.\n\nANTWOORD 6: Bas Kremer, juridisch adviseur, is actiehouder voor de juridische toets van het huurcontract, met deadline 20 december.\n\nTOTAALSAMENVATTING:\n- Omzet +7,2% naar 214 miljoen, maar marge onder druk door brandstof (+14%) en lonen (+6%); bij doorbraak van de hedging-drempel van 1,45 euro/liter volgt een prijsverhoging van 3–4% (eerste stap: 1,5%).\n- ERP-project PRJ-2247 met budget 487.300 euro (licenties, implementatie, training ~180 medewerkers); maatwerk-koppelingen met klantsystemen vallen hierbuiten. CRM-deel moet vóór 15 november klaar zijn wegens de 12% korting.\n- Personeelswisseling: Robert Dijkhuis gaat met pensioen, Fatima El Ouazzani neemt per 1 september het hoofd Inkoop over, met een zes weken overdracht vanaf half juli.\n- Duurzaamheid: fase 1 elektrificatie op twee distributiecentra goedgekeurd; fase 2 pas na RVO-subsidie-uitslag in het najaar en een geactualiseerde business case.\n- Hybride werkbeleid verlaagde ziekteverzuim van 6,8% naar 4,3% en wordt uitgebreid naar planners; nieuw kantoor Overste den Oudenlaan aangenomen (9–3, max 5 jaar huur), juridische toets door Bas Kremer voor 20 december.",
+  "usage": {
+    "prompt_tokens": 10012,
+    "completion_tokens": 944,
+    "total_tokens": 10956
+  },
+  "timings": {},
+  "wall_seconds": 10.23,
+  "score": 6,
+  "n_needles": 6
+}

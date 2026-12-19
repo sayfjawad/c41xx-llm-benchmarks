@@ -161,3 +161,8 @@ vergelijkbaar met Qwen3.8-Flash-Next (41/43 op twee nodes).
 41. 00:51 UTC: run 4 (NVIDIA op 1.5.4) klaar. 17-22% trager dan QUASAR op dezelfde 1Cat (NL 89, code 343, 16 gebruikers 540 t/s), kwaliteit gelijk
     op een vraag na. Onbeperkt denken: 16 van 17 codeverzoeken en 1 van 20 Nederlandse afgekapt op 16.000 tokens. Nano draait weer op c4140.
 42. 00:50 UTC: Qwen4 met int8-KV + DFlash2 doorstaat de belastingproef (32/32, 12 tegelijk); volledige test loopt.
+43. 01:09 UTC: run 6 (Qwen4, int8-KV, DFlash2 van incoai) klaar. Snelst van alles: NL 281, code 775, 16 gebruikers 1.816 t/s; 259k tokens
+    lezen in 16 s; Java 29/30/30/30. MAAR: in 25 van 80 Nederlandse antwoorden Chinese tekens, 2 daarvan eindeloos herhaald. De kwaliteitstest
+    zag dit niet; ontdekt doordat twee antwoorden onverklaarbaar afgekapt waren. Past bij 1CatRT #1938 (incoai-drafter 206 -> 176 van 249).
+44. 01:10 UTC: oorzaak zoeken met vijf instellingen, elk 48 Nederlandse opdrachten (`fair-run-qwen4-garbage.sh`): DFlash2 incoai, zonder
+    voorspellen, DFlash2 RadixArk, MTP-4, en zonder voorspellen met FP16-KV.

@@ -141,3 +141,49 @@ check qwen4 off thinking chars 0 answer '391'
 check qwen4 cap500 thinking chars 3 answer '391'
 check qwen4 low thinking chars 3 answer '391'
 check qwen4 high thinking chars 42 answer '391'
+| qwen4-high | 4/4 | 6/6 | 5/5 | 4/4 | 14/14 | 10/10 | 253k | – | – | – |
+qwen4-high SCORE python: 30 / 30
+qwen4-high SCORE java: 30 / 30
+00:55:58 quality qwen4 high done
+| qwen4-off | 4/4 | 6/6 | 5/5 | 4/4 | 12/14 | 10/10 | 253k | – | – | – |
+qwen4-off SCORE python: 30 / 30
+qwen4-off SCORE java: 29 / 30
+00:56:14 quality qwen4 off done
+| qwen4-cap500 | 4/4 | 6/6 | 5/5 | 4/4 | 14/14 | 10/10 | 253k | – | – | – |
+qwen4-cap500 SCORE python: 30 / 30
+qwen4-cap500 SCORE java: 30 / 30
+00:56:56 quality qwen4 cap500 done
+| qwen4-low | 4/4 | 6/6 | 5/5 | 4/4 | 14/14 | 10/10 | 253k | – | – | – |
+qwen4-low SCORE python: 30 / 30
+qwen4-low SCORE java: 30 / 30
+00:56:57 quality qwen4 low done
+00:56:57 speed qwen4
+qwen4 long 140000 chars: 40333 tokens, answer starts after 2.27 s = 17768 t/s read
+qwen4 long 560000 chars: 161173 tokens, answer starts after 9.32 s = 17293 t/s read
+qwen4 long 901000 chars: 259333 tokens, answer starts after 15.7 s = 16518 t/s read
+qwen4 off     1 user nl  : waits 0.0 s, answer 291.3 t/s, done after 2.4 s, tokens answer/total 716/717, cut 0
+qwen4 off     1 user nl2 : waits 0.0 s, answer 267.6 t/s, done after 2.4 s, tokens answer/total 624/625, cut 0
+qwen4 off     1 user code: waits 0.0 s, answer 774.7 t/s, done after 8.7 s, tokens answer/total 6587/6588, cut 0
+qwen4 off      4 users: answers 1061.3 t/s total (with thinking 1061.6), typical wait 0.1 s, done 8.0 s, all done 13.0 s, failed 0
+qwen4 off      8 users: answers 1204.9 t/s total (with thinking 1205.5), typical wait 0.1 s, done 11.5 s, all done 24.8 s, failed 0
+qwen4 off     16 users: answers 1816.3 t/s total (with thinking 1816.9), typical wait 0.1 s, done 17.7 s, all done 31.8 s, failed 0
+qwen4 cap500  1 user nl  : waits 0.3 s, answer 280.7 t/s, done after 2.9 s, tokens answer/total 712/837, cut 0
+qwen4 cap500  1 user nl2 : waits 0.9 s, answer 267.7 t/s, done after 3.6 s, tokens answer/total 738/1035, cut 1
+qwen4 cap500  1 user code: waits 1.2 s, answer 765.1 t/s, done after 8.4 s, tokens answer/total 5548/6049, cut 0
+qwen4 cap500   4 users: answers 852.6 t/s total (with thinking 929.1), typical wait 1.4 s, done 9.6 s, all done 17.6 s, failed 0
+qwen4 cap500   8 users: answers 1151.0 t/s total (with thinking 1261.4), typical wait 2.6 s, done 15.3 s, all done 24.5 s, failed 0
+qwen4 cap500  16 users: answers 1471.9 t/s total (with thinking 1632.0), typical wait 4.5 s, done 21.6 s, all done 34.1 s, failed 0
+qwen4 low     1 user nl  : waits 0.3 s, answer 278.8 t/s, done after 2.9 s, tokens answer/total 741/866, cut 0
+qwen4 low     1 user nl2 : waits 0.8 s, answer 274.0 t/s, done after 3.3 s, tokens answer/total 661/934, cut 0
+qwen4 low     1 user code: waits 7.1 s, answer 757.8 t/s, done after 14.4 s, tokens answer/total 5480/9652, cut 0
+qwen4 low      4 users: answers 535.4 t/s total (with thinking 958.4), typical wait 7.6 s, done 15.2 s, all done 25.8 s, failed 0
+qwen4 low      8 users: answers 758.7 t/s total (with thinking 1245.6), typical wait 8.8 s, done 21.6 s, all done 37.1 s, failed 0
+qwen4 low     16 users: answers 830.8 t/s total (with thinking 1419.4), typical wait 7.3 s, done 20.9 s, all done 62.9 s, failed 0
+qwen4 high    1 user nl  : waits 2.6 s, answer 380.7 t/s, done after 4.4 s, tokens answer/total 742/1558, cut 0
+qwen4 high    1 user nl2 : waits 1.6 s, answer 275.9 t/s, done after 4.3 s, tokens answer/total 745/1308, cut 0
+qwen4 high    1 user code: waits 19.1 s, answer 735.7 t/s, done after 26.2 s, tokens answer/total 5202/16000, cut 3
+qwen4 high     4 users: answers 253.8 t/s total (with thinking 832.8), typical wait 10.1 s, done 18.5 s, all done 37.6 s, failed 0
+qwen4 high     8 users: answers 313.5 t/s total (with thinking 1163.7), typical wait 4.1 s, done 31.5 s, all done 59.3 s, failed 0
+qwen4 high    16 users: answers 442.6 t/s total (with thinking 1615.7), typical wait 29.7 s, done 46.9 s, all done 85.3 s, failed 0
+running at the end: true
+01:09:40 NODE2B-DONE int8kv-dflash2

@@ -1,6 +1,6 @@
 # Mistral 5 Nano vs Qwen3.8-27B on four Tesla V100s: a like-for-like test
 
-*Started 18 December 2026. Status: runs 1 to 5 done. Run 6 crashed at first and is running again with other settings.*
+*Started 18 December 2026. Status: runs 1 to 5 done. Run 6 done, but its output is partly broken; we are testing why.*
 *All numbers are our own measurements unless marked as a claim or an estimate. Live log (Dutch): [MISTRAL5-GGUF-JOURNAL.md](MISTRAL5-GGUF-JOURNAL.md). Tables: [TABLES.md](results/2026-12-18-fair-c4140/TABLES.md). Raw data: [results/2026-12-18-fair-c4140](results/2026-12-18-fair-c4140).*
 
 ## Why we did this
@@ -131,20 +131,31 @@ Everything else was at or near the maximum in all modes.
 - **The endless thinking is not caused by the compression.** With the official 8-bit weights, 16 of 17 coding requests again had no complete answer after 16,000 tokens. That is the same count as with the 4-bit weights, on either engine. All 20 Dutch requests did finish.
 - So it is how this model behaves with thinking on, at least for this task, with these settings (temperature 0.6, no repetition penalty, 16,000 tokens). We did not test other settings or more room.
 
-## Runs 4 to 6
+## Run 6: Qwen4-35B-A3B, new 1Cat
+
+**Setup:** `RadixArk/Qwen4-35B-A3B-NVFP4` (44 GB), DFlash2 from `incoai`, INT8 context memory, 1CatRT `c961b11`, on C4140-2. Like Nano, it uses only a small part of itself per token.
+
+| Thinking | Java (30) | Dutch, 1 user | Code, 1 user | 16 users, total |
+|---|---|---|---|---|
+| none | 29 | 281 t/s, no wait | 775 t/s, no wait | 1,816 t/s |
+| capped at 500 | 30 | 279 t/s after 0.6 s | 765 t/s after 1.2 s | 1,472 t/s |
+| low | 30 | 277 t/s after 0.5 s | 758 t/s after 7 s | 831 t/s |
+| high | 30 | 302 t/s after 1.7 s | **incomplete answer** | 443 t/s |
+
+It read 259,000 tokens in 16 seconds. On paper it is the fastest model with the best scores.
+
+**But its Dutch text is partly broken.** In 25 of 80 Dutch answers we found Chinese characters in the middle of a sentence, and 2 of those never recovered and repeated the same characters until the server cut them off. In the same check, Nano had none in 148 answers; the Qwen3.8 runs had 2 in 481 (`scripts/fair/garbage.py`).
+
+**Our quality tests did not see this.** They check facts and code, not whether the text is clean. We only found it because two answers were cut off for no clear reason. Read the output, not only the score.
+
+## About the second node
 
 Runs 3 and 4 run on the first node, runs 5 and 6 at the same time on a second one (C4140-2), to save time. The nodes have the same four GPUs, clock speed and NVLink layout, but differ in ECC (on / off), driver (580.196 / 580.178) and CPU (Xeon 6138 / 6152). So the second node starts with a **calibration**: the speed test of run 3 without thinking, with the same files. **Result: the second node is equal within 4%** (Dutch 130 against 129 t/s, code 450 against 444, 16 users 1,004 against 968, reading within 2%). Its GPUs do run hotter, 80 to 83 °C under full load.
-
-| Run | Model | Question it should answer |
-|---|---|---|
-| 4 | `nvidia/Qwen3.8-27B-NVFP4` | Do 8-bit attention layers help? Issue #649 points at the 4-bit ones. And does it finish its thinking when writing code? |
-| 5 | `Qwen/Qwen3.8-27B-FP8` | Is full 8-bit better, and what does it cost in speed? We expect slower: a dense model reads all its weights for every token. |
-| 6 | `RadixArk/Qwen4-35B-A3B-NVFP4` | Does a Qwen that, like Nano, uses only a small part of itself per token combine the best of both? Two open reports ([#1937](https://github.com/1CatAI/1CatRT/issues/1937), [#1938](https://github.com/1CatAI/1CatRT/issues/1938)) describe lower quality for this model on 1Cat 2.0, so we watch the scores. |
 
 ### What went wrong in these runs
 
 - **Run 4:** the new 1Cat cannot load NVIDIA's weights: it fails on the 4-bit output layer (`failed to convert sharded lm_head 'lm_head.weight' (dtype=U8 ...) to FP16`). This run therefore uses 1Cat 1.5.4, so compare it with run 2.
-- **Run 6, first try:** with FP8 context memory and DFlash2, Qwen4 answered single questions, but the server crashed about 17 seconds after starting to work, as soon as several requests came at once (`CUDA error 719`, Xid 43 on three GPUs). We try again with INT8 context memory, which is what 1Cat's own recipe uses, and test under load first.
+- **Run 6, first try:** with FP8 context memory and DFlash2, Qwen4 answered single questions, but the server crashed about 17 seconds after starting to work, as soon as several requests came at once (`CUDA error 719`, Xid 43 on three GPUs). INT8 context memory, which 1Cat's own recipe uses, did not crash.
 
 ## Mistakes we made, so you don't have to
 

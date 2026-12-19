@@ -1,0 +1,12 @@
+{
+  "content": "ANTWOORD 1: Het budget voor PRJ-2247 bedraagt 487.300 euro, te besteden over drie kwartalen. Het dekt licenties, implementatie en training van circa 180 medewerkers, maar uitdrukkelijk géén maatwerk-koppelingen met externe klantsystemen (daarvoor is apart budget nodig bij de directie).\n\nANTWOORD 2: Fatima El Ouazzani (nu senior inkoper Rotterdam) wordt per 1 september hoofd Inkoop, als opvolger van Robert Dijkhuis, die met pensioen gaat na 28 jaar.\n\nANTWOORD 3: De CRM-migratie moet uiterlijk 15 november zijn afgerond; daarna vervalt de korting van 12 procent op de licentiekosten volledig.\n\nANTWOORD 4: Het ziekteverzuim is gedaald met 2,5 procentpunt, van 6,8 procent naar 4,3 procent.\n\nANTWOORD 5: Het voorstel voor de locatie aan de Overste den Oudenlaan is aangenomen met 9 stemmen voor en 3 tegen, onder de voorwaarde dat de huurovereenkomst niet langer dan 5 jaar loopt.\n\nANTWOORD 6: Bas Kremer (juridisch adviseur) is actiehouder voor de juridische toets van het huurcontract, met deadline 20 december.\n\nTOTAALSAMENVATTING\n- Omzet +7,2% naar 214 mln, maar marge onder druk door brandstof (+14%) en lonen (+6%); bij doorbraak van de hedging-drempel van 1,45 euro/litre volgt een prijsverhoging van 3-4% (eerste stap 1,5%).\n- ERP-project PRJ-2247 (487.300 euro) met CRM-deel dat vóór 15 november moet draaien wegens de 12% korting; circa 60% al gecommitteerd.\n- Personeelswisseling: Robert Dijkhuis vertrekt per 1 september, Fatima El Ouazzani neemt taken over na een zes weken overdracht.\n- Duurzaamheid: fase 1 elektrificatie op twee distributiecentra goedgekeurd; fase 2 wacht op RVO-subsidiebesluit en een geactualiseerde business case.\n- Huisvesting: kantoor verhuist naar Overste den Oudenlaan (max. 5 jaar huur, 9-3); hybride werken verlaagde verzuim met 2,5 procentpunt en wordt naar planners uitgebreid.",
+  "usage": {
+    "prompt_tokens": 10012,
+    "completion_tokens": 618,
+    "total_tokens": 10630
+  },
+  "timings": {},
+  "wall_seconds": 4.49,
+  "score": 6,
+  "n_needles": 6
+}

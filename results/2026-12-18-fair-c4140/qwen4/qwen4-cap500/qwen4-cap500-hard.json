@@ -1,0 +1,54 @@
+{
+  "hard_reasoning": {
+    "content": "**Stap 1 – Ploeg 1 (08:00–16:00, 8 uur)**\n- Eerste 3 uur: 120 × 3 = 360 pakketten\n- Rest (5 uur): 90 × 5 = 450 pakketten\n- Totaal: 360 + 450 = **810**\n\n**Stap 2 – Ploeg 2 (08:00–16:00, met pauze)**\n- Totale werktijd: 8 uur − 45 min = 8 − 0,75 = 7,25 uur\n- Totaal: 100 × 7,25 = **725**\n\n**Stap 3 – Ploeg 3 (10:00–16:00, 6 uur)**\n- Totaal: 110 × 6 = **660**\n\n**Stap 4 – Optellen**\n- 810 + 725 + 660 = 2195\n\nEINDANTWOORD: 2195",
+    "wall_seconds": 1.13,
+    "usage": {
+      "prompt_tokens": 258,
+      "completion_tokens": 375,
+      "total_tokens": 633
+    },
+    "predicted_per_second": null,
+    "correct": true,
+    "score_note": "expected 2195, got 2195"
+  },
+  "hard_coding": {
+    "content": "```python\nclass LRUCache:\n    class _Node:\n        __slots__ = (\"key\", \"value\", \"prev\", \"next\")\n\n        def __init__(self, key: int = 0, value: int = 0):\n            self.key = key\n            self.value = value\n            self.prev = None\n            self.next = None\n\n    def __init__(self, capacity: int):\n        if capacity <= 0:\n            raise ValueError(\"capacity must be positive\")\n        self.capacity = capacity\n        self.map = {}\n        # Sentinel nodes: head.next is MRU, head.prev is LRU\n        self.head = self._Node()\n        self.tail = self._Node()\n        self.head.next = self.tail\n        self.tail.prev = self.head\n\n    def _remove(self, node: \"_Node\") -> None:\n        node.prev.next = node.next\n        node.next.prev = node.prev\n        node.prev = None\n        node.next = None\n\n    def _add_front(self, node: \"_Node\") -> None:\n        node.next = self.head.next\n        node.prev = self.head\n        self.head.next.prev = node\n        self.head.next = node\n\n    def get(self, key: int) -> int:\n        node = self.map.get(key)\n        if node is None:\n            return -1\n        self._remove(node)\n        self._add_front(node)\n        return node.value\n\n    def put(self, key: int, value: int) -> None:\n        node = self.map.get(key)\n        if node is not None:\n            node.value = value\n            self._remove(node)\n            self._add_front(node)\n            return\n\n        new_node = self._Node(key, value)\n        self.map[key] = new_node\n        self._add_front(new_node)\n\n        if len(self.map) > self.capacity:\n            lru = self.tail.prev\n            self._remove(lru)\n            del self.map[lru.key]\n```",
+    "wall_seconds": 1.45,
+    "usage": {
+      "prompt_tokens": 188,
+      "completion_tokens": 495,
+      "total_tokens": 683
+    },
+    "predicted_per_second": null,
+    "correct": true,
+    "score_note": "has LRUCache=True, OrderedDict=False, get/put=True/True"
+  },
+  "scribr_notulen": {
+    "content": "## Besluiten\n- **Agenda en opening:** agenda vastgesteld met drie punten (begrotingswijziging zwembad, bestemmingsplan Noorderpark, rondvraag); vergadering geopend om 19:30 en gesloten om 21:05.\n- **Zwembad – gefaseerde financiering:** nu 200.000 euro vrijmaken uit de algemene reserve; de resterende 140.000 euro (totaal overschot van 340.000 door materiaalkosten en asbestsanering) pas na de provinciale subsidie-uitslag in juni.\n- **Zwembad – voorwaarde bij subsidie-afwijzing:** bij afwijzing van de subsidie komt er een nieuw raadsvoorstel in plaats van automatisch bijstorten uit de reserve (voorwaarde El Amrani, door wethouder Bakker geaccepteerd).\n- **Stemuitslag zwembad:** voorstel aangenomen met 6 stemmen voor en 1 tegen (Dijkstra, die volledige heroverweging van het project wil).\n- **Bestemmingsplan Noorderpark:** géén besluit genomen over het plan zelf (120 woningen, 40% sociale huur, 1 parkeerplaats per woning i.p.v. norm van 1,3, plus deelauto-concept); er wordt een onafhankelijke verkeerstoets uitgevoerd met terugkoppeling in de vergadering van mei.\n- **Rondvraag:** geen formele besluiten; twee punten doorgezet (fietsbrug status, klacht geluidsoverlast).\n\n## Actiepunten (met wie verantwoordelijk is)\n- **Wethouder Bakker:** raadsvoorstel voor de resterende 140.000 euro uiterlijk agenderen in de raadsvergadering van juli, ongeacht de uitkomst van de subsidieaanvraag.\n- **Wethouder Smit:** onafhankelijke verkeerstoets laten uitvoeren voor het bestemmingsplan Noorderpark en de resultaten terugkoppelen in de vergadering van mei.\n- **Burgemeester De Groot:** status van de fietsbrug bij het station navragen bij de projectleider en terugkoppelen in de volgende vergadering.\n- **Burgemeester De Groot (voorzitter):** klacht over geluidsoverlast van een lokaal bedrijf (ingediend door El Amrani) doorzetten naar de wethouder Handhaving, die niet aanwezig was.\n\n## Openstaande vragen\n- Hoe wordt de parkeerdruk opgevangen als het deelauto-concept ontoereikend blijkt (norm 1,3 vs. 1 parkeerplaats per woning).\n- Wat is de uitkomst van de provinciale subsidieaanvraag in juni, en is die voldoende om de resterende 140.000 euro te dekken?\n- Wat is de actuele status van de fietsbrug bij het station (oorspronkelijk klaar in september)?\n- Welke handhaving vindt plaats van de gemelde geluidsoverlast; dit is nog niet behandeld door de wethouder Handhaving.\n- Blijft het verzoek van Dijkstra staan om het zwembadproject volledig te heroverwegen (in de minderheid gebleven).",
+    "wall_seconds": 4.85,
+    "usage": {
+      "prompt_tokens": 1144,
+      "completion_tokens": 1153,
+      "total_tokens": 2297
+    },
+    "predicted_per_second": null,
+    "correct": true,
+    "score_note": "headers present: ## Besluiten, ## Actiepunten, ## Openstaande vragen"
+  },
+  "strict_instructions": {
+    "content": "{\"samenvatting\":\"Lijn 3: temperatuurafwijking 8 graden gedurende 45 minuten, 12 van 400 eenheden afgekeurd. Defecte sensor vervangen, geen verzending naar klanten.\",\"kernwoorden\":[\"temperatuurafwijking\",\"sensordefect\",\"kwaliteitscontrole\",\"productielijn\",\"afgekeurd product\"],\"risico_score\":0.35,\"vereist_escalatie\":false}",
+    "wall_seconds": 1.88,
+    "usage": {
+      "prompt_tokens": 245,
+      "completion_tokens": 487,
+      "total_tokens": 732
+    },
+    "predicted_per_second": null,
+    "correct": true,
+    "score_note": "valid JSON, keys=True, word_limit=True"
+  },
+  "_summary": {
+    "n_correct": 4,
+    "n_total": 4
+  }
+}

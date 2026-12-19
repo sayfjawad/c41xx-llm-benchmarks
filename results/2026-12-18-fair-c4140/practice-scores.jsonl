@@ -11,6 +11,10 @@
 {"run": "qwennvidia/qwen-on", "python": {"score": 30, "n": 30, "missed": []}, "java": {"score": 30, "n": 30, "missed": []}}
 {"run": "qwen-off", "python": {"score": 30, "n": 30, "missed": []}, "java": {"score": 28, "n": 30, "missed": [8, 30]}}
 {"run": "qwen-on", "python": {"score": 30, "n": 30, "missed": []}, "java": {"score": 30, "n": 30, "missed": []}}
+{"run": "qwen4/qwen4-cap500", "python": {"score": 30, "n": 30, "missed": []}, "java": {"score": 30, "n": 30, "missed": []}}
+{"run": "qwen4/qwen4-high", "python": {"score": 30, "n": 30, "missed": []}, "java": {"score": 30, "n": 30, "missed": []}}
+{"run": "qwen4/qwen4-low", "python": {"score": 30, "n": 30, "missed": []}, "java": {"score": 30, "n": 30, "missed": []}}
+{"run": "qwen4/qwen4-off", "python": {"score": 30, "n": 30, "missed": []}, "java": {"score": 29, "n": 30, "missed": [6]}}
 {"run": "qwenfp8/qwen-cap500", "python": {"score": 30, "n": 30, "missed": []}, "java": {"score": 28, "n": 30, "missed": [8, 30]}}
 {"run": "qwenfp8/qwen-off", "python": {"score": 30, "n": 30, "missed": []}, "java": {"score": 28, "n": 30, "missed": [8, 30]}}
 {"run": "qwenfp8/qwen-on", "python": {"score": 30, "n": 30, "missed": []}, "java": {"score": 30, "n": 30, "missed": []}}

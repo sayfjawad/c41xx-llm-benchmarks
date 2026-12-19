@@ -1,0 +1,12 @@
+{
+  "content": "ANTWOORD 1: Het budget voor PRJ-2247 bedraagt 487.300 euro (te besteden over drie kwartalen). Dit dekt licenties, implementatie en training van circa 180 medewerkers, maar uitdrukkelijk géén maatwerk-koppelingen met externe klantsystemen (daarvoor is apart budget bij de directie nodig).\n\nANTWOORD 2: Fatima El Ouazzani (nu senior inkoper Rotterdam) wordt per 1 september hoofd Inkoop; haar voorganger Robert Dijkhuis gaat diezelfde datum met pensioen na 28 jaar.\n\nANTWOORD 3: De CRM-migratie moet uiterlijk 15 november zijn afgerond. Na die datum vervalt de korting van 12 procent op de licentiekosten volledig.\n\nANTWOORD 4: Het ziekteverzuim is gedaald met 2,5 procentpunt, van 6,8 procent naar 4,3 procent.\n\nANTWOORD 5: Het voorstel voor Overste den Oudenlaan is aangenomen met 9 stemmen voor en 3 tegen. Voorwaarde: de huurovereenkomst mag niet langer dan 5 jaar lopen.\n\nANTWOORD 6: Bas Kremer (juridisch adviseur) is actiehouder, met deadline 20 december.\n\nTOTAALSAMENVATTING\n- Omzet +7,2% naar 214 mln, maar marge onder druk door brandstof (+14%) en lonen (+6%); bij doorbraak van de hedging-drempel van 1,45 euro/litre volgt een prijsverhoging van 3–4% (eerste stap 1,5%).\n- ERP-project PRJ-2247: budget 487.300 euro voor licenties, implementatie en training; maatwerk-koppelingen met klantsystemen vallen hierbuiten. CRM-deel moet vóór 15 november klaar zijn wegens de 12% korting.\n- Personeelswisseling: Robert Dijkhuis gaat per 1 september met pensioen, opvolger Fatima El Ouazzani, met een zes weken overdrachtsperiode vanaf half juli.\n- Duurzaamheid: fase 1 (elektrificatie, kortere ritten, twee DC's) goedgekeurd; fase 2 wacht op RVO-subsidiebesluit in het najaar én een geactualiseerde business case.\n- Huisvesting: kantoor verhuist naar Overste den Oudenlaan (9 voor / 3 tegen, max 5 jaar huur); Bas Kremer toetst het contract vóór 20 december. Ziekteverzuim daalde door hybride werken met 2,5 procentpunt (6,8% → 4,3%).",
+  "usage": {
+    "prompt_tokens": 10012,
+    "completion_tokens": 768,
+    "total_tokens": 10780
+  },
+  "timings": {},
+  "wall_seconds": 9.39,
+  "score": 6,
+  "n_needles": 6
+}

@@ -1,0 +1,51 @@
+{
+  "model": "qwen4-35b",
+  "sizes": [
+    {
+      "ctx_requested": 220000,
+      "prompt_tokens": 253132,
+      "completion_tokens": 281,
+      "content": "ANTWOORD 1: Het project heeft intern de projectreferentie PRJ-2247 (nieuwe geïntegreerde ERP-platform), met een vastgesteld budget van 487.300 euro, te besteden over drie kwartalen.\n\nANTWOORD 2: De controleaanduiding bij positie 25% is RK-93810-214.\n\nANTWOORD 3: De controleaanduiding bij positie 50% is RK-13278-859.\n\nANTWOORD 4: De controleaanduiding bij positie 75% is RK-46048-350.\n\nANTWOORD 5: De controleaanduiding bij positie 100% is RK-39256-242.",
+      "status": "ok",
+      "failure_mode": null,
+      "score": 5,
+      "n_needles": 5,
+      "needles": [
+        {
+          "q": 1,
+          "positie": "0%",
+          "ok": true
+        },
+        {
+          "q": 2,
+          "positie": "25%",
+          "ok": true
+        },
+        {
+          "q": 3,
+          "positie": "50%",
+          "ok": true
+        },
+        {
+          "q": 4,
+          "positie": "75%",
+          "ok": true
+        },
+        {
+          "q": 5,
+          "positie": "100%",
+          "ok": true
+        }
+      ],
+      "wall_seconds": 69.43,
+      "prefill_tps": 0.0,
+      "decode_tps": 0.0,
+      "peak_vram_mb": [
+        30214,
+        30214,
+        30214,
+        30214
+      ]
+    }
+  ]
+}
