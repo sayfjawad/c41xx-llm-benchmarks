@@ -173,3 +173,5 @@ vergelijkbaar met Qwen3.8-Flash-Next (41/43 op twee nodes).
     4-bit gewichten, de 1Cat-code voor dit model, of het model zelf. In 68 code-antwoorden geen enkel geval.
 47. Eindtabel en advies in het verslag: QUASAR houden, nieuwe 1Cat eerst nog testen met afbeeldingen en duur, Nano voor lange documenten en
     Nederlands, Qwen4 nog niet voor Nederlands. c4140-2 is leeg; Nano draait op c4140.
+48. 07:01 UTC, besluit Sayf: Nano is nu een vaste dienst op c4140 (`nano.service`, 127.0.0.1:8093) in plaats van de testcontainer `m5-server`.
+    Getest: start in 15 s, terug na 59 s na een geforceerde crash, temperatuurstop werkt. `mnserve` start niet meer automatisch.
