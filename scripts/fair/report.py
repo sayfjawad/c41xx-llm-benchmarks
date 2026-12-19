@@ -3,7 +3,7 @@
 import glob, json, os, re, statistics as st, sys
 D = sys.argv[1]
 RUNS = [("", "nano", "Mistral 5 Nano 95B-A7B, MXFP4, MTP-3, new 1Cat"), ("", "qwen", "Qwen3.8-27B QUASAR NVFP4, DFlash2, 1Cat 1.5.4 (production)"), ("qwennew", "qwen", "Qwen3.8-27B QUASAR NVFP4, DFlash2, new 1Cat"),
-        ("qwennvidia", "qwen", "Qwen3.8-27B NVIDIA NVFP4/FP8, DFlash2, new 1Cat"), ("qwenfp8", "qwen", "Qwen3.8-27B official FP8, DFlash2, new 1Cat"), ("qwen4", "qwen4", "Qwen4-35B-A3B NVFP4, DFlash2, new 1Cat"), ("calib", "qwen", "CALIBRATION on c4140-2: QUASAR NVFP4, new 1Cat")]
+        ("qwennvidia", "qwen", "Qwen3.8-27B NVIDIA NVFP4/FP8, DFlash2, 1Cat 1.5.4"), ("qwenfp8", "qwen", "Qwen3.8-27B official FP8, DFlash2, new 1Cat"), ("qwen4", "qwen4", "Qwen4-35B-A3B NVFP4, DFlash2, new 1Cat"), ("calib", "qwen", "CALIBRATION on c4140-2: QUASAR NVFP4, new 1Cat")]
 MODES = ["off", "cap500", "low", "high", "on"]
 def load(p):
     try: return json.load(open(p))
@@ -37,7 +37,7 @@ for sub, fam, name in RUNS:
         if K is None: continue
         sec = ""
         part = {"": "start nano" if fam == "nano" else "start qwen\n"}.get(sub, {"qwennew": "start qwen-new", "qwennvidia": "start qwen-nvidia", "qwenfp8": "start qwenfp8", "qwen4": "start qwen4"}.get(sub, ""))
-        sec = log[log.find(part):] if part in log else ""; row = re.search(rf"^\| {fam}-{mo} \|(.*)\|$", sec, re.M); c = [x.strip() for x in row.group(1).split("|")] if row else ["?"] * 6
+        sec = log[log.rfind(part):] if part in log else ""; row = re.search(rf"^\| {fam}-{mo} \|(.*)\|$", sec, re.M); c = [x.strip() for x in row.group(1).split("|")] if row else ["?"] * 6
         sw = load(pre + "-longctx-sweep.json"); s = next((x for x in (sw or {}).get("sizes", []) if x.get("status") == "ok"), None); needle = f"{s['score']}/5 @ {s['prompt_tokens']//1000}k" if s else "–"
         if needle == "–" and not sub and fam == "qwen":
             f = re.search(rf"qwen {mo} sweep +status=ok score=(\d/5) prompt_tokens=(\d+)", fix); needle = f"{f.group(1)} @ {int(f.group(2))//1000}k" if f else "–"

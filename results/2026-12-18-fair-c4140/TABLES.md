@@ -16,8 +16,12 @@ Knowledge is re-scored with one rule for all models (see `know()` in the script)
 | Qwen3.8-27B QUASAR NVFP4, DFlash2, new 1Cat | off | 4/4 | 6/6 | 5/5 | 4/4 | 11/14 | 10/10 | 30 | 28 | 5/5 @ 253k |
 | Qwen3.8-27B QUASAR NVFP4, DFlash2, new 1Cat | cap500 | 4/4 | 6/6 | 5/5 | 4/4 | 13/14 | 10/10 | 30 | 28 | 5/5 @ 253k |
 | Qwen3.8-27B QUASAR NVFP4, DFlash2, new 1Cat | on | 4/4 | 6/6 | 5/5 | 4/4 | 13/14 | 10/10 | 30 | 30 | 5/5 @ 253k |
-| Qwen3.8-27B official FP8, DFlash2, new 1Cat | off | ? | ? | ? | ? | 12/14 | ? | – | – | 5/5 @ 253k |
-| Qwen3.8-27B official FP8, DFlash2, new 1Cat | cap500 | ? | ? | ? | ? | 13/14 | ? | – | – | 5/5 @ 253k |
+| Qwen3.8-27B NVIDIA NVFP4/FP8, DFlash2, 1Cat 1.5.4 | off | 4/4 | 6/6 | 5/5 | 4/4 | 12/14 | 10/10 | 30 | 29 | 5/5 @ 253k |
+| Qwen3.8-27B NVIDIA NVFP4/FP8, DFlash2, 1Cat 1.5.4 | cap500 | 4/4 | 6/6 | 5/5 | 4/4 | 13/14 | 10/10 | 30 | 28 | 5/5 @ 253k |
+| Qwen3.8-27B NVIDIA NVFP4/FP8, DFlash2, 1Cat 1.5.4 | on | 4/4 | 6/6 | 5/5 | 4/4 | 13/14 | 10/10 | 30 | 30 | 5/5 @ 253k |
+| Qwen3.8-27B official FP8, DFlash2, new 1Cat | off | 4/4 | 6/6 | 5/5 | 4/4 | 12/14 | 10/10 | 30 | 28 | 5/5 @ 253k |
+| Qwen3.8-27B official FP8, DFlash2, new 1Cat | cap500 | 4/4 | 6/6 | 5/5 | 4/4 | 13/14 | 10/10 | 30 | 28 | 5/5 @ 253k |
+| Qwen3.8-27B official FP8, DFlash2, new 1Cat | on | 4/4 | 6/6 | 5/5 | 4/4 | 13/14 | 10/10 | 30 | 30 | 5/5 @ 253k |
 
 ## Speed, one user (T=0.6, median of 3)
 
@@ -35,6 +39,11 @@ Wait = time until the first word of the answer. Speed counts answer tokens only.
 | Qwen3.8-27B QUASAR NVFP4, DFlash2, new 1Cat | off | 0.1 | 129 | 5.4 | 0.1 | 444 | 9.3 | 1 |
 | Qwen3.8-27B QUASAR NVFP4, DFlash2, new 1Cat | cap500 | 0.7 | 130 | 5.8 | 1.7 | 421 | 13.7 | 501 |
 | Qwen3.8-27B QUASAR NVFP4, DFlash2, new 1Cat | on | 20.8 | 272 | 23.3 | – | **no complete answer in 3 of 3** | 59.9 | 16000 |
+| Qwen3.8-27B NVIDIA NVFP4/FP8, DFlash2, 1Cat 1.5.4 | off | 0.1 | 89 | 8.5 | 0.1 | 343 | 14.0 | 1 |
+| Qwen3.8-27B NVIDIA NVFP4/FP8, DFlash2, 1Cat 1.5.4 | cap500 | 0.9 | 98 | 8.8 | 2.4 | 330 | 17.4 | 410 |
+| Qwen3.8-27B official FP8, DFlash2, new 1Cat | off | 0.1 | 101 | 6.9 | 0.1 | 366 | 11.0 | 1 |
+| Qwen3.8-27B official FP8, DFlash2, new 1Cat | cap500 | 0.8 | 102 | 7.8 | 2.3 | 329 | 18.9 | 501 |
+| Qwen3.8-27B official FP8, DFlash2, new 1Cat | on | 32.3 | 204 | 35.8 | – | **no complete answer in 3 of 3** | 68.3 | 16000 |
 | CALIBRATION on c4140-2: QUASAR NVFP4, new 1Cat | off | 0.1 | 130 | 5.5 | 0.1 | 450 | 9.5 | 1 |
 
 ## Speed, several users (half Dutch, half code)
@@ -53,6 +62,11 @@ Total = answer tokens per second for all users together, thinking not counted.
 | Qwen3.8-27B QUASAR NVFP4, DFlash2, new 1Cat | off | 576 | 0.1 | 809 | 0.2 | 968 | 0.3 | 22.3 | 0 | 0 of 28 |
 | Qwen3.8-27B QUASAR NVFP4, DFlash2, new 1Cat | cap500 | 504 | 2.7 | 711 | 2.8 | 885 | 5.3 | 33.8 | 0 | 0 of 28 |
 | Qwen3.8-27B QUASAR NVFP4, DFlash2, new 1Cat | on | 15 | 60.8 | 55 | 72.4 | 30 | 67.8 | 172.3 | 0 | 13 of 28 |
+| Qwen3.8-27B NVIDIA NVFP4/FP8, DFlash2, 1Cat 1.5.4 | off | 511 | 0.3 | 473 | 4.1 | 540 | 22.0 | 36.6 | 0 | 0 of 28 |
+| Qwen3.8-27B NVIDIA NVFP4/FP8, DFlash2, 1Cat 1.5.4 | cap500 | 448 | 2.7 | 481 | 11.2 | 498 | 31.3 | 59.1 | 0 | 0 of 28 |
+| Qwen3.8-27B official FP8, DFlash2, new 1Cat | off | 524 | 0.1 | 710 | 0.2 | 966 | 0.3 | 27.3 | 0 | 0 of 28 |
+| Qwen3.8-27B official FP8, DFlash2, new 1Cat | cap500 | 424 | 3.9 | 552 | 5.1 | 856 | 5.8 | 33.0 | 0 | 0 of 28 |
+| Qwen3.8-27B official FP8, DFlash2, new 1Cat | on | 12 | 80.7 | 18 | 73.5 | 41 | 89.0 | 172.1 | 0 | 13 of 28 |
 | CALIBRATION on c4140-2: QUASAR NVFP4, new 1Cat | off | 578 | 0.1 | 808 | 0.2 | 1004 | 0.3 | 25.0 | 0 | 0 of 28 |
 
 ## Reading speed (unique text, no cache)
@@ -68,6 +82,12 @@ Total = answer tokens per second for all users together, thinking not counted.
 | Qwen3.8-27B QUASAR NVFP4, DFlash2, new 1Cat | 140,000 | 40,322 | 8.7 | 4,640 |
 | Qwen3.8-27B QUASAR NVFP4, DFlash2, new 1Cat | 560,000 | 161,162 | 50.7 | 3,179 |
 | Qwen3.8-27B QUASAR NVFP4, DFlash2, new 1Cat | 901,000 | 259,322 | 103.1 | 2,516 |
+| Qwen3.8-27B NVIDIA NVFP4/FP8, DFlash2, 1Cat 1.5.4 | 140,000 | 40,322 | 11.9 | 3,388 |
+| Qwen3.8-27B NVIDIA NVFP4/FP8, DFlash2, 1Cat 1.5.4 | 560,000 | 161,162 | 64.9 | 2,483 |
+| Qwen3.8-27B NVIDIA NVFP4/FP8, DFlash2, 1Cat 1.5.4 | 901,000 | 259,322 | 128.3 | 2,022 |
+| Qwen3.8-27B official FP8, DFlash2, new 1Cat | 140,000 | 40,322 | 8.8 | 4,556 |
+| Qwen3.8-27B official FP8, DFlash2, new 1Cat | 560,000 | 161,162 | 52.7 | 3,060 |
+| Qwen3.8-27B official FP8, DFlash2, new 1Cat | 901,000 | 259,322 | 107.2 | 2,419 |
 | CALIBRATION on c4140-2: QUASAR NVFP4, new 1Cat | 140,000 | 40,322 | 8.5 | 4,722 |
 | CALIBRATION on c4140-2: QUASAR NVFP4, new 1Cat | 560,000 | 161,162 | 50.2 | 3,212 |
 | CALIBRATION on c4140-2: QUASAR NVFP4, new 1Cat | 901,000 | 259,322 | 105.1 | 2,468 |

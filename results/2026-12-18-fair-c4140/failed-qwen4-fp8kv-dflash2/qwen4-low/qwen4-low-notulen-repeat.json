@@ -1,0 +1,38 @@
+{
+  "_summary": {
+    "n_ok": 0,
+    "n_total": 5
+  },
+  "runs": [
+    {
+      "run": 1,
+      "ok": false,
+      "wall_seconds": 27.78,
+      "error": "HTTP Error 500: Internal Server Error"
+    },
+    {
+      "run": 2,
+      "ok": false,
+      "wall_seconds": 0.0,
+      "error": "HTTP Error 500: Internal Server Error"
+    },
+    {
+      "run": 3,
+      "ok": false,
+      "wall_seconds": 0.0,
+      "error": "HTTP Error 500: Internal Server Error"
+    },
+    {
+      "run": 4,
+      "ok": false,
+      "wall_seconds": 0.0,
+      "error": "HTTP Error 500: Internal Server Error"
+    },
+    {
+      "run": 5,
+      "ok": false,
+      "wall_seconds": 0.0,
+      "error": "HTTP Error 500: Internal Server Error"
+    }
+  ]
+}

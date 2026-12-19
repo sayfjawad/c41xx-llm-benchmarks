@@ -16,3 +16,117 @@ qwen vram 29870 MiB 29870 MiB 29870 MiB 29870 MiB
 check qwen off thinking chars 0 answer '391'
 check qwen cap500 thinking chars 117 answer '391'
 check qwen on thinking chars 207 answer '391'
+| qwen-off | 4/4 | 6/6 | 5/5 | 4/4 | 11/14 | 10/10 | 253k | – | – | – |
+qwen-off SCORE python: 30 / 30
+qwen-off SCORE java: 28 / 30
+23:59:53 quality qwen off done
+| qwen-cap500 | 4/4 | 6/6 | 5/5 | 4/4 | 12/14 | 10/10 | 253k | – | – | – |
+qwen-cap500 SCORE python: 30 / 30
+qwen-cap500 SCORE java: 28 / 30
+23:59:53 quality qwen cap500 done
+| qwen-on | 4/4 | 6/6 | 5/5 | 4/4 | 11/14 | 10/10 | 253k | – | – | – |
+qwen-on SCORE python: 30 / 30
+qwen-on SCORE java: 30 / 30
+00:06:06 quality qwen on done
+00:06:06 speed qwen
+qwen long 140000 chars: 40322 tokens, answer starts after 8.85 s = 4556 t/s read
+qwen long 560000 chars: 161162 tokens, answer starts after 52.66 s = 3060 t/s read
+qwen long 901000 chars: 259322 tokens, answer starts after 107.19 s = 2419 t/s read
+qwen off     1 user nl  : waits 0.1 s, answer 103.2 t/s, done after 6.4 s, tokens answer/total 661/662, cut 0
+qwen off     1 user nl2 : waits 0.1 s, answer 100.1 t/s, done after 7.5 s, tokens answer/total 751/752, cut 0
+qwen off     1 user code: waits 0.1 s, answer 365.9 t/s, done after 11.0 s, tokens answer/total 4098/4099, cut 0
+qwen off      4 users: answers 524.3 t/s total (with thinking 524.6), typical wait 0.1 s, done 15.6 s, all done 21.2 s, failed 0
+qwen off      8 users: answers 710.5 t/s total (with thinking 710.9), typical wait 0.2 s, done 18.3 s, all done 24.0 s, failed 0
+qwen off     16 users: answers 965.9 t/s total (with thinking 966.4), typical wait 0.3 s, done 27.3 s, all done 41.2 s, failed 0
+qwen cap500  1 user nl  : waits 0.7 s, answer 103.6 t/s, done after 7.5 s, tokens answer/total 702/845, cut 0
+qwen cap500  1 user nl2 : waits 1.0 s, answer 95.9 t/s, done after 8.2 s, tokens answer/total 689/884, cut 0
+qwen cap500  1 user code: waits 2.3 s, answer 329.0 t/s, done after 18.9 s, tokens answer/total 5524/6025, cut 0
+qwen cap500   4 users: answers 423.7 t/s total (with thinking 483.3), typical wait 3.9 s, done 17.9 s, all done 26.7 s, failed 0
+qwen cap500   8 users: answers 551.7 t/s total (with thinking 615.6), typical wait 5.1 s, done 27.8 s, all done 44.4 s, failed 0
+qwen cap500  16 users: answers 855.9 t/s total (with thinking 954.6), typical wait 5.8 s, done 33.0 s, all done 52.3 s, failed 0
+qwen on      1 user nl  : waits 33.0 s, answer 205.4 t/s, done after 37.0 s, tokens answer/total 631/9940, cut 0
+qwen on      1 user nl2 : waits 31.7 s, answer 202.4 t/s, done after 34.6 s, tokens answer/total 685/8397, cut 0
+qwen on      1 user code: waits 0 s, answer 0 t/s, done after 68.3 s, tokens answer/total 0/16000, cut 3
+qwen on       4 users: answers 11.6 t/s total (with thinking 502.0), typical wait 80.7 s, done 109.3 s, all done 112.9 s, failed 0
+qwen on       8 users: answers 17.9 t/s total (with thinking 656.5), typical wait 73.5 s, done 119.5 s, all done 150.1 s, failed 0
+qwen on      16 users: answers 41.4 t/s total (with thinking 907.7), typical wait 89.0 s, done 172.1 s, all done 203.3 s, failed 0
+00:31:30 qwenfp8 tested
+00:31:38 download RadixArk/Qwen4-35B-A3B-NVFP4
+RadixArk/Qwen4-35B-A3B-NVFP4 sha256 ok: 11 / 11
+00:38:37 download incoai/Qwen4-35B-A3B-DFlash2
+incoai/Qwen4-35B-A3B-DFlash2 sha256 ok: 1 / 1
+00:38:53 start qwen4
+qwen4 vram 30010 MiB 30010 MiB 30010 MiB 30010 MiB
+check qwen4 off thinking chars 0 answer '391'
+check qwen4 cap500 thinking chars 3 answer '391'
+check qwen4 low thinking chars 3 answer '391'
+check qwen4 high thinking chars 42 answer '391'
+| qwen4-off | 4/4 | – | 0/5 | – | – | – | 0k (1✗) | – | – | – |
+| qwen4-low | 4/4 | – | 0/5 | – | – | – | 0k (1✗) | – | – | – |
+00:40:28 quality qwen4 off done
+00:40:28 quality qwen4 low done
+| qwen4-high | – | – | 0/5 | – | – | – | 0k (1✗) | – | – | – |
+00:40:28 quality qwen4 high done
+| qwen4-cap500 | – | – | 0/5 | – | – | – | 0k (1✗) | – | – | – |
+00:40:28 quality qwen4 cap500 done
+00:40:28 speed qwen4
+qwen4 long failed {'error': '<urlopen error [Errno 111] Connection refused>'}
+qwen4 long failed {'error': '<urlopen error [Errno 111] Connection refused>'}
+qwen4 long failed {'error': '<urlopen error [Errno 111] Connection refused>'}
+qwen4 Traceback (most recent call last):
+qwen4   File "/usr/lib/python3.12/urllib/request.py", line 1344, in do_open
+qwen4     h.request(req.get_method(), req.selector, req.data, headers,
+qwen4   File "/usr/lib/python3.12/http/client.py", line 1336, in request
+qwen4     self._send_request(method, url, body, headers, encode_chunked)
+qwen4   File "/usr/lib/python3.12/http/client.py", line 1382, in _send_request
+qwen4     self.endheaders(body, encode_chunked=encode_chunked)
+qwen4   File "/usr/lib/python3.12/http/client.py", line 1331, in endheaders
+qwen4     self._send_output(message_body, encode_chunked=encode_chunked)
+qwen4   File "/usr/lib/python3.12/http/client.py", line 1091, in _send_output
+qwen4     self.send(msg)
+qwen4   File "/usr/lib/python3.12/http/client.py", line 1035, in send
+qwen4     self.connect()
+qwen4   File "/usr/lib/python3.12/http/client.py", line 1001, in connect
+qwen4     self.sock = self._create_connection(
+qwen4                 ^^^^^^^^^^^^^^^^^^^^^^^^
+qwen4   File "/usr/lib/python3.12/socket.py", line 852, in create_connection
+qwen4     raise exceptions[0]
+qwen4   File "/usr/lib/python3.12/socket.py", line 837, in create_connection
+qwen4     sock.connect(sa)
+qwen4 ConnectionRefusedError: [Errno 111] Connection refused
+qwen4 
+qwen4 During handling of the above exception, another exception occurred:
+qwen4 
+qwen4 Traceback (most recent call last):
+qwen4   File "/data/bench-run/fair/fairspeed.py", line 29, in <module>
+qwen4     one(mode, P["nl"]); row = {}
+qwen4     ^^^^^^^^^^^^^^^^^^
+qwen4   File "/data/bench-run/fair/fairspeed.py", line 12, in one
+qwen4     o = gen(FAM, mode, [{"role": "user", "content": f"[{time.time_ns()}] {p}"}], n, 0.6); a = count(FAM, o["content"]); fa = o["first_answer"]
+qwen4         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+qwen4   File "/data/bench-run/fair/fairgen.py", line 54, in gen
+qwen4     o = stream(fam, "/v1/chat/completions", {"messages": msgs, "max_tokens": max_tokens, **s, **k})
+qwen4         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+qwen4   File "/data/bench-run/fair/fairgen.py", line 25, in stream
+qwen4     with urllib.request.urlopen(rq, timeout=3600) as r:
+qwen4          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+qwen4   File "/usr/lib/python3.12/urllib/request.py", line 215, in urlopen
+qwen4     return opener.open(url, data, timeout)
+qwen4            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+qwen4   File "/usr/lib/python3.12/urllib/request.py", line 515, in open
+qwen4     response = self._open(req, data)
+qwen4                ^^^^^^^^^^^^^^^^^^^^^
+qwen4   File "/usr/lib/python3.12/urllib/request.py", line 532, in _open
+qwen4     result = self._call_chain(self.handle_open, protocol, protocol +
+qwen4              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+qwen4   File "/usr/lib/python3.12/urllib/request.py", line 492, in _call_chain
+qwen4     result = func(*args)
+qwen4              ^^^^^^^^^^^
+qwen4   File "/usr/lib/python3.12/urllib/request.py", line 1373, in http_open
+qwen4     return self.do_open(http.client.HTTPConnection, req)
+qwen4            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+qwen4   File "/usr/lib/python3.12/urllib/request.py", line 1347, in do_open
+qwen4     raise URLError(err)
+qwen4 urllib.error.URLError: <urlopen error [Errno 111] Connection refused>
+00:40:39 NODE2-DONE
+00:41:23 download RadixArk/Qwen4-35B-A3B-NVFP4

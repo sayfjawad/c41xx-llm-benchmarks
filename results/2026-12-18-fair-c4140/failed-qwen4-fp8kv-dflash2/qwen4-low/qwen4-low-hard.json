@@ -1,0 +1,54 @@
+{
+  "hard_reasoning": {
+    "content": "**Stap 1 – Ploeg 1 (08:00–16:00, 8 uur)**\n- Eerste 3 uur: 3 × 120 = 360 pakketten\n- Rest (5 uur): 5 × 90 = 450 pakketten\n- Subtotaal: 360 + 450 = **810**\n\n**Stap 2 – Ploeg 2 (08:00–16:00, met pauze)**\n- Totale werktijd: 8 uur − 45 min = 8 − 0,75 = 7,25 uur\n- 7,25 × 100 = **725** pakketten\n\n**Stap 3 – Ploeg 3 (10:00–16:00, 6 uur)**\n- 6 × 110 = **660** pakketten\n\n**Stap 4 – Totaal**\n- 810 + 725 + 660 = 2195\n\nEINDANTWOORD: 2195",
+    "wall_seconds": 1.19,
+    "usage": {
+      "prompt_tokens": 258,
+      "completion_tokens": 370,
+      "total_tokens": 628
+    },
+    "predicted_per_second": null,
+    "correct": true,
+    "score_note": "expected 2195, got 2195"
+  },
+  "hard_coding": {
+    "content": "```python\nfrom collections import OrderedDict\n\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        if capacity <= 0:\n            raise ValueError(\"capacity must be a positive integer\")\n        self.capacity = capacity\n        self._data = OrderedDict()\n\n    def get(self, key: int) -> int:\n        if key not in self._data:\n            return -1\n        self._data.move_to_end(key)\n        return self._data[key]\n\n    def put(self, key: int, value: int) -> None:\n        if key in self._data:\n            self._data.move_to_end(key)\n        elif len(self._data) >= self.capacity:\n            self._data.popitem(last=False)\n        self._data[key] = value\n```",
+    "wall_seconds": 0.75,
+    "usage": {
+      "prompt_tokens": 188,
+      "completion_tokens": 197,
+      "total_tokens": 385
+    },
+    "predicted_per_second": null,
+    "correct": true,
+    "score_note": "has LRUCache=True, OrderedDict=True, get/put=True/True"
+  },
+  "scribr_notulen": {
+    "content": "## Besluiten\n- **Begrotingswijziging zwembad – aangenomen (6 voor, 1 tegen; tegen: Dijkstra):** 200.000 euro wordt nu vrijgemaakt uit de algemene reserve voor de overschrijding van 340.000 euro (gestegen materiaalkosten + niet voorziene asbestsanering).\n- **Voorwaarde bij zwembadbesluit (steun El Amrani, akkoord wethouder Bakker):** bij afwijzing van de provinciale subsidie komt er een *nieuw raadsvoorstel* voor de resterende 140.000 euro, in plaats van automatisch bijstorten uit de reserve. Het resterende bedrag wordt pas in juni, na de subsidie-uitslag, beslist.\n- **Bestemmingsplan Noorderpark – uitgesteld:** er wordt géén besluit genomen over het plan (120 woningen, 40% sociale huur). Eerst wordt een onafhankelijke verkeerstoets uitgevoerd; besluit daarna.\n- **Agenda en opening/vordering:** agenda met 3 punten vastgesteld; vergadering geopend om 19:30 en gesloten om 21:05.\n\n## Actiepunten (met wie verantwoordelijk is)\n- **Wethouder Bakker:** raadsvoorstel voor de resterende 140.000 euro zwembad uiterlijk agenderen in de raadsvergadering van juli, ongeacht de uitkomst van de subsidieaanvraag.\n- **Wethouder Bakker:** lopende subsidieaanvraag bij de provincie volgen (uitslag in juni).\n- **Wethouder Smit:** onafhankelijke verkeerstoets laten uitvoeren voor het bestemmingsplan Noorderpark en de resultaten terugkoppelen in de raadsvergadering van mei.\n- **Burgemeester De Groot:** status fietsbrug bij het station opvragen bij de projectleider en terugkoppelen in de volgende vergadering.\n- **Voorzitter/college:** klacht van raadslid El Amrani over geluidsoverlast van een lokaal bedrijf doorzetten naar de wethouder Handhaving (niet aanwezig bij deze vergadering).\n\n## Openstaande vragen\n- **Parkeerdruk Noorderpark:** hoe wordt de parkeerdruk opgevangen als het deelauto-concept ontoereikend blijkt? (norm is 1,3 parkeerplaatsen per woning; plan voorziet er 1,0)\n- **Financiering zwembad:** wordt de provinciale subsidie in juni toegekend? Zo nee, welke financieringsroute kiest het college in het nieuwe raadsvoorstel?\n- **Fietsbrug station:** wat is de actuele status en nieuwe doorlooptijd, nu de oorspronkelijke oplevering in september niet is gehaald?\n- **Geluidsoverlast:** welke handhaving wordt toegepast door de wethouder Handhaving?\n- **Project zwembad:** raadslid Dijkstra bepleit heroverweging van het volledige project – dit punt is niet meegenomen in het besluit.",
+    "wall_seconds": 3.71,
+    "usage": {
+      "prompt_tokens": 1144,
+      "completion_tokens": 734,
+      "total_tokens": 1878
+    },
+    "predicted_per_second": null,
+    "correct": true,
+    "score_note": "headers present: ## Besluiten, ## Actiepunten, ## Openstaande vragen"
+  },
+  "strict_instructions": {
+    "content": "{\"samenvatting\":\"Op lijn 3 trad 45 minuten een temperatuurafwijking van acht graden op; defecte sensor vervangen, 12 van 400 eenheden afgekeurd, geen verzending naar klanten.\",\"kernwoorden\":[\"temperatuurafwijking\",\"sensordefect\",\"lijn 3\",\"kwaliteitscontrole\",\"afgekeurde batch\"],\"risico_score\":0.35,\"vereist_escalatie\":false}",
+    "wall_seconds": 1.82,
+    "usage": {
+      "prompt_tokens": 245,
+      "completion_tokens": 444,
+      "total_tokens": 689
+    },
+    "predicted_per_second": null,
+    "correct": true,
+    "score_note": "valid JSON, keys=True, word_limit=True"
+  },
+  "_summary": {
+    "n_correct": 4,
+    "n_total": 4
+  }
+}

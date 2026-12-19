@@ -1,0 +1,54 @@
+{
+  "hard_reasoning": {
+    "content": "EINDANTWOORD: 2195",
+    "wall_seconds": 6.05,
+    "usage": {
+      "prompt_tokens": 288,
+      "completion_tokens": 863,
+      "total_tokens": 1151
+    },
+    "predicted_per_second": null,
+    "correct": true,
+    "score_note": "expected 2195, got 2195"
+  },
+  "hard_coding": {
+    "content": "```python\nclass Node:\n    __slots__ = (\"key\", \"value\", \"prev\", \"next\")\n\n    def __init__(self, key: int = 0, value: int = 0):\n        self.key = key\n        self.value = value\n        self.prev = None\n        self.next = None\n\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.capacity = capacity\n        self.cache = {}\n        self.head = Node()\n        self.tail = Node()\n        self.head.next = self.tail\n        self.tail.prev = self.head\n\n    def _remove(self, node: Node) -> None:\n        node.prev.next = node.next\n        node.next.prev = node.prev\n\n    def _add_to_front(self, node: Node) -> None:\n        node.prev = self.head\n        node.next = self.head.next\n        self.head.next.prev = node\n        self.head.next = node\n\n    def get(self, key: int) -> int:\n        if key not in self.cache:\n            return -1\n\n        node = self.cache[key]\n        self._remove(node)\n        self._add_to_front(node)\n        return node.value\n\n    def put(self, key: int, value: int) -> None:\n        if self.capacity <= 0:\n            return\n\n        if key in self.cache:\n            node = self.cache[key]\n            node.value = value\n            self._remove(node)\n            self._add_to_front(node)\n        else:\n            node = Node(key, value)\n            self.cache[key] = node\n            self._add_to_front(node)\n\n            if len(self.cache) > self.capacity:\n                lru = self.tail.prev\n                self._remove(lru)\n                del self.cache[lru.key]\n```",
+    "wall_seconds": 11.36,
+    "usage": {
+      "prompt_tokens": 218,
+      "completion_tokens": 1689,
+      "total_tokens": 1907
+    },
+    "predicted_per_second": null,
+    "correct": true,
+    "score_note": "has LRUCache=True, OrderedDict=False, get/put=True/True"
+  },
+  "scribr_notulen": {
+    "content": "## Besluiten\n- De agenda is vastgesteld.\n- De begrotingswijziging voor het zwembad wordt aangenomen: 200.000 euro wordt nu vrijgegeven uit de algemene reserve en de resterende 140.000 euro wordt pas besloten na de subsidie-uitslag in juni.\n- Als de subsidie wordt afgewezen, moet er een nieuw raadsvoorstel komen in plaats van automatisch bijstorten uit de reserve.\n- Het voorstel is aangenomen met 6 stemmen voor en 1 tegen (Dijkstra).\n- Het voorstel van Jansen voor een onafhankelijke verkeerstoets vóór besluitvorming over het bestemmingsplan Noorderpark wordt door een meerderheid gesteund.\n- Over het bestemmingsplan Noorderpark zelf wordt nog geen besluit genomen.\n- De klacht over geluidsoverlast van een lokaal bedrijf wordt doorverwezen naar de wethouder Handhaving.\n\n## Actiepunten (met wie verantwoordelijk is)\n- Wethouder Bakker: zorgt dat het raadsvoorstel voor de resterende 140.000 euro uiterlijk in de raadsvergadering van juli wordt geagendeerd, ongeacht de uitkomst van de subsidie.\n- Wethouder Smit: laat een onafhankelijke verkeerstoets uitvoeren voor het bestemmingsplan Noorderpark en koppelt de resultaten terug in de vergadering van mei.\n- Burgemeester De Groot: vraagt de status van de fietsbrug bij het station na bij de projectleider en koppelt dit terug in de volgende vergadering.\n- Burgemeester De Groot (voorzitter): zet de klacht over geluidsoverlast van een lokaal bedrijf door naar wethouder Handhaving (wethouder niet aanwezig).\n\n## Openstaande vragen\n- Hoe wordt de parkeerdruk opgevangen als het deelauto-concept niet voldoende blijkt?\n- Wat is de actuele status van de fietsbrug bij het station, die volgens de laatste update in september klaar zou zijn?",
+    "wall_seconds": 50.08,
+    "usage": {
+      "prompt_tokens": 1174,
+      "completion_tokens": 7263,
+      "total_tokens": 8437
+    },
+    "predicted_per_second": null,
+    "correct": true,
+    "score_note": "headers present: ## Besluiten, ## Actiepunten, ## Openstaande vragen"
+  },
+  "strict_instructions": {
+    "content": "{\n  \"samenvatting\": \"Temperatuurafwijking op lijn 3 veroorzaakte 12 afkeuringen van 400 eenheden; sensor vervangen en geen klantproduct verzonden.\",\n  \"kernwoorden\": [\n    \"temperatuurafwijking\",\n    \"sensor\",\n    \"afkeuring\",\n    \"kwaliteitscontrole\",\n    \"batch\"\n  ],\n  \"risico_score\": 0.35,\n  \"vereist_escalatie\": false\n}",
+    "wall_seconds": 7.6,
+    "usage": {
+      "prompt_tokens": 275,
+      "completion_tokens": 997,
+      "total_tokens": 1272
+    },
+    "predicted_per_second": null,
+    "correct": true,
+    "score_note": "valid JSON, keys=True, word_limit=True"
+  },
+  "_summary": {
+    "n_correct": 4,
+    "n_total": 4
+  }
+}

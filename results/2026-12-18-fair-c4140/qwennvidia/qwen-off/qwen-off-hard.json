@@ -1,0 +1,54 @@
+{
+  "hard_reasoning": {
+    "content": "Om het totale aantal verwerkte pakketten te berekenen, analyseren we de prestaties van elke ploeg afzonderlijk voor de periode van 08:00 tot 16:00.\n\n**Ploeg 1:**\n*   **Tijdspanne:** 08:00 tot 16:00 (totaal 8 uur).\n*   **Eerste fase:** De eerste 3 uur (van 08:00 tot 11:00) werkt de ploeg met een snelheid van 120 pakketten per uur.\n    *   Aantal pakketten = $3 \\text{ uur} \\times 120 \\text{ pakketten/uur} = 360$ pakketten.\n*   **Tweede fase:** De resterende tijd is $8 - 3 = 5$ uur (van 11:00 tot 16:00). De snelheid is dan 90 pakketten per uur.\n    *   Aantal pakketten = $5 \\text{ uur} \\times 90 \\text{ pakketten/uur} = 450$ pakketten.\n*   **Totaal Ploeg 1:** $360 + 450 = 810$ pakketten.\n\n**Ploeg 2:**\n*   **Tijdspanne:** 08:00 tot 16:00 (totaal 8 uur werkuren op papier, maar er is een pauze).\n*   **Werkritme:** Constant 100 pakketten per uur.\n*   **Pauze:** Na 5 uur werken neemt de ploeg een pauze van 45 minuten.\n    *   Werkuren vóór pauze: 5 uur.\n    *   Tijd van pauze: Van 13:00 (na 5 uur vanaf 08:00) tot 13:45.\n    *   Werkuren na pauze: Van 13:45 tot 16:00.\n        *   Van 13:45 tot 14:00 zijn het 15 minuten (0,25 uur).\n        *   Van 14:00 tot 16:00 zijn het 2 uur.\n        *   Totaal werkuren na pauze = $2 + 0,25 = 2,25$ uur.\n*   **Totale werkelijke werkuren:** $5 \\text{ uur} + 2,25 \\text{ uur} = 7,25$ uur.\n*   **Aantal pakketten:** $7,25 \\text{ uur} \\times 100 \\text{ pakketten/uur} = 725$ pakketten.\n\n**Ploeg 3:**\n*   **Starttijd:** 10:00.\n*   **Eindtijd:** 16:00.\n*   **Duur:** Van 10:00 tot 16:00 is 6 uur.\n*   **Snelheid:** Constant 110 pakketten per uur.\n*   **Aantal pakketten:** $6 \\text{ uur} \\times 110 \\text{ pakketten/uur} = 660$ pakketten.\n\n**Totaal aantal pakketten:**\n*   Ploeg 1: 810\n*   Ploeg 2: 725\n*   Ploeg 3: 660\n\nSom: $810 + 725 + 660$\n$810 + 725 = 1535$\n$1535 + 660 = 2195$\n\nEINDANTWOORD: 2195",
+    "wall_seconds": 4.83,
+    "usage": {
+      "prompt_tokens": 248,
+      "completion_tokens": 864,
+      "total_tokens": 1112
+    },
+    "predicted_per_second": null,
+    "correct": true,
+    "score_note": "expected 2195, got 2195"
+  },
+  "hard_coding": {
+    "content": "```python\nclass LRUCache:\n    class Node:\n        __slots__ = ('key', 'value', 'prev', 'next')\n\n        def __init__(self, key=0, value=0):\n            self.key = key\n            self.value = value\n            self.prev = None\n            self.next = None\n\n    def __init__(self, capacity: int):\n        self.capacity = capacity\n        self.cache = {}\n        # Dummy head and tail nodes\n        self.head = self.Node()\n        self.tail = self.Node()\n        self.head.next = self.tail\n        self.tail.prev = self.head\n\n    def _remove(self, node):\n        \"\"\"Remove a node from the linked list.\"\"\"\n        prev_node = node.prev\n        next_node = node.next\n        prev_node.next = next_node\n        next_node.prev = prev_node\n\n    def _add_to_front(self, node):\n        \"\"\"Add a node right after the head (most recently used position).\"\"\"\n        next_node = self.head.next\n        self.head.next = node\n        node.prev = self.head\n        node.next = next_node\n        next_node.prev = node\n\n    def get(self, key: int) -> int:\n        if key not in self.cache:\n            return -1\n        node = self.cache[key]\n        # Move to front (mark as most recently used)\n        self._remove(node)\n        self._add_to_front(node)\n        return node.value\n\n    def put(self, key: int, value: int) -> None:\n        if key in self.cache:\n            node = self.cache[key]\n            node.value = value\n            # Move to front\n            self._remove(node)\n            self._add_to_front(node)\n        else:\n            new_node = self.Node(key, value)\n            self.cache[key] = new_node\n            self._add_to_front(new_node)\n            if len(self.cache) > self.capacity:\n                # Remove least recently used (node before tail)\n                lru_node = self.tail.prev\n                self._remove(lru_node)\n                del self.cache[lru_node.key]\n```",
+    "wall_seconds": 2.16,
+    "usage": {
+      "prompt_tokens": 178,
+      "completion_tokens": 467,
+      "total_tokens": 645
+    },
+    "predicted_per_second": null,
+    "correct": true,
+    "score_note": "has LRUCache=True, OrderedDict=False, get/put=True/True"
+  },
+  "scribr_notulen": {
+    "content": "## Besluiten\n*   **Zwembad (Begrotingswijziging):** Het voorstel van raadslid Verhoeven is aangenomen met 6 stemmen voor en 1 tegen. Hierbij wordt nu €200.000 vrijgegeven uit de algemene reserve. De resterende €140.000 wordt pas besloten na de subsidie-uitslag in juni.\n*   **Zwembad (Voorwaarde):** Er is akkoord gegaan met de harde voorwaarde van raadslid El Amrani: indien de provinciale subsidie wordt afgewezen, moet er een nieuw raadsvoorstel worden ingediend in plaats van automatisch bijstorten uit de reserve.\n*   **Bestemmingsplan Noorderpark:** Er wordt nog geen besluit genomen over het bestemmingsplan zelf. De raad heeft ingestemd met het uitvoeren van een onafhankelijke verkeerstoets voordat verder wordt besloten.\n\n## Actiepunten (met wie verantwoordelijk is)\n*   **Wethouder Bakker:** Zorgt dat het raadsvoorstel voor de resterende €140.000 (zwembad) uiterlijk in de raadsvergadering van juli wordt geagendeerd, ongeacht de uitkomst van de subsidie.\n*   **Wethouder Smit:** Laat een onafhankelijke verkeerstoets uitvoeren voor het bestemmingsplan Noorderpark en koppelt de resultaten terug in de vergadering van mei.\n*   **Burgemeester De Groot:** Vraagt de status van de fietsbrug bij het station na bij de projectleider en koppelt dit terug in de volgende vergadering.\n*   **De voorzitter / Gemeente:** Doet de klacht over geluidsoverlast van een lokaal bedrijf door naar de wethouder Handhaving (die niet aanwezig was).\n\n## Openstaande vragen\n*   Hoe wordt de parkeerdruk opgevangen als het deelauto-concept in het bestemmingsplan Noorderpark niet voldoende blijkt?",
+    "wall_seconds": 3.16,
+    "usage": {
+      "prompt_tokens": 1134,
+      "completion_tokens": 459,
+      "total_tokens": 1593
+    },
+    "predicted_per_second": null,
+    "correct": true,
+    "score_note": "headers present: ## Besluiten, ## Actiepunten, ## Openstaande vragen"
+  },
+  "strict_instructions": {
+    "content": "{\n  \"samenvatting\": \"Temperatuurafwijking op lijn drie veroorzaakte twaalf afkeuringen. Defecte sensor vervangen. Geen klantproducten verzonden uit de betreffende batch.\",\n  \"kernwoorden\": [\n    \"temperatuur\",\n    \"sensor\",\n    \"afkeuring\",\n    \"lijn\",\n    \"batch\"\n  ],\n  \"risico_score\": 0.25,\n  \"vereist_escalatie\": false\n}",
+    "wall_seconds": 1.15,
+    "usage": {
+      "prompt_tokens": 235,
+      "completion_tokens": 115,
+      "total_tokens": 350
+    },
+    "predicted_per_second": null,
+    "correct": true,
+    "score_note": "valid JSON, keys=True, word_limit=True"
+  },
+  "_summary": {
+    "n_correct": 4,
+    "n_total": 4
+  }
+}

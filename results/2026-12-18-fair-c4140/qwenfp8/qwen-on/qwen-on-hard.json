@@ -1,0 +1,54 @@
+{
+  "hard_reasoning": {
+    "content": "Ploeg 1:\n- Eerste 3 uur: 3 × 120 = 360 pakketten\n- Resterende 5 uur: 5 × 90 = 450 pakketten\n- Totaal ploeg 1: 360 + 450 = 810 pakketten\n\nPloeg 2:\n- Werkt eerst 5 uur: 5 × 100 = 500 pakketten\n- Pauze van 45 minuten\n- Daarna nog 2 uur en 15 minuten = 2,25 uur: 2,25 × 100 = 225 pakketten\n- Totaal ploeg 2: 500 + 225 = 725 pakketten\n\nPloeg 3:\n- Werkt van 10:00 tot 16:00 = 6 uur\n- 6 × 110 = 660 pakketten\n\nTotaal:\n810 + 725 + 660 = 2195 pakketten\n\nEINDANTWOORD: 2195",
+    "wall_seconds": 8.04,
+    "usage": {
+      "prompt_tokens": 288,
+      "completion_tokens": 1026,
+      "total_tokens": 1314
+    },
+    "predicted_per_second": null,
+    "correct": true,
+    "score_note": "expected 2195, got 2195"
+  },
+  "hard_coding": {
+    "content": "```python\nfrom collections import OrderedDict\n\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.capacity = capacity\n        self.cache = OrderedDict()\n\n    def get(self, key: int) -> int:\n        if key not in self.cache:\n            return -1\n        self.cache.move_to_end(key)\n        return self.cache[key]\n\n    def put(self, key: int, value: int) -> None:\n        if self.capacity <= 0:\n            return\n\n        if key in self.cache:\n            self.cache.move_to_end(key)\n            self.cache[key] = value\n        else:\n            if len(self.cache) >= self.capacity:\n                self.cache.popitem(last=False)\n            self.cache[key] = value\n```",
+    "wall_seconds": 3.07,
+    "usage": {
+      "prompt_tokens": 218,
+      "completion_tokens": 455,
+      "total_tokens": 673
+    },
+    "predicted_per_second": null,
+    "correct": true,
+    "score_note": "has LRUCache=True, OrderedDict=True, get/put=True/True"
+  },
+  "scribr_notulen": {
+    "content": "## Besluiten\n- De agenda wordt vastgesteld.\n- Begrotingswijziging zwembad: het voorstel van Verhoeven, met de voorwaarde van El Amrani, wordt aangenomen met 6 stemmen voor en 1 tegen (Dijkstra).\n- Er worden nu €200.000 vrijgemaakt uit de algemene reserve voor de extra kosten van de zwembadrenovatie.\n- De resterende €140.000 wordt pas besloten na de subsidie-uitslag in juni.\n- Als de subsidie wordt afgewezen, komt er een nieuw raadsvoorstel in plaats van automatisch bijstorten uit de reserve.\n- Over het bestemmingsplan Noorderpark wordt nog geen besluit genomen; eerst wordt een onafhankelijke verkeerstoets uitgevoerd en worden de resultaten in de vergadering van mei teruggekoppeld.\n\n## Actiepunten (met wie verantwoordelijk is)\n- Wethouder Bakker: zorgt dat het raadsvoorstel voor de resterende €140.000 uiterlijk in de raadsvergadering van juli wordt geagendeerd, ongeacht de subsidie-uitslag.\n- Wethouder Smit: laat een onafhankelijke verkeerstoets uitvoeren voor het bestemmingsplan Noorderpark en koppelt de resultaten terug in de vergadering van mei.\n- Burgemeester De Groot: vraagt de status van de fietsbrug bij het station na bij de projectleider en koppelt dit terug in de volgende vergadering.\n- Burgemeester De Groot (als voorzitter): zet de klacht over geluidsoverlast door naar de wethouder Handhaving (niet aanwezig).\n\n## Openstaande vragen\n- Hoe wordt de parkeerdruk opgevangen als het deelauto-concept niet voldoende blijkt?",
+    "wall_seconds": 53.15,
+    "usage": {
+      "prompt_tokens": 1174,
+      "completion_tokens": 6341,
+      "total_tokens": 7515
+    },
+    "predicted_per_second": null,
+    "correct": true,
+    "score_note": "headers present: ## Besluiten, ## Actiepunten, ## Openstaande vragen"
+  },
+  "strict_instructions": {
+    "content": "{\n  \"samenvatting\": \"Op lijn drie ontstond een temperatuurafwijking van acht graden gedurende veertigvijf minuten, waardoor twaalf van de vierhonderd eenheden werden afgekeurd; de defecte sensor is vervangen en geen product is verzonden.\",\n  \"kernwoorden\": [\n    \"temperatuur\",\n    \"afwijking\",\n    \"sensor\",\n    \"kwaliteit\",\n    \"batch\"\n  ],\n  \"risico_score\": 0.35,\n  \"vereist_escalatie\": false\n}",
+    "wall_seconds": 16.33,
+    "usage": {
+      "prompt_tokens": 275,
+      "completion_tokens": 2210,
+      "total_tokens": 2485
+    },
+    "predicted_per_second": null,
+    "correct": true,
+    "score_note": "valid JSON, keys=True, word_limit=True"
+  },
+  "_summary": {
+    "n_correct": 4,
+    "n_total": 4
+  }
+}

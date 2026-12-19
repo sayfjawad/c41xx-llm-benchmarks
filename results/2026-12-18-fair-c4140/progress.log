@@ -134,3 +134,23 @@ qwen-new own budget 500: stop tokens 715 answer chars 809 97 t/s
 23:51:53 PART2-DONE (Nano running again)
 23:51:53 remove test pack 96af143f3d84b0a283a3826b8d590e86 22G
 23:51:54 download nvidia/Qwen3.8-27B-NVFP4
+nvidia weights sha256 ok: 3 / 3
+23:55:27 start qwen-nvidia on new 1Cat
+23:55:44 new 1Cat failed with nvidia weights, trying 1.5.4
+qwen vram 27210 MiB 27210 MiB 27210 MiB 27210 MiB
+check qwen off thinking chars 0 answer '391'
+check qwen cap500 thinking chars 159 answer '391'
+check qwen on thinking chars 207 answer '391'
+| qwen-off | 4/4 | 6/6 | 5/5 | 4/4 | 11/14 | 10/10 | 253k | – | – | – |
+qwen-off SCORE python: 30 / 30
+qwen-off SCORE java: 29 / 30
+00:08:56 quality qwen off done
+| qwen-cap500 | 4/4 | 6/6 | 5/5 | 4/4 | 12/14 | 10/10 | 253k | – | – | – |
+qwen-cap500 SCORE python: 30 / 30
+qwen-cap500 SCORE java: 28 / 30
+00:09:40 quality qwen cap500 done
+| qwen-on | 4/4 | 6/6 | 5/5 | 4/4 | 12/14 | 10/10 | 253k | – | – | – |
+qwen-on SCORE python: 30 / 30
+qwen-on SCORE java: 30 / 30
+00:21:20 quality qwen on done
+00:21:20 speed qwen

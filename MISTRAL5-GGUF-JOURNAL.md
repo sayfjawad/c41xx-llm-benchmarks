@@ -153,3 +153,8 @@ vergelijkbaar met Qwen3.8-Flash-Next (41/43 op twee nodes).
     herhaalde zinnen: het model blijft zinnig controleren en uitbreiden zonder af te ronden. De engine is dus niet de oorzaak.
 37. IJkmeting c4140-2 binnen 4% van c4140. GPU's daar 80-83 °C onder volle last (afremmen bij 87, noodstop test bij 85). Run 5 (FP8) loopt
     sinds 23:39 UTC, sha256 66/66 goed. Run 4 (NVIDIA) downloadt op c4140.
+38. 00:31 UTC: run 5 (FP8, c4140-2) klaar. Geen enkele test beter dan 4-bit; 1 gebruiker ~20% trager (NL 102, code 366 t/s), 16 gebruikers gelijk
+    (966). Onbeperkt denken bij code: weer 16 van 17 zonder volledig antwoord. Het ligt dus niet aan de 4-bit compressie, maar aan het modelgedrag.
+39. 23:55 UTC: nieuwe 1Cat laadt de NVIDIA-gewichten niet (4-bit lm_head, dtype U8). Run 4 draait daarom op 1.5.4.
+40. 00:39 UTC: Qwen4 met KV fp8 + DFlash2 crasht bij meerdere verzoeken tegelijk (CUDA 719, Xid 43). 00:41 opnieuw gestart met int8-KV en een
+    belastingproef vooraf; terugval: ingebouwde MTP-4, daarna fp8 zonder CUDA-graphs (`fair-run-qwen4-retry.sh`).
