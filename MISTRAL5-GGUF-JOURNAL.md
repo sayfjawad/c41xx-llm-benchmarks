@@ -182,3 +182,6 @@ vergelijkbaar met Qwen3.8-Flash-Next (41/43 op twee nodes).
     27 van 144 kapotte antwoorden in 4-bit met dezelfde instellingen (26 met Chinese tekens, 1 met alleen herhaling). De 4-bit gewichten zijn dus niet de oorzaak; tweede vermoeden weerlegd. Volledige test niet
     gedraaid (grens was 2 van 144). Blijft over: 1Cat of het model zelf. De woorden passen meestal in de zin, wat eerder op taalwisseling door
     het model lijkt (interpretatie). Volgende stap zou een andere engine zijn. c4140-2 is weer leeg.
+51. 07:32 UTC, akkoord Sayf: zelfde 48 opdrachten op de Raider 16 (Strata, Qwen4 Compact), dus zonder 1Cat. Laptop is offline; test staat klaar
+    (`scripts/fair/garbage_openai.py`, uitgeprobeerd op Nano: 4 van 4 schoon) en start zodra hij online komt. Let op bij het lezen: andere
+    compressie (Compact) en andere voorspeller dan op de V100's.
