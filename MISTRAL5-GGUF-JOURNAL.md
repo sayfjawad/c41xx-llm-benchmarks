@@ -166,3 +166,10 @@ vergelijkbaar met Qwen3.8-Flash-Next (41/43 op twee nodes).
     zag dit niet; ontdekt doordat twee antwoorden onverklaarbaar afgekapt waren. Past bij 1CatRT #1938 (incoai-drafter 206 -> 176 van 249).
 44. 01:10 UTC: oorzaak zoeken met vijf instellingen, elk 48 Nederlandse opdrachten (`fair-run-qwen4-garbage.sh`): DFlash2 incoai, zonder
     voorspellen, DFlash2 RadixArk, MTP-4, en zonder voorspellen met FP16-KV.
+45. 01:20 UTC: eerste poging: alleen DFlash2 incoai gelukt (10 van 48 met Chinese tekens). De andere vier startten niet: elke instelling maakt
+    een eigen pack van 45 GB in RAM en mijn script ruimde de vorige niet op. Hersteld en opnieuw gedaan.
+46. 01:33 UTC: alle vijf instellingen gemeten. Met tekens: DFlash2 incoai 10, DFlash2 RadixArk 13, MTP-4 6, zonder voorspellen 10, zonder
+    voorspellen met FP16-KV 9 (van 48). Voorspellen en KV-formaat zijn dus niet de oorzaak; vermoeden uit stap 43 weerlegd. Blijft over: deze
+    4-bit gewichten, de 1Cat-code voor dit model, of het model zelf. In 68 code-antwoorden geen enkel geval.
+47. Eindtabel en advies in het verslag: QUASAR houden, nieuwe 1Cat eerst nog testen met afbeeldingen en duur, Nano voor lange documenten en
+    Nederlands, Qwen4 nog niet voor Nederlands. c4140-2 is leeg; Nano draait op c4140.

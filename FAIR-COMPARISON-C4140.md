@@ -1,7 +1,37 @@
-# Mistral 5 Nano vs Qwen3.8-27B on four Tesla V100s: a like-for-like test
+# Mistral 5 Nano, Qwen3.8-27B and Qwen4-35B on four Tesla V100s: a like-for-like test
 
-*Started 18 December 2026. Status: runs 1 to 5 done. Run 6 done, but its output is partly broken; we are testing why.*
+*18 and 19 December 2026. All six runs are done.*
 *All numbers are our own measurements unless marked as a claim or an estimate. Live log (Dutch): [MISTRAL5-GGUF-JOURNAL.md](MISTRAL5-GGUF-JOURNAL.md). Tables: [TABLES.md](results/2026-12-18-fair-c4140/TABLES.md). Raw data: [results/2026-12-18-fair-c4140](results/2026-12-18-fair-c4140).*
+
+## The result
+
+All with a 262,144-token window on 4× V100 32 GB. t/s = answer tokens per second.
+
+| | Nano 95B-A7B | Qwen3.8 QUASAR | Qwen3.8 QUASAR | Qwen3.8 NVIDIA | Qwen3.8 8-bit | Qwen4-35B-A3B |
+|---|---|---|---|---|---|---|
+| 1Cat version | new | 1.5.4 (production) | new | 1.5.4 | new | new |
+| **No thinking** | | | | | | |
+| Dutch, 1 user (t/s) | 168 | 109 | 129 | 89 | 101 | **281** |
+| Code, 1 user (t/s) | 320 | 417 | 444 | 343 | 366 | **775** |
+| 4 users, total (t/s) | 511 | 613 | 576 | 511 | 524 | **1,061** |
+| 16 users, total (t/s) | 971 | 696 | 968 | 540 | 966 | **1,816** |
+| Typical wait with 16 users | 0.1 s | 21 s | 0.3 s | 22 s | 0.3 s | 0.1 s |
+| Python / Java (of 30) | 30 / 24 | 30 / 28 | 30 / 28 | 30 / 29 | 30 / 28 | 30 / 29 |
+| **Thinking capped at 500 tokens** | | | | | | |
+| Dutch, 1 user (t/s, wait) | 177, 2.7 s | 121, 0.9 s | 130, 0.7 s | 98, 0.9 s | 102, 0.8 s | **279, 0.6 s** |
+| Code, 1 user (t/s, wait) | 334, 2.3 s | 370, 2.1 s | 421, 1.7 s | 330, 2.4 s | 329, 2.3 s | **765, 1.2 s** |
+| 16 users, total (t/s) | 815 | 631 | 885 | 498 | 856 | **1,472** |
+| Python / Java (of 30) | **30 / 30** | 30 / 28 | 30 / 28 | 30 / 28 | 30 / 28 | **30 / 30** |
+| **Other** | | | | | | |
+| Reading the same long text | 26 s for 1.06M characters | 116 s for 0.9M | 103 s for 0.9M | 128 s for 0.9M | 107 s for 0.9M | **16 s for 0.9M** |
+| Code requests finished with the most thinking | **17 of 17** | 1 of 17 | 1 of 17 | 1 of 17 | 1 of 17 | 2 of 17 |
+| Answers with stray Chinese characters | **0 of 148** | 0 of 111 | 1 of 111 | 0 of 111 | 1 of 111 | **25 of 148** |
+
+**What we would do with it**
+- **Keep the QUASAR weights of Qwen3.8 for production**, without thinking or with a cap. Other weights were slower and not better. The new 1Cat gives 39% more output with 16 users and almost no queue. We have not tested images or long-term stability on it yet.
+- **Use Nano for long documents and Dutch text.** It reads about four times as fast as Qwen3.8 and its text was clean. Cap its thinking at 500 tokens for code. 1Cat runs it without images for now.
+- **Do not use Qwen4 for Dutch yet**, however fast it is: 1 in 5 Dutch answers or more had Chinese characters in it (run 6). We found none in 68 code answers.
+- **Never let Qwen3.8 think without a limit about code.**
 
 ## Why we did this
 
@@ -146,6 +176,18 @@ It read 259,000 tokens in 16 seconds. On paper it is the fastest model with the 
 
 **But its Dutch text is partly broken.** In 25 of 80 Dutch answers we found Chinese characters in the middle of a sentence, and 2 of those never recovered and repeated the same characters until the server cut them off. In the same check, Nano had none in 148 answers; the Qwen3.8 runs had 2 in 481 (`scripts/fair/garbage.py`).
 
+**We looked for the cause** with 48 new Dutch requests per setting (temperature 0.6, 8 at once, no thinking):
+
+| Setting | Answers with Chinese characters | Of which endless repeats | Total speed |
+|---|---|---|---|
+| DFlash2 from `incoai`, INT8 context memory (as tested) | 10 of 48 | 0 | 1,054 t/s |
+| DFlash2 from `RadixArk`, INT8 | 13 of 48 | 0 | 1,058 t/s |
+| Built-in MTP-4, INT8 | 6 of 48 | 1 | 1,262 t/s |
+| No speculation, INT8 | 10 of 48 | 1 | 1,046 t/s |
+| No speculation, FP16 context memory | 9 of 48 | 0 | 1,027 t/s |
+
+It happens with every setting, so speculative decoding and the context memory format are **not** the cause. We first suspected the DFlash2 version because of issue #1938; that was wrong for this problem. What is left: these 4-bit weights, the 1Cat code for this model, or the model itself. To tell them apart you need other weights or another engine, which we have not done. With 48 requests per setting, the differences between the rows can be chance.
+
 **Our quality tests did not see this.** They check facts and code, not whether the text is clean. We only found it because two answers were cut off for no clear reason. Read the output, not only the score.
 
 ## About the second node
@@ -157,6 +199,8 @@ Runs 3 and 4 run on the first node, runs 5 and 6 at the same time on a second on
 - **Run 4:** the new 1Cat cannot load NVIDIA's weights: it fails on the 4-bit output layer (`failed to convert sharded lm_head 'lm_head.weight' (dtype=U8 ...) to FP16`). This run therefore uses 1Cat 1.5.4, so compare it with run 2.
 - **Run 6, first try:** with FP8 context memory and DFlash2, Qwen4 answered single questions, but the server crashed about 17 seconds after starting to work, as soon as several requests came at once (`CUDA error 719`, Xid 43 on three GPUs). INT8 context memory, which 1Cat's own recipe uses, did not crash.
 
+- **Run 6, search for the cause:** four of five settings did not start at first. Each setting makes its own 45 GB copy of the model in RAM and our script did not remove the previous one.
+
 ## Mistakes we made, so you don't have to
 
 1. **Comparing thinking with non-thinking.** It made one model look slow and the other careless.
@@ -166,14 +210,17 @@ Runs 3 and 4 run on the first node, runs 5 and 6 at the same time on a second on
 5. **A scorer that was too strict.** It rejected "5.267" (Dutch notation), "4." and "Vier". All models are now scored by one written rule.
 6. **An ambiguous question.** One Java question asks for a constant that is defined twice with different values. Nano without thinking lost a point on it, so its 24 could fairly be 25.
 
+7. **Trusting scores without reading the text.** Qwen4 scored highest while 1 in 5 Dutch answers or more had stray Chinese characters. We now scan all answers for that.
+
 ## Limits of this test
 
 - One quality run per mode. A difference of one or two points says nothing.
-- Both models are close to the maximum on most tests, so these tests separate them mainly on speed.
+- All models are close to the maximum on most tests, so these tests separate them mainly on speed.
+- Our check for broken text only finds Chinese, Japanese and Korean characters and endless repeats, not other language mistakes.
 - Speed prompts are short Dutch texts and one coding task. With speculative decoding, speed depends strongly on the kind of text.
 - The code answers differ in length per model, so compare tokens per second there, not the time to finish.
 - Compare Nano (run 1) with Qwen on the same engine (run 3), not with run 2, if you want to judge the models.
 
 ## Repeat it yourself
 
-Scripts are in [scripts/fair](scripts/fair): `fairgen.py` (the thinking modes), `fairproxy.py` (forces one mode on existing tests), `fairspeed.py` (speed), `fair-run*.sh` (the runs) and `report.py` (the tables).
+Scripts are in [scripts/fair](scripts/fair): `fairgen.py` (the thinking modes), `fairproxy.py` (forces one mode on existing tests), `fairspeed.py` (speed), `fair-run*.sh` (the runs) `garbage.py` (finds broken text) and `report.py` (the tables).
