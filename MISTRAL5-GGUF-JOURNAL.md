@@ -179,6 +179,6 @@ vergelijkbaar met Qwen3.8-Flash-Next (41/43 op twee nodes).
     Chinese tekens door de 4-bit gewichten? Reden: het runbook in infra-landscape raadt de 4-bit versie van RadixArk af (onvolledige
     MTP-gegevens). Eerst 3 x 48 Nederlandse opdrachten; bij hooguit 2 van 144 fout volgt de volledige test (`fair-run-qwen4-fp8.sh`).
 50. 07:19 UTC: run 7 klaar. Officiële 8-bit Qwen4: 23 van 144 antwoorden met Chinese tekens (zonder voorspellen 6, MTP-4 11, DFlash2 6), tegen
-    26 van 144 in 4-bit met dezelfde instellingen. De 4-bit gewichten zijn dus niet de oorzaak; tweede vermoeden weerlegd. Volledige test niet
+    27 van 144 kapotte antwoorden in 4-bit met dezelfde instellingen (26 met Chinese tekens, 1 met alleen herhaling). De 4-bit gewichten zijn dus niet de oorzaak; tweede vermoeden weerlegd. Volledige test niet
     gedraaid (grens was 2 van 144). Blijft over: 1Cat of het model zelf. De woorden passen meestal in de zin, wat eerder op taalwisseling door
     het model lijkt (interpretatie). Volgende stap zou een andere engine zijn. c4140-2 is weer leeg.

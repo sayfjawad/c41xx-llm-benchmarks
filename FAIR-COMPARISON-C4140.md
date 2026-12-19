@@ -196,15 +196,17 @@ It happens with every setting, so speculative decoding and the context memory fo
 
 **Why:** we had an older note that advises against the 4-bit version we used, because part of its data for speculation is missing. If the 8-bit version wrote clean Dutch, the 4-bit weights would be the likely cause.
 
+Broken means Chinese characters or an endless repeat; one 4-bit answer had only the repeat.
+
 | Setting (INT8 context memory) | 4-bit: broken answers | 8-bit: broken answers |
 |---|---|---|
-| No speculation | 10 of 48 | 6 of 48 |
+| No speculation | 11 of 48 | 6 of 48 |
 | Built-in MTP-4 | 6 of 48 | 11 of 48 |
 | DFlash2 from `incoai` | 10 of 48 | 6 of 48 |
-| **Together** | **26 of 144** | **23 of 144** |
+| **Together** | **27 of 144** | **23 of 144** |
 
 **What we learned**
-- **The 4-bit weights are not the cause.** 18% against 16% is no real difference.
+- **The 4-bit weights are not the cause.** 19% against 16% is no real difference.
 - What is left is the 1Cat code for this model, or the model itself. We cannot tell them apart without another engine.
 - One hint towards the model: the Chinese words usually fit the sentence (`此前` means "before", `重要` means "important"). It looks like switching language, not like random damage. That is our reading, not proof.
 - We had decided beforehand to run the full comparison only with at most 2 broken answers of 144, so there are no speed or quality scores for the 8-bit version.
