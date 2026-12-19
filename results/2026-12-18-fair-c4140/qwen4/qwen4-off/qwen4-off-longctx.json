@@ -1,0 +1,12 @@
+{
+  "content": "ANTWOORD 1: Het toegekende budget voor het ERP-project (PRJ-2247) bedraagt 487.300 euro, te besteden over drie kwartalen. Dit budget dekt uitdrukkelijk géén maatwerk-koppelingen met externe klantsystemen; daarvoor moet een apart budget worden aangevraagd bij de directie.\n\nANTWOORD 2: Fatima El Ouazzani (thans senior inkoper bij vestiging Rotterdam) wordt per 1 september de nieuwe hoofd Inkoop. Haar vertrekkende voorganger is Robert Dijkhuis, die na 28 jaar dienstverband met pensioen gaat.\n\nANTWOORD 3: De deadline voor de CRM-migratie is uiterlijk 15 november. Als die deadline niet wordt gehaald, vervalt de korting van 12 procent op de licentiekosten bij de huidige CRM-leverancier volledig.\n\nANTWOORD 4: Het ziekteverzuim is gedaald met 2,5 procentpunt, van 6,8 procent naar 4,3 procent, sinds de invoering van het hybride werkbeleid voor kantoorpersoneel.\n\nANTWOORD 5: Het voorstel voor de kantoorlocatie aan de Overste den Oudenlaan is aangenomen met 9 stemmen voor en 3 tegen. De voorwaarde is dat de huurovereenkomst niet langer dan 5 jaar mag lopen.\n\nANTWOORD 6: Bas Kremer (juridisch adviseur) is actiehouder voor de juridische toets van het huurcontract, met een deadline van 20 december.\n\n**TOTAALSAMENVATTING**\n\n- Omzet steeg 7,2% naar 214 miljoen, maar marges staan onder druk door brandstofkosten (+14%) en een krappe arbeidsmarkt.\n- ERP-project PRJ-2247 (budget 487.300 euro) vervangt het planningssysteem; CRM-migratie moet vóór 15 november zijn afgerond i.v.m. een vervallende korting van 12%.\n- Personeelswisseling: Robert Dijkhuis gaat per 1 september met pensioen, opvolger is Fatima El Ouazzani, met een overdrachtsperiode van zes weken.\n- Nieuwe kantoorlocatie Utrecht (Overste den Oudenlaan) aangenomen met 9-3, max. 5 jaar huur; juridische toets door Bas Kremer voor 20 december.\n- Ziekteverzuim daalde 2,5%-punt dankzij hybride werken; verduurzamingsplan goedgekeurd voor fase 1 (kortere ritten, twee DC's), fase 2 wacht op RVO-subsidiebesluit.",
+  "usage": {
+    "prompt_tokens": 10013,
+    "completion_tokens": 621,
+    "total_tokens": 10634
+  },
+  "timings": {},
+  "wall_seconds": 7.98,
+  "score": 6,
+  "n_needles": 6
+}

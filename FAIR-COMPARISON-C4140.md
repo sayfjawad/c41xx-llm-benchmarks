@@ -1,6 +1,6 @@
 # Mistral 5 Nano vs Qwen3.8-27B on four Tesla V100s: a like-for-like test
 
-*Started 18 December 2026. Status: runs 1, 2, 3 and 5 done, run 4 running, run 6 crashed and is being tried again.*
+*Started 18 December 2026. Status: runs 1 to 5 done. Run 6 crashed at first and is running again with other settings.*
 *All numbers are our own measurements unless marked as a claim or an estimate. Live log (Dutch): [MISTRAL5-GGUF-JOURNAL.md](MISTRAL5-GGUF-JOURNAL.md). Tables: [TABLES.md](results/2026-12-18-fair-c4140/TABLES.md). Raw data: [results/2026-12-18-fair-c4140](results/2026-12-18-fair-c4140).*
 
 ## Why we did this
@@ -90,6 +90,26 @@ Everything else was at or near the maximum in all modes.
 - So the engine is not the cause. What remains is this set of weights or the model itself. Runs 4 and 5 use other weights.
 - 1Cat's own `thinking_token_budget` also works for Qwen, but writes slower (about 97 t/s overall for Dutch), as with Nano.
 - With the same engine, most of Nano's lead with 16 users is gone: 971 against 968 t/s. Nano keeps a clear lead in reading and in Dutch.
+
+## Run 4: NVIDIA's version of Qwen3.8-27B, 1Cat 1.5.4
+
+**Setup:** `nvidia/Qwen3.8-27B-NVFP4` (20 GB: attention in 8-bit, the rest in 4-bit), DFlash2, 4 slots. The new 1Cat cannot load these weights (see below), so compare this run with run 2.
+
+**Why:** issue #649 blames the 4-bit attention layers for the endless thinking. This version keeps those in 8-bit.
+
+| Without thinking, 1Cat 1.5.4 | QUASAR (run 2) | NVIDIA | Difference |
+|---|---|---|---|
+| Dutch, 1 user | 109 t/s | 89 t/s | -18% |
+| Code, 1 user | 417 t/s | 343 t/s | -18% |
+| 4 users, total | 613 t/s | 511 t/s | -17% |
+| 16 users, total | 696 t/s | 540 t/s | -22% |
+| Reading 259,000 tokens | 116 s | 128 s | 11% more time |
+| Python / Java | 30 / 28 | 30 / 29 | one question |
+
+**What we learned**
+- Slower everywhere, with the same quality within one question per test.
+- **The thinking is not fixed here either:** 16 of 17 coding requests reached the 16,000-token limit, and so did 1 of 20 Dutch requests.
+- We have now seen the same 16 of 17 with three sets of weights and two engine versions. For us, 8-bit attention layers are not the solution. A thinking limit is.
 
 ## Run 5: Qwen3.8-27B in full 8-bit, new 1Cat
 

@@ -158,3 +158,6 @@ vergelijkbaar met Qwen3.8-Flash-Next (41/43 op twee nodes).
 39. 23:55 UTC: nieuwe 1Cat laadt de NVIDIA-gewichten niet (4-bit lm_head, dtype U8). Run 4 draait daarom op 1.5.4.
 40. 00:39 UTC: Qwen4 met KV fp8 + DFlash2 crasht bij meerdere verzoeken tegelijk (CUDA 719, Xid 43). 00:41 opnieuw gestart met int8-KV en een
     belastingproef vooraf; terugval: ingebouwde MTP-4, daarna fp8 zonder CUDA-graphs (`fair-run-qwen4-retry.sh`).
+41. 00:51 UTC: run 4 (NVIDIA op 1.5.4) klaar. 17-22% trager dan QUASAR op dezelfde 1Cat (NL 89, code 343, 16 gebruikers 540 t/s), kwaliteit gelijk
+    op een vraag na. Onbeperkt denken: 16 van 17 codeverzoeken en 1 van 20 Nederlandse afgekapt op 16.000 tokens. Nano draait weer op c4140.
+42. 00:50 UTC: Qwen4 met int8-KV + DFlash2 doorstaat de belastingproef (32/32, 12 tegelijk); volledige test loopt.

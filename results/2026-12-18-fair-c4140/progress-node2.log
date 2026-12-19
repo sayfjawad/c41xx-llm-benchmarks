@@ -130,3 +130,14 @@ qwen4     raise URLError(err)
 qwen4 urllib.error.URLError: <urlopen error [Errno 111] Connection refused>
 00:40:39 NODE2-DONE
 00:41:23 download RadixArk/Qwen4-35B-A3B-NVFP4
+RadixArk/Qwen4-35B-A3B-NVFP4 sha256 ok: 11 / 11
+00:48:23 download incoai/Qwen4-35B-A3B-DFlash2
+incoai/Qwen4-35B-A3B-DFlash2 sha256 ok: 1 / 1
+00:48:40 start qwen4 int8kv-dflash2
+load test 32 of 32 ok []
+00:50:03 full test with int8kv-dflash2
+qwen4 vram 30214 MiB 30214 MiB 30214 MiB 30214 MiB
+check qwen4 off thinking chars 0 answer '391'
+check qwen4 cap500 thinking chars 3 answer '391'
+check qwen4 low thinking chars 3 answer '391'
+check qwen4 high thinking chars 42 answer '391'

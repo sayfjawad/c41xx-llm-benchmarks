@@ -22,6 +22,7 @@ Knowledge is re-scored with one rule for all models (see `know()` in the script)
 | Qwen3.8-27B official FP8, DFlash2, new 1Cat | off | 4/4 | 6/6 | 5/5 | 4/4 | 12/14 | 10/10 | 30 | 28 | 5/5 @ 253k |
 | Qwen3.8-27B official FP8, DFlash2, new 1Cat | cap500 | 4/4 | 6/6 | 5/5 | 4/4 | 13/14 | 10/10 | 30 | 28 | 5/5 @ 253k |
 | Qwen3.8-27B official FP8, DFlash2, new 1Cat | on | 4/4 | 6/6 | 5/5 | 4/4 | 13/14 | 10/10 | 30 | 30 | 5/5 @ 253k |
+| Qwen4-35B-A3B NVFP4, DFlash2, new 1Cat | off | ? | ? | ? | ? | 12/14 | ? | – | – | 5/5 @ 253k |
 
 ## Speed, one user (T=0.6, median of 3)
 
@@ -41,6 +42,7 @@ Wait = time until the first word of the answer. Speed counts answer tokens only.
 | Qwen3.8-27B QUASAR NVFP4, DFlash2, new 1Cat | on | 20.8 | 272 | 23.3 | – | **no complete answer in 3 of 3** | 59.9 | 16000 |
 | Qwen3.8-27B NVIDIA NVFP4/FP8, DFlash2, 1Cat 1.5.4 | off | 0.1 | 89 | 8.5 | 0.1 | 343 | 14.0 | 1 |
 | Qwen3.8-27B NVIDIA NVFP4/FP8, DFlash2, 1Cat 1.5.4 | cap500 | 0.9 | 98 | 8.8 | 2.4 | 330 | 17.4 | 410 |
+| Qwen3.8-27B NVIDIA NVFP4/FP8, DFlash2, 1Cat 1.5.4 | on | 27.8 | 401 | 29.6 | – | **no complete answer in 2 of 3** | 68.1 | 16000 |
 | Qwen3.8-27B official FP8, DFlash2, new 1Cat | off | 0.1 | 101 | 6.9 | 0.1 | 366 | 11.0 | 1 |
 | Qwen3.8-27B official FP8, DFlash2, new 1Cat | cap500 | 0.8 | 102 | 7.8 | 2.3 | 329 | 18.9 | 501 |
 | Qwen3.8-27B official FP8, DFlash2, new 1Cat | on | 32.3 | 204 | 35.8 | – | **no complete answer in 3 of 3** | 68.3 | 16000 |
@@ -64,6 +66,7 @@ Total = answer tokens per second for all users together, thinking not counted.
 | Qwen3.8-27B QUASAR NVFP4, DFlash2, new 1Cat | on | 15 | 60.8 | 55 | 72.4 | 30 | 67.8 | 172.3 | 0 | 13 of 28 |
 | Qwen3.8-27B NVIDIA NVFP4/FP8, DFlash2, 1Cat 1.5.4 | off | 511 | 0.3 | 473 | 4.1 | 540 | 22.0 | 36.6 | 0 | 0 of 28 |
 | Qwen3.8-27B NVIDIA NVFP4/FP8, DFlash2, 1Cat 1.5.4 | cap500 | 448 | 2.7 | 481 | 11.2 | 498 | 31.3 | 59.1 | 0 | 0 of 28 |
+| Qwen3.8-27B NVIDIA NVFP4/FP8, DFlash2, 1Cat 1.5.4 | on | 36 | 53.9 | 21 | 92.6 | 14 | 186.8 | 216.9 | 0 | 15 of 28 |
 | Qwen3.8-27B official FP8, DFlash2, new 1Cat | off | 524 | 0.1 | 710 | 0.2 | 966 | 0.3 | 27.3 | 0 | 0 of 28 |
 | Qwen3.8-27B official FP8, DFlash2, new 1Cat | cap500 | 424 | 3.9 | 552 | 5.1 | 856 | 5.8 | 33.0 | 0 | 0 of 28 |
 | Qwen3.8-27B official FP8, DFlash2, new 1Cat | on | 12 | 80.7 | 18 | 73.5 | 41 | 89.0 | 172.1 | 0 | 13 of 28 |

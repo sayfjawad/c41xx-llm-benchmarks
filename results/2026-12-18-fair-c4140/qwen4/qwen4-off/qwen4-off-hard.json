@@ -1,0 +1,54 @@
+{
+  "hard_reasoning": {
+    "content": "# Stap voor stap berekening\n\n## Ploeg 1 (08:00 – 16:00, totaal 8 uur)\n- **Eerste 3 uur** (08:00 – 11:00): 120 pakketten per uur\n  → 3 × 120 = **360 pakketten**\n- **Resterende 5 uur** (11:00 – 16:00): 90 pakketten per uur\n  → 5 × 90 = **450 pakketten**\n- **Totaal Ploeg 1**: 360 + 450 = **810 pakketten**\n\n## Ploeg 2 (08:00 – 16:00, met pauze)\n- Ploeg 2 werkt van 08:00 tot 16:00, dus 8 uur totaal.\n- Na 5 uur werken (dus na 13:00) heeft ploeg 2 een pauze van 45 minuten.\n- Effectieve werktijd: 8 uur − 45 minuten = 8 − 0,75 = **7,25 uur**\n- Verwerkt: 7,25 × 100 = **725 pakketten**\n\n## Ploeg 3 (10:00 – 16:00, totaal 6 uur)\n- Begint om 10:00, werkt tot 16:00 → 6 uur\n- Snelheid: 110 pakketten per uur\n- Verwerkt: 6 × 110 = **660 pakketten**\n\n## Totaal\n810 + 725 + 660 = **2195**\n\nEINDANTWOORD: 2195",
+    "wall_seconds": 1.57,
+    "usage": {
+      "prompt_tokens": 259,
+      "completion_tokens": 422,
+      "total_tokens": 681
+    },
+    "predicted_per_second": null,
+    "correct": true,
+    "score_note": "expected 2195, got 2195"
+  },
+  "hard_coding": {
+    "content": "```python\nclass LRUCache:\n    def __init__(self, capacity: int):\n        self.capacity = capacity\n        self.cache = {}\n        # Doubly-linked list: dummy head (most recent) <-> ... <-> dummy tail (least recent)\n        self.head = Node(0, 0)\n        self.tail = Node(0, 0)\n        self.head.next = self.tail\n        self.tail.prev = self.head\n\n    def get(self, key: int) -> int:\n        if key in self.cache:\n            node = self.cache[key]\n            self._remove(node)\n            self._add_to_front(node)\n            return node.value\n        return -1\n\n    def put(self, key: int, value: int) -> None:\n        if key in self.cache:\n            node = self.cache[key]\n            node.value = value\n            self._remove(node)\n            self._add_to_front(node)\n        else:\n            if len(self.cache) >= self.capacity:\n                lru = self._remove_tail()\n                del self.cache[lru.key]\n            node = Node(key, value)\n            self.cache[key] = node\n            self._add_to_front(node)\n\n    def _remove(self, node):\n        node.prev.next = node.next\n        node.next.prev = node.prev\n\n    def _add_to_front(self, node):\n        node.next = self.head.next\n        node.prev = self.head\n        self.head.next.prev = node\n        self.head.next = node\n\n    def _remove_tail(self):\n        node = self.tail.prev\n        self._remove(node)\n        return node\n\n\nclass Node:\n    def __init__(self, key: int, value: int):\n        self.key = key\n        self.value = value\n        self.prev = None\n        self.next = None\n```",
+    "wall_seconds": 1.15,
+    "usage": {
+      "prompt_tokens": 189,
+      "completion_tokens": 404,
+      "total_tokens": 593
+    },
+    "predicted_per_second": null,
+    "correct": true,
+    "score_note": "has LRUCache=True, OrderedDict=False, get/put=True/True"
+  },
+  "scribr_notulen": {
+    "content": "## Besluiten\n- **Begrotingswijziging zwembad:** Er wordt 200.000 euro vrijgemaakt uit de algemene reserve voor de overschot op de zwembadrenovatie. De resterende 140.000 euro wordt niet nu toegekend; hierover wordt pas beslist na de subsidie-uitslag in juni. Als de provinciale subsidie wordt afgewezen, komt er een nieuw raadsvoorstel in plaats van automatisch bijstorten uit de reserve. Het voorstel is aangenomen met 6 stemmen voor en 1 tegen (Dijkstra).\n- **Bestemmingsplan Noorderpark:** Er wordt géén besluit genomen over het bestemmingsplan zelf. In plaats daarvan wordt besloten om een onafhankelijke verkeerstoets te laten uitvoeren, met terugkoppeling in de raadsvergadering van mei.\n\n## Actiepunten (met wie verantwoordelijk is)\n- **Wethouder Bakker:** Agendeert het raadsvoorstel voor de resterende 140.000 euro zwembad uiterlijk in de raadsvergadering van juli, ongeacht de uitkomst van de subsidieaanvraag.\n- **Wethouder Smit:** Laat een onafhankelijke verkeerstoets uitvoeren voor het bestemmingsplan Noorderpark en koppelt de resultaten terug in de raadsvergadering van mei.\n- **Burgemeester De Groot:** Vraagt de status van de fietsbrug bij het station na bij de projectleider en koppelt terug in de volgende vergadering.\n- **Burgemeester De Groot (doorzetterm):** Zorgt dat de klacht over geluidsoverlast van een lokaal bedrijf (ingediend door raadslid El Amrani) wordt doorgezet naar de wethouder Handhaving.\n\n## Openstaande vragen\n- **Parkeerdruk Noorderpark:** Hoe wordt de parkeerdruk opgevangen als het toegevoegde deelauto-concept ontoereikend blijkt? Het plan voorziet 1 parkeerplaats per woning, terwijl de gemeentelijke norm 1,3 is.\n- **Subsidie zwembad:** De uitslag van de provinciale subsidieaanvraag is nog onbekend (verwacht in juni), wat medebepalend is voor de verdere financiering van de renovatie.\n- **Fietsbrug station:** De status is onduidelijk; de laatste update (september) zou aangeven dat de brug klaar zou zijn, maar dit is niet bevestigd.\n- **Geluidsoverlast:** De klacht van raadslid El Amrani is nog niet behandeld; de wethouder Handhaving was niet aanwezig bij deze vergadering.",
+    "wall_seconds": 2.49,
+    "usage": {
+      "prompt_tokens": 1145,
+      "completion_tokens": 620,
+      "total_tokens": 1765
+    },
+    "predicted_per_second": null,
+    "correct": true,
+    "score_note": "headers present: ## Besluiten, ## Actiepunten, ## Openstaande vragen"
+  },
+  "strict_instructions": {
+    "content": "{\"samenvatting\":\"Defecte sensor op lijn 3 veroorzaakte 45 minuten temperatuurafwijking; 12 van 400 eenheden afgekeurd, sensor vervangen, geen verzending naar klanten.\",\"kernwoorden\":[\"temperatuurafwijking\",\"sensordefect\",\"kwaliteitscontrole\",\"productiedeviatie\",\"lijn 3\"],\"risico_score\":0.35,\"vereist_escalatie\":false}",
+    "wall_seconds": 0.49,
+    "usage": {
+      "prompt_tokens": 246,
+      "completion_tokens": 102,
+      "total_tokens": 348
+    },
+    "predicted_per_second": null,
+    "correct": true,
+    "score_note": "valid JSON, keys=True, word_limit=True"
+  },
+  "_summary": {
+    "n_correct": 4,
+    "n_total": 4
+  }
+}
